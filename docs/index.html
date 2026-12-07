@@ -252,6 +252,9 @@
   .star { text-align: center; }
   .star h2 { margin-bottom: 10px; }
   .star .sub { margin: 0 auto 28px; }
+  .star .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .star .alt-badge { display: inline-block; margin-top: 22px; }
+  .star .alt-badge img { display: block; height: 28px; width: auto; }
   footer { border-top: 1px solid var(--line); padding: 32px 0 44px; color: var(--dim); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
@@ -639,15 +642,19 @@
 <section class="star alt" aria-labelledby="star-h">
   <div class="wrap">
     <h2 id="star-h">Like SuperV?</h2>
-    <p class="sub">If it saves you a few seconds every day, a ⭐ on GitHub helps other Linux users find it.</p>
-    <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+    <p class="sub">If it saves you a few seconds every day, a ⭐ on GitHub or a like on AlternativeTo helps other Linux users find it. And if you'd like to say thanks, you can buy me a coffee.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://buymeacoffee.com/njmsaikat">☕ Buy me a coffee</a>
+    </div>
+    <a class="alt-badge" href="https://alternativeto.net/software/superv/about/?utm_source=badge&amp;utm_medium=referral"><img src="https://alternativeto.net/static/badges/badge-compact-color.svg" alt="SuperV on AlternativeTo" height="28" loading="lazy"></a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>SuperV · free &amp; open source (MIT) · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="versions.html">Versions</a> · <a href="https://njmsaikat.hashnode.dev/i-missed-windows-win-v-on-linux-so-i-built-it-in-360-kb-of-c">How it was built</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a></span>
+    <span>SuperV · free &amp; open source (MIT) · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="versions.html">Versions</a> · <a href="https://njmsaikat.hashnode.dev/i-missed-windows-win-v-on-linux-so-i-built-it-in-360-kb-of-c">How it was built</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://alternativeto.net/software/superv/about/">AlternativeTo</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
     <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
   </div>
 </footer>
