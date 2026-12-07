@@ -14,6 +14,8 @@ Ubuntu, Linux Mint, Debian, Fedora, Arch, openSUSE and more.
 ![Size](https://img.shields.io/badge/size-about%20360%20KB-a78bfa?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-a78bfa?style=flat-square)
 
+[![SuperV | AlternativeTo](https://alternativeto.net/static/badges/badge-compact-color.svg)](https://alternativeto.net/software/superv/about/?utm_source=badge&utm_medium=referral)
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.png">
   <img src="docs/screenshot-dark.png" width="380" alt="SuperV clipboard history panel showing a message, an SQL query, a pinned link, a chart and a docker command">
