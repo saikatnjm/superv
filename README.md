@@ -25,7 +25,7 @@ Ubuntu, Linux Mint, Debian, Fedora, Arch, openSUSE and more.
   <img src="docs/emoji-dark.png" width="400" alt="SuperV emoji panel: tabs for Emoji, Kaomoji and Symbols, a search box, recently used emoji and the Smileys category">
 </picture>
 
-**[Website](https://saikatnjm.github.io/superv/) · [Versions and downloads](https://saikatnjm.github.io/superv/versions.html) · [Changelog](CHANGELOG.md) · [How it was built](https://njmsaikat.hashnode.dev/i-missed-windows-win-v-on-linux-so-i-built-it-in-360-kb-of-c)**
+**[Website](https://saikatnjm.github.io/superv/) · [Versions and downloads](https://saikatnjm.github.io/superv/versions.html) · [Changelog](CHANGELOG.md) · [How it was built](https://njmsaikat.hashnode.dev/i-missed-windows-win-v-on-linux-so-i-built-it-in-360-kb-of-c) · [Buy me a coffee](https://buymeacoffee.com/njmsaikat)**
 
 </div>
 
