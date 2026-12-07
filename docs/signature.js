@@ -1,4 +1,4 @@
-/* The console signature every project by Saikat Roy carries: the name, the sleepy panda, a line about this
+/* The console signature every project by Saikat Roy carries: the name, the sleepy sloth, a line about this
    project, and where to find him. Open the browser's developer tools (F12) to see it. */
 (function () {
   if (!window.console || !console.log) return;
@@ -6,7 +6,7 @@
 / __|  /_\  |_ _|| |/ /  /_\  |_   _|  | _ \ / _ \ \ \ / /
 \__ \ / _ \  | | | ' <  / _ \   | |    |   /| (_) | \ V /
 |___//_/ \_\|___||_|\_\/_/ \_\  |_|    |_|_\ \___/   |_|   `;
-  var panda = String.raw`
+  var sloth = String.raw`
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      \\\    ||                ||    ///
        \\\  ||                ||  ///
@@ -20,10 +20,10 @@
 `;
   var accent = "color:#a78bfa;font-weight:bold", text = "color:#94a3b8";
   console.log("%c" + name, accent + ";font-family:monospace;line-height:1.1");
-  console.log("%c" + panda, "color:#c4b5fd;font-family:monospace;line-height:1.15");
+  console.log("%c" + sloth, "color:#c4b5fd;font-family:monospace;line-height:1.15");
   console.log(
-    "%cHey, you opened the console. Respect. 🐼\n\n" +
-    "%cThe panda sleeps at 0% CPU, just like SuperV until you press Super+V.\n" +
+    "%cHey, you opened the console. Respect. 🦥\n\n" +
+    "%cThe sloth sleeps at 0% CPU, just like SuperV until you press Super+V.\n" +
     "Unlike SuperV, it takes a lot longer than 30 ms to wake up.\n\n" +
     "Made by Saikat Roy → %chttps://saikatroy.netlify.app/\n" +
     "%cSaved you a few Ctrl+C trips? Buy me a coffee ☕ → %chttps://buymeacoffee.com/njmsaikat",
