@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emoji Keyboard on Linux: Win+. Picker for Ubuntu &amp; Mint</title>
+<meta name="description" content="Get an emoji keyboard on Linux with a Win+. shortcut. Covers Ubuntu 24.04 and Linux Mint: what works out of the box, and a free picker for every app.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://saikatnjm.github.io/superv/emoji-keyboard-linux.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuperV">
+<meta property="og:url" content="https://saikatnjm.github.io/superv/emoji-keyboard-linux.html">
+<meta property="og:title" content="Emoji Keyboard on Linux: Win+. Picker for Ubuntu &amp; Mint">
+<meta property="og:description" content="Get an emoji keyboard on Linux with a Win+. shortcut. Covers Ubuntu 24.04 and Linux Mint: what works out of the box, and a free picker for every app.">
+<meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emoji Keyboard on Linux: Win+. Picker for Ubuntu &amp; Mint">
+<meta name="twitter:description" content="Get an emoji keyboard on Linux with a Win+. shortcut. Covers Ubuntu 24.04 and Linux Mint: what works out of the box, and a free picker for every app.">
+<meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Emoji keyboard on Linux: a Win+. emoji picker for Ubuntu and Mint",
+      "description": "Get an emoji keyboard on Linux with a Win+. shortcut. Covers Ubuntu 24.04 and Linux Mint: what works out of the box, and a free picker for every app.",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "publisher": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "image": "https://saikatnjm.github.io/superv/og-image.png",
+      "mainEntityOfPage": "https://saikatnjm.github.io/superv/emoji-keyboard-linux.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SuperV", "item": "https://saikatnjm.github.io/superv/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saikatnjm.github.io/superv/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "Emoji keyboard on Linux", "item": "https://saikatnjm.github.io/superv/emoji-keyboard-linux.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I get an emoji keyboard on Ubuntu 24.04?", "acceptedAnswer": {"@type": "Answer", "text": "In GTK apps such as Text Editor, press Ctrl+. (or Ctrl+;) to open the built-in emoji chooser. For a Win+. style panel that works in every app, install SuperV, turn on its emoji panel and press Super+."}},
+        {"@type": "Question", "name": "What is the emoji keyboard shortcut on Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "Ctrl+. or Ctrl+; opens the GTK emoji chooser in apps that support it. It is not a system-wide shortcut, and some apps, including LibreOffice, don't handle it everywhere. SuperV adds a system-wide Super+. shortcut."}},
+        {"@type": "Question", "name": "Is there an emoji picker in Linux Mint?", "acceptedAnswer": {"@type": "Answer", "text": "Linux Mint has no Win+. style emoji panel for the whole desktop. GTK apps can use Ctrl+. for the chooser. For one shortcut that works in every app, install SuperV and turn on the emoji panel."}},
+        {"@type": "Question", "name": "Does Win+. work on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Not on GNOME, Cinnamon, MATE or Xfce, because Win+. is a Windows shortcut (KDE Plasma has its own emoji picker on Meta+.). On Linux the Windows key is called Super, and SuperV opens its emoji, kaomoji and symbol panel on Super+. once you switch it on."}},
+        {"@type": "Question", "name": "How do I type kaomoji on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Most Linux desktops have no kaomoji picker. SuperV's panel has a Kaomoji tab with shrugs, table flips and other classics, and search finds them by name. Pick one and it is typed where you were writing."}},
+        {"@type": "Question", "name": "Is SuperV's emoji panel on by default?", "acceptedAnswer": {"@type": "Answer", "text": "No. A new SuperV install starts with the clipboard history only. Click the smiley in the clipboard panel, or use the Emoji panel switch in the settings, and Super+. starts working."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SuperV home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#sv-logo)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperV</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#guides">Guides</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="guide">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">SuperV</a> › <a href="./#guides">Guides</a> › Emoji keyboard on Linux</p>
+    <p class="kicker">Emoji guide</p>
+    <h1>Emoji keyboard on Linux: a <em>Win+. emoji picker</em> for Ubuntu and Mint</h1>
+    <p class="lead">Linux has an emoji picker, but not one key that works in every app. Here is what Ubuntu and Linux Mint give you, where it falls short, and how to get Win+. back.</p>
+    <p class="byline">By <a href="https://saikatroy.netlify.app/">Saikat Roy</a>, maker of SuperV · Updated 12 December 2026 · 6 min read</p>
+
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> On Ubuntu, press <kbd>Ctrl</kbd>+<kbd>.</kbd> (or <kbd>Ctrl</kbd>+<kbd>;</kbd>) in a GTK app to open the built-in emoji chooser. Linux Mint has no desktop-wide emoji panel, and the chooser only works in some apps. For a <kbd>Super</kbd>+<kbd>.</kbd> panel in every app, install SuperV, turn on its emoji panel, and press <kbd>Super</kbd>+<kbd>.</kbd>.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page"><b>On this page</b>
+      <ol>
+        <li><a href="#ubuntu">Emoji keyboard on Ubuntu and Ubuntu 24.04</a></li>
+        <li><a href="#shortcut">Emoji keyboard shortcut on Ubuntu</a></li>
+        <li><a href="#mint">Emoji picker on Linux Mint</a></li>
+        <li><a href="#win-dot">Win+. on Linux</a></li>
+        <li><a href="#compare">Built-in options compared</a></li>
+        <li><a href="#superv">SuperV: an emoji selector for every app</a></li>
+        <li><a href="#kaomoji">Kaomoji on Linux</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="ubuntu">Emoji keyboard on Ubuntu and Ubuntu 24.04</h2>
+    <p>Ubuntu has an emoji chooser, but it lives inside GTK apps. Open Text Editor, press <kbd>Ctrl</kbd>+<kbd>.</kbd>, and a small picker appears with categories and a search box. Right-click a text field and look for <b>Insert Emoji</b> for the same thing. The chooser has been part of GTK since GNOME 3.28, so it is on Ubuntu 24.04 and older releases too.</p>
+    <p>That is the catch. It belongs to the toolkit, not the desktop. Apps built another way, such as some browsers, Electron apps and Qt apps, may not offer it. Support also changes from one app version to the next, so it can work in one text box and not in the next.</p>
+
+    <h2 id="shortcut">Emoji keyboard shortcut on Ubuntu</h2>
+    <p>Two shortcuts open the GTK emoji chooser: <kbd>Ctrl</kbd>+<kbd>.</kbd> and <kbd>Ctrl</kbd>+<kbd>;</kbd>. Both do the same thing, where the app supports them. Reports vary by app. In LibreOffice, for example, users have found the shortcut works in some fields and not in the main text area.</p>
+    <p>Some guides also describe the IBus emoji picker, usually opened with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> once IBus is set up. It needs the input method framework running, and it varies by desktop, so test it on your own system before relying on it.</p>
+    <p>Another route is a standalone app such as Emote. It uses its own shortcut (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd> by default) and copies the emoji to your clipboard, so you paste it yourself.</p>
+
+    <h2 id="mint">Emoji picker on Linux Mint</h2>
+    <p>Linux Mint has no desktop-wide emoji panel on Cinnamon, so what works is the same as on Ubuntu. GTK apps can use the chooser, and other apps may not. There is no single key that works everywhere.</p>
+    <p>If you came from Windows, that is the part people miss. You press <kbd>Win</kbd>+<kbd>.</kbd> there, in any app, and the panel appears. Many people search for an "emoji shortcut Linux Mint" or an "emoji panel Linux Mint" because they want exactly that. The same gap shows up with the clipboard: see our guide to <a href="clipboard-history-linux-mint.html">clipboard history in Linux Mint</a>.</p>
+
+    <h2 id="win-dot">Win+. on Linux</h2>
+    <p>There is no Windows key on Linux, but the same physical key works as <kbd>Super</kbd>. On Ubuntu and Mint, nothing opens an emoji panel on <kbd>Super</kbd>+<kbd>.</kbd> unless a program sets it up (KDE Plasma is the exception, with its own picker on Meta+.). SuperV does that: it registers <kbd>Super</kbd>+<kbd>.</kbd> and opens its emoji, kaomoji and symbol panel above whatever you were doing.</p>
+
+    <h2 id="compare">Built-in options compared</h2>
+    <p>Here is what each route gives you. Only the facts we could check are listed.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Option</th><th>Shortcut</th><th>Where it works</th><th>Catch</th></tr></thead>
+        <tbody>
+          <tr><th>GTK emoji chooser</th><td><kbd>Ctrl</kbd>+<kbd>.</kbd> or <kbd>Ctrl</kbd>+<kbd>;</kbd></td><td>GTK apps</td><td>Not in every app or text field</td></tr>
+          <tr><th>IBus emoji picker</th><td>Often <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Apps that use IBus</td><td>Needs IBus set up; varies by desktop</td></tr>
+          <tr><th>Emote</th><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd></td><td>Any app, by copy</td><td>You paste the emoji yourself</td></tr>
+          <tr><th>SuperV</th><td><kbd>Super</kbd>+<kbd>.</kbd></td><td>Any app, typed for you</td><td>Off until you turn it on</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you only write in GTK apps, the built-in chooser may be all you need. If you switch between a browser, a chat app and an editor all day, a panel that behaves the same everywhere saves guessing.</p>
+
+    <h2 id="superv">SuperV: an emoji selector for every app</h2>
+    <p><a href="./#features">SuperV</a> is a free, open source tool that brings the Windows clipboard history and emoji panel to Linux. Press <kbd>Super</kbd>+<kbd>.</kbd>, start typing ("heart", "party", "euro"), and pick one. It is typed where you were writing, then your clipboard is put back as it was.</p>
+    <ul>
+      <li>One search covers emoji, kaomoji and symbols at once.</li>
+      <li>Recently used emoji come first, and skin tones are supported.</li>
+      <li>Everything is built in. Nothing is downloaded.</li>
+      <li>You can pick your own shortcut in the panel's settings.</li>
+      <li>It hides emoji your font can't draw, so you don't get empty boxes.</li>
+    </ul>
+    <figure>
+      <img class="shot-dark" src="emoji-dark.png" width="400" height="480" loading="lazy" alt="SuperV emoji panel in dark mode with Emoji, Kaomoji and Symbols tabs, a search box and recently used emoji">
+      <img class="shot-light" src="emoji-light.png" width="400" height="480" loading="lazy" alt="SuperV emoji panel in light mode with Emoji, Kaomoji and Symbols tabs and a search box">
+      <figcaption>The panel on <kbd>Super</kbd>+<kbd>.</kbd>: three tabs, search, and recently used first.</figcaption>
+    </figure>
+    <figure>
+      <img src="emoji-search.png" width="400" height="480" loading="lazy" alt="Searching for heart in SuperV shows hearts first, then kaomoji with hearts">
+      <figcaption>Search for "heart" and the matches show up across emoji and kaomoji.</figcaption>
+    </figure>
+    <p>Keyboard use is simple. Type to search, use the arrow keys to move, and press <kbd>Enter</kbd> to insert. The panel stays open so you can add another. <kbd>Shift</kbd>+<kbd>Enter</kbd> inserts and closes it. <kbd>Tab</kbd> moves between Emoji, Kaomoji and Symbols.</p>
+    <p>If you used SuperDot, the old separate emoji app, it is now part of SuperV. Installing SuperV 2 replaces it and keeps your settings. The emoji panel is one part of a bigger tool, so you also get clipboard history on <kbd>Super</kbd>+<kbd>V</kbd>, which is covered in <a href="clipboard-history-ubuntu.html">clipboard history on Ubuntu</a>.</p>
+
+    <section class="get" id="install">
+      <h2>Install SuperV</h2>
+      <p>Free and open source. On Ubuntu and Linux Mint, add the PPA so updates arrive with your normal system updates:</p>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv">copy</button></div>
+        <pre><span class="p">$ </span>sudo add-apt-repository ppa:saikatnjm/superv
+<span class="p">$ </span>sudo apt install superv</pre>
+      </div>
+      <p>Then open <b>SuperV</b> once from your app menu. That sets up <kbd>Super</kbd>+<kbd>V</kbd>. To turn on the emoji panel, click the smiley in the clipboard panel or flip the <b>Emoji panel</b> switch in the settings (⚙), then press <kbd>Super</kbd>+<kbd>.</kbd>.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download .deb</a>
+        <a class="btn ghost" href="./#install">Fedora, Arch &amp; others</a>
+      </div>
+    </section>
+
+    <h2 id="kaomoji">Kaomoji on Linux</h2>
+    <p>Kaomoji are text faces such as the shrug and the table flip. Linux desktops have no built-in picker for them, so people usually copy them from a web page. In SuperV they sit on their own tab, and they show up in search results next to emoji.</p>
+    <figure>
+      <img src="emoji-kaomoji.png" width="400" height="480" loading="lazy" alt="The Kaomoji tab in SuperV with classic emoticons, a shrug and a table flip">
+      <figcaption>The Kaomoji tab. Pick one and it is typed into your app.</figcaption>
+    </figure>
+    <p>The symbols tab covers characters that are awkward to type, such as arrows, the euro sign, degrees and accented letters.</p>
+    <p>Want more Windows-style shortcuts after this? Take a look at the <a href="snipping-tool-linux.html">Snipping Tool for Linux</a> and <a href="copy-text-from-image-linux.html">copying text from an image</a>.</p>
+
+    <h2 id="faq">Questions</h2>
+    <details><summary>How do I get an emoji keyboard on Ubuntu 24.04?</summary><div class="faq-a"><p>In GTK apps such as Text Editor, press <kbd>Ctrl</kbd>+<kbd>.</kbd> (or <kbd>Ctrl</kbd>+<kbd>;</kbd>) to open the built-in emoji chooser. For a Win+. style panel that works in every app, install SuperV, turn on its emoji panel and press <kbd>Super</kbd>+<kbd>.</kbd></p></div></details>
+    <details><summary>What is the emoji keyboard shortcut on Ubuntu?</summary><div class="faq-a"><p><kbd>Ctrl</kbd>+<kbd>.</kbd> or <kbd>Ctrl</kbd>+<kbd>;</kbd> opens the GTK emoji chooser in apps that support it. It is not a system-wide shortcut, and some apps, including LibreOffice, don't handle it everywhere. SuperV adds a system-wide <kbd>Super</kbd>+<kbd>.</kbd> shortcut.</p></div></details>
+    <details><summary>Is there an emoji picker in Linux Mint?</summary><div class="faq-a"><p>Linux Mint has no Win+. style emoji panel for the whole desktop. GTK apps can use <kbd>Ctrl</kbd>+<kbd>.</kbd> for the chooser. For one shortcut that works in every app, install SuperV and turn on the emoji panel.</p></div></details>
+    <details><summary>Does Win+. work on Linux?</summary><div class="faq-a"><p>Not on GNOME, Cinnamon, MATE or Xfce, because Win+. is a Windows shortcut (KDE Plasma has its own emoji picker on Meta+.). On Linux the Windows key is called Super, and SuperV opens its emoji, kaomoji and symbol panel on <kbd>Super</kbd>+<kbd>.</kbd> once you switch it on.</p></div></details>
+    <details><summary>How do I type kaomoji on Linux?</summary><div class="faq-a"><p>Most Linux desktops have no kaomoji picker. SuperV's panel has a Kaomoji tab with shrugs, table flips and other classics, and search finds them by name. Pick one and it is typed where you were writing.</p></div></details>
+    <details><summary>Is SuperV's emoji panel on by default?</summary><div class="faq-a"><p>No. A new SuperV install starts with the clipboard history only. Click the smiley in the clipboard panel, or use the Emoji panel switch in the settings, and <kbd>Super</kbd>+<kbd>.</kbd> starts working.</p></div></details>
+
+    <h2 id="more">More guides</h2>
+    <ul class="related">
+      <li><a href="clipboard-history-linux-mint.html">Clipboard history in Linux Mint<span>Win+V on Cinnamon, MATE and Xfce</span></a></li>
+      <li><a href="clipboard-history-ubuntu.html">Clipboard history on Ubuntu<span>22.04, 24.04 and 26.04</span></a></li>
+      <li><a href="snipping-tool-linux.html">A Snipping Tool for Linux<span>Win+Shift+S with arrows, blur and pins</span></a></li>
+      <li><a href="copy-text-from-image-linux.html">Copy text from an image on Linux<span>OCR from anywhere on screen</span></a></li>
+    </ul>
+  </div>
+</article>
+
+<section class="star" aria-labelledby="star-h">
+  <div class="wrap">
+    <h2 id="star-h">Like SuperV?</h2>
+    <p>A ⭐ on GitHub helps other Linux users find it. And if it saves you time, you can buy me a coffee.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://buymeacoffee.com/njmsaikat">☕ Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SuperV · free &amp; open source (MIT) · <a href="./">Home</a> · <a href="versions.html">Versions</a> · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
+    <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    try { var t = localStorage.getItem("superv-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("superv-theme", next); } catch (e) {}
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "copied ✓"; setTimeout(function () { b.textContent = "copy"; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+<script src="signature.js" defer></script>
+</body>
+</html>

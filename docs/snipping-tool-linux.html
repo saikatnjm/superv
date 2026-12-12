@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snipping Tool for Linux: Win+Shift+S on Ubuntu, Mint</title>
+<meta name="description" content="Looking for a snipping tool for Linux? Use Super+Shift+S for Win+Shift+S-style screenshots on Ubuntu and Mint, with arrows, blur and pins. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://saikatnjm.github.io/superv/snipping-tool-linux.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuperV">
+<meta property="og:url" content="https://saikatnjm.github.io/superv/snipping-tool-linux.html">
+<meta property="og:title" content="Snipping Tool for Linux: Win+Shift+S on Ubuntu, Mint">
+<meta property="og:description" content="Looking for a snipping tool for Linux? Use Super+Shift+S for Win+Shift+S-style screenshots on Ubuntu and Mint, with arrows, blur and pins. Free.">
+<meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snipping Tool for Linux: Win+Shift+S on Ubuntu, Mint">
+<meta name="twitter:description" content="Looking for a snipping tool for Linux? Use Super+Shift+S for Win+Shift+S-style screenshots on Ubuntu and Mint, with arrows, blur and pins. Free.">
+<meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Snipping Tool for Linux: Win+Shift+S on Ubuntu and Mint",
+      "description": "Looking for a snipping tool for Linux? Use Super+Shift+S for Win+Shift+S-style screenshots on Ubuntu and Mint, with arrows, blur and pins. Free.",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "publisher": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "image": "https://saikatnjm.github.io/superv/og-image.png",
+      "mainEntityOfPage": "https://saikatnjm.github.io/superv/snipping-tool-linux.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SuperV", "item": "https://saikatnjm.github.io/superv/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saikatnjm.github.io/superv/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "A Snipping Tool for Linux", "item": "https://saikatnjm.github.io/superv/snipping-tool-linux.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+                "@type": "Question",
+                "name": "Is there a snipping tool for Linux?",
+                "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, several. GNOME has a screenshot tool on the Print key, KDE has Spectacle, and Flameshot, Ksnip and Satty add markup. SuperV adds the Windows key combo: Super+Shift+S selects an area, lets you draw on it, then copy, save or pin it."
+                }
+        },
+        {
+                "@type": "Question",
+                "name": "What is the snipping tool shortcut on Ubuntu?",
+                "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "On GNOME, Print opens the screenshot interface and Shift+Print starts an area selection straight away. To get the Windows shortcut, turn on the screenshot switch in SuperV's settings and press Super+Shift+S."
+                }
+        },
+        {
+                "@type": "Question",
+                "name": "What is the Win+Shift+S equivalent on Linux?",
+                "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Super+Shift+S. The Super key is the Windows key on most keyboards. SuperV maps it to a Flameshot-style screenshot tool where you select an area, mark it up and copy, save or pin it."
+                }
+        },
+        {
+                "@type": "Question",
+                "name": "Is there a snipping tool on Linux Mint?",
+                "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Linux Mint has a Screenshot app, and its desktops use X11 by default, where SuperV reads the screen itself. Win+Shift+S works there once the screenshot tool is switched on in SuperV's settings."
+                }
+        },
+        {
+                "@type": "Question",
+                "name": "What is a good Flameshot alternative for Wayland or Ubuntu?",
+                "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "If Flameshot cannot capture on your GNOME Wayland session, SuperV is one option. On GNOME it uses GNOME's own instant screenshot behind the scenes, so there is no Share screenshot dialog. Ksnip and Satty are other tools to try."
+                }
+        },
+        {
+                "@type": "Question",
+                "name": "Is the SuperV screenshot tool on by default?",
+                "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. Only the clipboard history is on at first. Press Super+V, click the gear icon and turn on the screenshot switch. A feature that is off uses no memory and leaves its shortcut to your desktop."
+                }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SuperV home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#sv-logo)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperV</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#guides">Guides</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="guide">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">SuperV</a> › <a href="./#guides">Guides</a> › A Snipping Tool for Linux</p>
+    <p class="kicker">Screenshot guide</p>
+    <h1><em>Snipping Tool for Linux</em>: Win+Shift+S on Ubuntu and Mint</h1>
+    <p class="lead">Linux has good screenshot tools, but none of them is the Windows Snipping Tool out of the box. Here is what each desktop gives you, and how to get <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> back.</p>
+    <p class="byline">By <a href="https://saikatroy.netlify.app/">Saikat Roy</a>, maker of SuperV · Updated 12 December 2026 · 6 min read</p>
+
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> Linux has no tool called Snipping Tool, but you can get the same thing. Install SuperV, press <kbd>Super</kbd>+<kbd>V</kbd>, click the gear and turn on the screenshot switch. From then on <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> (the Windows key is Super) freezes the screen, lets you select an area, draw on it, and then copy, save or pin it. On GNOME and Ubuntu you can also use <kbd>Print</kbd> without installing anything.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page"><b>On this page</b>
+      <ol>
+        <li><a href="#builtin">Snipping tool on Ubuntu and the Print key</a></li>
+        <li><a href="#mint">Snipping tool on Linux Mint</a></li>
+        <li><a href="#win-shift-s">Win+Shift+S on Linux</a></li>
+        <li><a href="#compare">Snipping tool Linux alternatives compared</a></li>
+        <li><a href="#superv">How SuperV works as a snipping tool</a></li>
+        <li><a href="#flameshot-wayland">Flameshot alternative for Wayland and Ubuntu</a></li>
+        <li><a href="#install">Install SuperV</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#more">More guides</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="builtin">Snipping tool on Ubuntu and the Print key</h2>
+    <p>If you use Ubuntu or another GNOME desktop, you already have a screenshot tool. Press <kbd>Print</kbd> and GNOME opens its screenshot interface, where you choose an area, a window or the whole screen. <kbd>Shift</kbd>+<kbd>Print</kbd> starts an area selection straight away. <kbd>Alt</kbd>+<kbd>Print</kbd> takes the active window at once. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Print</kbd> copies a selected area to the clipboard.</p>
+    <p>That covers the "snipping tool ubuntu shortcut" question. It is a fine capture tool. For arrows, boxes or blur you need another app, and many people reach for Flameshot or Ksnip. KDE is different: its screenshot tool, Spectacle, includes annotation.</p>
+
+    <h2 id="mint">Snipping tool on Linux Mint</h2>
+    <p>Linux Mint ships a Screenshot app, and <kbd>Print</kbd> is the usual key. Mint's desktops (Cinnamon, MATE and Xfce) run on X11 by default, which makes third-party screenshot tools simpler than on Wayland. SuperV reads the screen directly there.</p>
+    <p>If you came from our <a href="clipboard-history-linux-mint.html">Linux Mint clipboard guide</a>, you already have SuperV. The screenshot tool is one more switch.</p>
+
+    <h2 id="win-shift-s">Win+Shift+S on Linux</h2>
+    <p>On Windows, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> dims the screen and lets you drag over what you want. Many people want the same key on Linux. The "win shift s equivalent linux" is <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, because Super is the Windows key. Your desktop does not set that shortcut to anything useful, so you need a tool that claims it. That is what SuperV does, once you switch the screenshot tool on. The same goes for "win shift s linux mint": the shortcut and the steps are the same.</p>
+
+    <h2 id="compare">Snipping tool Linux alternatives compared</h2>
+    <p>Here is how the usual options differ. I have only listed what I could check.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tool</th><th>Shortcut</th><th>Markup</th><th>On GNOME Wayland</th></tr></thead>
+      <tbody>
+        <tr><td>GNOME screenshot UI (Ubuntu)</td><td><kbd>Print</kbd></td><td>Capture only; use another app to mark up</td><td>Built in</td></tr>
+        <tr><td>KDE Spectacle</td><td>KDE's own key</td><td>Built-in annotation</td><td>For KDE</td></tr>
+        <tr><td>Flameshot</td><td>You set one</td><td>Yes</td><td>Often needs portal permission or a custom shortcut</td></tr>
+        <tr><td>Ksnip</td><td>You set one</td><td>Yes</td><td>Global hotkeys do not work on Wayland, per its project page</td></tr>
+        <tr><td>SuperV</td><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Pen, line, arrow, box, circle, marker, text, pixelate, numbers</td><td>Uses GNOME's instant screenshot, no dialog</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Satty is another annotation tool, written for Wayland and often used on Sway or Hyprland with grim and slurp. It is a good fit if you already live in that setup.</p>
+
+    <h2 id="superv">How SuperV works as a snipping tool</h2>
+    <p>SuperV is a free clipboard manager with the Windows shortcuts you know. Its screenshot tool is Flameshot-style. It is <b>off by default</b>. Press <kbd>Super</kbd>+<kbd>V</kbd>, click the gear and turn on the screenshot switch. Turning it on registers the shortcut with your desktop. Turning it off gives the shortcut back.</p>
+    <p>After that, press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>:</p>
+    <ol>
+      <li>The screen freezes at once.</li>
+      <li>Drag to select an area. Resize it with its handles, or move it.</li>
+      <li>Draw on it: pen, line, arrow, rectangle, circle, marker, text, pixelate (blur) or numbers.</li>
+      <li>Copy it, save it, pin it on top of everything, or copy its text.</li>
+    </ol>
+    <p>The keys are one letter each. <kbd>A</kbd> is arrow, <kbd>R</kbd> is rectangle, <kbd>T</kbd> is text, <kbd>B</kbd> is pixelate and <kbd>N</kbd> is numbers. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes, <kbd>Enter</kbd> copies, <kbd>Ctrl</kbd>+<kbd>S</kbd> saves, <kbd>Ctrl</kbd>+<kbd>P</kbd> pins, <kbd>Ctrl</kbd>+<kbd>A</kbd> takes the whole screen and <kbd>Esc</kbd> closes. A pinned shot stays on top of other windows, so you can keep a reference in view while you work.</p>
+    <p>The picture also lands in your clipboard history, so you can paste it again later. The panel is the one in our <a href="clipboard-history-ubuntu.html">Ubuntu clipboard history guide</a>.</p>
+    <figure>
+      <img src="screenshot-dark.png" alt="SuperV clipboard history panel with a chart image in the list" width="382" height="622" loading="lazy">
+      <figcaption>Images sit in the clipboard history next to your text.</figcaption>
+    </figure>
+    <p>Need the words from a picture instead? The same screen-freeze trick copies text: see <a href="copy-text-from-image-linux.html">copy text from an image on Linux</a>. For the full feature list, see <a href="./#features">SuperV's features</a>.</p>
+
+    <h2 id="flameshot-wayland">Flameshot alternative for Wayland and Ubuntu</h2>
+    <p>Flameshot is popular, and it works well on X11. On GNOME with Wayland, people often hit an "unable to capture" error. Flameshot's own Wayland guide covers it, and the cause is screenshot permission through the desktop portal. Packaging matters too: a Flameshot developer has reported that the Snap and Flatpak builds fail on GNOME by default.</p>
+    <p>SuperV takes another route. On GNOME (Wayland) it uses GNOME's own instant screenshot (<kbd>Shift</kbd>+<kbd>Print</kbd>) behind the scenes, so there is no "Share screenshot?" dialog. The file GNOME saves is removed. On X11 (Mint, Xfce, MATE) it reads the screen itself. Other Wayland desktops are asked through the desktop portal, which may show a dialog.</p>
+    <p>So if you search for a "flameshot alternative ubuntu" or a "flameshot alternative wayland", SuperV is worth a try. It is not a full Flameshot clone, so check the list above against what you need.</p>
+
+    <section class="get" id="install">
+      <h2>Install SuperV</h2>
+      <p>Free and open source. On Ubuntu and Linux Mint, add the PPA so updates arrive with your normal system updates:</p>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv">copy</button></div>
+        <pre><span class="p">$ </span>sudo add-apt-repository ppa:saikatnjm/superv
+<span class="p">$ </span>sudo apt install superv</pre>
+      </div>
+      <p>Then open <b>SuperV</b> once from your app menu. That sets up <kbd>Super</kbd>+<kbd>V</kbd>. The screenshot tool is turned on in SuperV's settings: press <kbd>Super</kbd>+<kbd>V</kbd>, click the gear and switch on the screenshot option.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download .deb</a>
+        <a class="btn ghost" href="./#install">Fedora, Arch &amp; others</a>
+      </div>
+    </section>
+
+
+    <h2 id="faq">Questions</h2>
+        <details><summary>Is there a snipping tool for Linux?</summary><div class="faq-a"><p>Yes, several. GNOME has a screenshot tool on the Print key, KDE has Spectacle, and Flameshot, Ksnip and Satty add markup. SuperV adds the Windows key combo: Super+Shift+S selects an area, lets you draw on it, then copy, save or pin it.</p></div></details>
+    <details><summary>What is the snipping tool shortcut on Ubuntu?</summary><div class="faq-a"><p>On GNOME, Print opens the screenshot interface and Shift+Print starts an area selection straight away. To get the Windows shortcut, turn on the screenshot switch in SuperV's settings and press Super+Shift+S.</p></div></details>
+    <details><summary>What is the Win+Shift+S equivalent on Linux?</summary><div class="faq-a"><p>Super+Shift+S. The Super key is the Windows key on most keyboards. SuperV maps it to a Flameshot-style screenshot tool where you select an area, mark it up and copy, save or pin it.</p></div></details>
+    <details><summary>Is there a snipping tool on Linux Mint?</summary><div class="faq-a"><p>Linux Mint has a Screenshot app, and its desktops use X11 by default, where SuperV reads the screen itself. Win+Shift+S works there once the screenshot tool is switched on in SuperV's settings.</p></div></details>
+    <details><summary>What is a good Flameshot alternative for Wayland or Ubuntu?</summary><div class="faq-a"><p>If Flameshot cannot capture on your GNOME Wayland session, SuperV is one option. On GNOME it uses GNOME's own instant screenshot behind the scenes, so there is no Share screenshot dialog. Ksnip and Satty are other tools to try.</p></div></details>
+    <details><summary>Is the SuperV screenshot tool on by default?</summary><div class="faq-a"><p>No. Only the clipboard history is on at first. Press Super+V, click the gear icon and turn on the screenshot switch. A feature that is off uses no memory and leaves its shortcut to your desktop.</p></div></details>
+
+    <h2 id="more">More guides</h2>
+    <ul class="related">
+      <li><a href="clipboard-history-linux-mint.html">Clipboard history in Linux Mint<span>Win+V on Cinnamon, MATE and Xfce</span></a></li>
+      <li><a href="clipboard-history-ubuntu.html">Clipboard history on Ubuntu<span>22.04, 24.04 and 26.04</span></a></li>
+      <li><a href="emoji-keyboard-linux.html">Emoji keyboard on Linux<span>Win+. on Ubuntu and Mint</span></a></li>
+      <li><a href="copy-text-from-image-linux.html">Copy text from an image on Linux<span>OCR from anywhere on screen</span></a></li>
+    </ul>
+  </div>
+</article>
+
+<section class="star" aria-labelledby="star-h">
+  <div class="wrap">
+    <h2 id="star-h">Like SuperV?</h2>
+    <p>A ⭐ on GitHub helps other Linux users find it. And if it saves you time, you can buy me a coffee.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://buymeacoffee.com/njmsaikat">☕ Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SuperV · free &amp; open source (MIT) · <a href="./">Home</a> · <a href="versions.html">Versions</a> · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
+    <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    try { var t = localStorage.getItem("superv-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("superv-theme", next); } catch (e) {}
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "copied ✓"; setTimeout(function () { b.textContent = "copy"; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+<script src="signature.js" defer></script>
+</body>
+</html>

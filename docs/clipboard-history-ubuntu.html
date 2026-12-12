@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipboard History on Ubuntu: Win+V Guide (22.04-26.04)</title>
+<meta name="description" content="Does Ubuntu have clipboard history? Not built in on 22.04, 24.04 or 26.04. Compare the extensions and apps, or get Win+V on GNOME Wayland with SuperV.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://saikatnjm.github.io/superv/clipboard-history-ubuntu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuperV">
+<meta property="og:url" content="https://saikatnjm.github.io/superv/clipboard-history-ubuntu.html">
+<meta property="og:title" content="Clipboard History on Ubuntu: Win+V Guide (22.04-26.04)">
+<meta property="og:description" content="Does Ubuntu have clipboard history? Not built in on 22.04, 24.04 or 26.04. Compare the extensions and apps, or get Win+V on GNOME Wayland with SuperV.">
+<meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clipboard History on Ubuntu: Win+V Guide (22.04-26.04)">
+<meta name="twitter:description" content="Does Ubuntu have clipboard history? Not built in on 22.04, 24.04 or 26.04. Compare the extensions and apps, or get Win+V on GNOME Wayland with SuperV.">
+<meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Clipboard history on Ubuntu: how to get Win+V",
+      "description": "Does Ubuntu have clipboard history? Not built in on 22.04, 24.04 or 26.04. Compare the extensions and apps, or get Win+V on GNOME Wayland with SuperV.",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "publisher": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "image": "https://saikatnjm.github.io/superv/og-image.png",
+      "mainEntityOfPage": "https://saikatnjm.github.io/superv/clipboard-history-ubuntu.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SuperV", "item": "https://saikatnjm.github.io/superv/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saikatnjm.github.io/superv/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "Clipboard history on Ubuntu", "item": "https://saikatnjm.github.io/superv/clipboard-history-ubuntu.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Does Ubuntu 24.04 have clipboard history?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ubuntu 24.04 uses GNOME 46, which has no clipboard history of its own. You need an extension, an app, or a tool like SuperV that adds a Super+V panel."}},
+        {"@type": "Question", "name": "Does Ubuntu 26.04 have clipboard history?", "acceptedAnswer": {"@type": "Answer", "text": "Not that I could find. Ubuntu 26.04 ships GNOME 50, and GNOME's own forum says there is no built-in clipboard manager, only an open design discussion. Extensions that worked on older releases may need a GNOME 50 version, so check before you rely on one."}},
+        {"@type": "Question", "name": "How do I get Win+V on Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "Install a clipboard manager that listens for Super+V. SuperV does this out of the box: add the PPA, install it, open it once, and Super+V shows your last 25 copies. On Ubuntu that key normally opens the notification list, and SuperV moves it out of the way and gives it back if you uninstall."}},
+        {"@type": "Question", "name": "Is there a clipboard history extension for Ubuntu GNOME?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Clipboard Indicator and Pano are GNOME Shell extensions. Extensions are tied to a GNOME version, so open the extension page and check that it lists the GNOME version your Ubuntu uses (42 on 22.04, 46 on 24.04, 50 on 26.04)."}},
+        {"@type": "Question", "name": "Which clipboard manager works on Wayland in Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "SuperV is built for it: Ubuntu's default GNOME Wayland session is fully supported, including copying from and pasting into native Wayland apps. GNOME Shell extensions also run inside the Wayland session. For other apps, check their Wayland notes before you commit to one."}},
+        {"@type": "Question", "name": "Does SuperV send my clipboard anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. SuperV never uses the network: no telemetry, no analytics, no update checks. History is stored in a folder only your user can read, and unpinned items are wiped on reboot."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SuperV home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#sv-logo)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperV</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#guides">Guides</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="guide">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">SuperV</a> › <a href="./#guides">Guides</a> › Clipboard history on Ubuntu</p>
+    <p class="kicker">Ubuntu guide</p>
+    <h1><em>Clipboard history on Ubuntu</em>: how to get Win+V</h1>
+    <p class="lead">You copy something, then copy something else, and the first thing is gone. Clipboard history on Ubuntu is not built in, but you can add it in a couple of minutes.</p>
+    <p class="byline">By <a href="https://saikatroy.netlify.app/">Saikat Roy</a>, maker of SuperV · Updated 12 December 2026 · 7 min read</p>
+
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> Ubuntu 22.04, 24.04 and 26.04 have no built-in clipboard history. To get one like Windows' Win+V:</p>
+      <ol>
+        <li>Add the PPA: <code class="inl">sudo add-apt-repository ppa:saikatnjm/superv</code></li>
+        <li>Install it: <code class="inl">sudo apt install superv</code></li>
+        <li>Open <b>SuperV</b> once from the app menu.</li>
+        <li>Press <kbd>Super</kbd>+<kbd>V</kbd> to see your last 25 copies, then click one to paste it.</li>
+      </ol>
+    </div>
+
+    <nav class="toc" aria-label="On this page"><b>On this page</b>
+      <ol>
+        <li><a href="#built-in">Does Ubuntu have clipboard history built in?</a></li>
+        <li><a href="#ubuntu-22-04-24-04-26-04">Clipboard history on Ubuntu 22.04, 24.04 and 26.04</a></li>
+        <li><a href="#extension">Clipboard history extensions for Ubuntu GNOME</a></li>
+        <li><a href="#manager">Clipboard manager apps for Ubuntu</a></li>
+        <li><a href="#compare">Extension, app or SuperV?</a></li>
+        <li><a href="#win-v">Win+V on Ubuntu with SuperV</a></li>
+        <li><a href="#wayland">Clipboard manager on Wayland</a></li>
+        <li><a href="#install">Install SuperV</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#more">More guides</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="built-in">Does Ubuntu have clipboard history built in?</h2>
+    <p>No. If you want <b>clipboard history on Ubuntu</b>, you have to add something. Ubuntu's desktop is GNOME, and GNOME has no clipboard history of its own. You copy a thing, you copy another thing, and the first one is gone.</p>
+    <p>This is not a secret setting you missed. GNOME's own forum has a thread called "How come GNOME does not have a clipboard manager?". The answers say clipboard managers confused many people, and that keeping history around can leak passwords. A designer is looking at it, but nothing has shipped.</p>
+    <p>One more thing trips people up. On Windows, <kbd>Win</kbd>+<kbd>V</kbd> opens the clipboard history. On Ubuntu, <kbd>Super</kbd>+<kbd>V</kbd> opens the notification list. The key is the same, but the job is different.</p>
+
+    <h2 id="ubuntu-22-04-24-04-26-04">Clipboard history on Ubuntu 22.04, 24.04 and 26.04</h2>
+    <p>The short version is that all three behave the same. None has a clipboard history built in. What changes is the GNOME version, and that matters for extensions.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ubuntu</th><th>GNOME</th><th>Built-in clipboard history</th></tr></thead>
+        <tbody>
+          <tr><th>22.04 LTS</th><td>42</td><td class="n">No</td></tr>
+          <tr><th>24.04 LTS</th><td>46</td><td class="n">No</td></tr>
+          <tr><th>26.04 LTS</th><td>50</td><td class="n">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>On <b>clipboard history Ubuntu 24.04</b> you hit this the moment you try. The same is true on 22.04. On 26.04 it is the same story, and the GNOME forum thread above also notes that several clipboard extensions broke with GNOME 50. That is the main risk with extensions: they follow the GNOME version, not the Ubuntu one.</p>
+
+    <h2 id="extension">Clipboard history extensions for Ubuntu GNOME</h2>
+    <p>The usual answer to <b>clipboard history Ubuntu extension</b> is a GNOME Shell extension. Two names come up a lot.</p>
+    <ul>
+      <li><b>Clipboard Indicator</b> puts an icon in the top bar and keeps a list of what you copied.</li>
+      <li><b>Pano</b> shows previews of copied items, grouped with tags. On Ubuntu it needs two packages first: <code class="inl">gir1.2-gda-5.0</code> and <code class="inl">gir1.2-gsound-1.0</code>.</li>
+    </ul>
+    <p>Both install from extensions.gnome.org. Before you do, check that the page lists your GNOME version. When Ubuntu 24.04 was new, Ubuntu Handbook noted that Pano's page did not yet support GNOME 46. Things may have changed since, so look at the page, not at old guides.</p>
+    <p>If you try an extension and want to be sure it works, restart your session after installing it. If the list stays empty, the extension probably does not support your GNOME version yet.</p>
+
+    <h2 id="manager">Clipboard manager apps for Ubuntu</h2>
+    <p>If you do not want an extension, there are normal apps too. Searching for a <b>clipboard manager Ubuntu</b> users trust gives you these:</p>
+    <ul>
+      <li><b>GPaste</b> suits GNOME and handles images. Install it with <code class="inl">sudo apt install gpaste-2</code>. Its own GNOME extension is no longer on the official extensions site, according to It's FOSS, but Ubuntu packages one as <code class="inl">gnome-shell-extension-gpaste</code>.</li>
+      <li><b>CopyQ</b> has the most features: search, pinning, tags, and history that survives a reboot. Install it with <code class="inl">sudo apt install copyq</code>.</li>
+      <li><b>Diodon</b> is a simple tray app with image support. It was made for Unity, and the It's FOSS writer found that it worked on GNOME and KDE too. Install it with <code class="inl">sudo apt install diodon</code>.</li>
+    </ul>
+    <p>All three are in Ubuntu's repositories. None of them copies the Windows panel, so you will open them from a tray icon or set your own shortcut.</p>
+
+    <h2 id="compare">Extension, app or SuperV?</h2>
+    <p>Here is how they line up. I only list what I could check, and "check" means check the page for your version.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Option</th><th>What it is</th><th>Things to know</th></tr></thead>
+        <tbody>
+          <tr><th>Clipboard Indicator</th><td>GNOME Shell extension</td><td>Top-bar icon. Tied to the GNOME version, so check it supports yours.</td></tr>
+          <tr><th>Pano</th><td>GNOME Shell extension</td><td>Previews and tags. Needs two extra packages. Check GNOME version support.</td></tr>
+          <tr><th>GPaste</th><td>App, in Ubuntu's repos</td><td>Made for GNOME, handles images. Extension is packaged separately.</td></tr>
+          <tr><th>CopyQ</th><td>App, in Ubuntu's repos</td><td>Most features, history survives reboots. A tray app, not a Win+V panel.</td></tr>
+          <tr><th>Diodon</th><td>App, in Ubuntu's repos</td><td>Simple tray app, made for Unity.</td></tr>
+          <tr><th>SuperV</th><td>One small C program, from a PPA</td><td><kbd>Super</kbd>+<kbd>V</kbd> panel like Windows. Not a GNOME extension, so it does not depend on a GNOME Shell extension version.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you want a rich tool with scripting and tags, CopyQ is a fair pick. If you want the top bar and nothing else, an extension is fine. If you just miss <kbd>Win</kbd>+<kbd>V</kbd>, keep reading.</p>
+
+    <h2 id="win-v">Win+V on Ubuntu with SuperV</h2>
+    <p>I made SuperV because I missed the Windows panel. Press <kbd>Super</kbd>+<kbd>V</kbd> and you see the last 25 texts and images you copied, newest first. Click one, or use the arrow keys and <kbd>Enter</kbd>, and it pastes into the app you were using.</p>
+    <figure>
+      <img src="screenshot-dark.png" alt="SuperV clipboard history panel on Ubuntu showing a message, an SQL query, a pinned link, a chart and a docker command" width="382" height="622" loading="lazy">
+      <figcaption>The panel opened with Super+V. Text and images sit in one list.</figcaption>
+    </figure>
+    <p>Here is what it does that matters day to day:</p>
+    <ul>
+      <li><b>Pinned items.</b> Pin a snippet you paste all the time and it survives restarts. Everything else clears on reboot.</li>
+      <li><b>Ticks on what you pasted.</b> Paste ten things in a row and each one gets a tick, so you never lose your place. The next time you open the panel it starts on the next item.</li>
+      <li><b>Copy again, move to top.</b> Copying something twice does not fill the list with duplicates.</li>
+      <li><b>Your own shortcut.</b> If <kbd>Super</kbd>+<kbd>V</kbd> clashes with something, pick another in the settings.</li>
+      <li><b>Password managers.</b> Copies marked as secret, such as from KeePassXC, are not recorded.</li>
+    </ul>
+    <figure>
+      <img src="screenshot-menu.png" alt="SuperV clipboard panel with the three-dot menu open showing Delete, Pin and Clear all" width="382" height="622" loading="lazy">
+      <figcaption>The ⋯ menu on each item: Delete, Pin, Clear all.</figcaption>
+    </figure>
+    <p>It is also small. SuperV is a single C program, about 360 KB, and it uses about 5.5 MB of memory with only the clipboard on. It never touches the network. The full list is on the <a href="./#features">features section</a> of the home page.</p>
+    <p>Only the clipboard is on after you install. The emoji panel, screenshots and other shortcuts are off until you turn them on in the settings. If you later want emoji too, see the <a href="emoji-keyboard-linux.html">emoji keyboard guide</a>. Coming from Mint? The <a href="clipboard-history-linux-mint.html">Linux Mint clipboard guide</a> covers that desktop.</p>
+
+    <h2 id="wayland">Clipboard manager on Wayland</h2>
+    <p>Ubuntu's default session is GNOME on Wayland, and people often ask if a <b>clipboard manager on Wayland</b> works at all. It depends on the tool, so read its notes for your Ubuntu version.</p>
+    <p>For SuperV the answer is yes. GNOME on Wayland is fully supported. SuperV watches the clipboard through X11/XWayland, and GNOME keeps the Wayland and XWayland clipboards in sync, so copies from native Wayland apps are captured too. When you pick an item, SuperV presses <kbd>Shift</kbd>+<kbd>Insert</kbd> through a virtual keyboard, which pastes in normal apps and in terminals.</p>
+    <p>One honest note. Click-to-paste uses a permission for <code class="inl">/dev/uinput</code>, and the package sets that up for you. If an item is copied but not pasted, run <code class="inl">superv --doctor</code> and it will tell you what is missing.</p>
+
+    <section class="get" id="install">
+      <h2 id="install-superv">Install SuperV</h2>
+      <p>Free and open source. The PPA covers Ubuntu 22.04, 24.04, 26.04 and 26.10, so updates arrive with your normal system updates:</p>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv">copy</button></div>
+        <pre><span class="p">$ </span>sudo add-apt-repository ppa:saikatnjm/superv
+<span class="p">$ </span>sudo apt install superv</pre>
+      </div>
+      <p>Then open <b>SuperV</b> once from your app menu. That sets up <kbd>Super</kbd>+<kbd>V</kbd>.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download .deb</a>
+        <a class="btn ghost" href="./#install">Fedora, Arch &amp; others</a>
+      </div>
+    </section>
+
+    <h2 id="faq">Questions</h2>
+    <details open><summary>Does Ubuntu 24.04 have clipboard history?</summary><div class="faq-a"><p>No. Ubuntu 24.04 uses GNOME 46, which has no clipboard history of its own. You need an extension, an app, or a tool like SuperV that adds a <kbd>Super</kbd>+<kbd>V</kbd> panel.</p></div></details>
+    <details><summary>Does Ubuntu 26.04 have clipboard history?</summary><div class="faq-a"><p>Not that I could find. Ubuntu 26.04 ships GNOME 50, and GNOME's own forum says there is no built-in clipboard manager, only an open design discussion. Extensions that worked on older releases may need a GNOME 50 version, so check before you rely on one.</p></div></details>
+    <details><summary>How do I get Win+V on Ubuntu?</summary><div class="faq-a"><p>Install a clipboard manager that listens for <kbd>Super</kbd>+<kbd>V</kbd>. SuperV does this out of the box: add the PPA, install it, open it once, and <kbd>Super</kbd>+<kbd>V</kbd> shows your last 25 copies. On Ubuntu that key normally opens the notification list, and SuperV moves it out of the way and gives it back if you uninstall.</p></div></details>
+    <details><summary>Is there a clipboard history extension for Ubuntu GNOME?</summary><div class="faq-a"><p>Yes. Clipboard Indicator and Pano are GNOME Shell extensions. Extensions are tied to a GNOME version, so open the extension page and check that it lists the GNOME version your Ubuntu uses (42 on 22.04, 46 on 24.04, 50 on 26.04).</p></div></details>
+    <details><summary>Which clipboard manager works on Wayland in Ubuntu?</summary><div class="faq-a"><p>SuperV is built for it: Ubuntu's default GNOME Wayland session is fully supported, including copying from and pasting into native Wayland apps. GNOME Shell extensions also run inside the Wayland session. For other apps, check their Wayland notes before you commit to one.</p></div></details>
+    <details><summary>Does SuperV send my clipboard anywhere?</summary><div class="faq-a"><p>No. SuperV never uses the network: no telemetry, no analytics, no update checks. History is stored in a folder only your user can read, and unpinned items are wiped on reboot.</p></div></details>
+
+    <h2 id="more">More guides</h2>
+    <ul class="related">
+      <li><a href="clipboard-history-linux-mint.html">Clipboard history in Linux Mint<span>Win+V on Cinnamon, MATE and Xfce</span></a></li>
+      <li><a href="snipping-tool-linux.html">A Snipping Tool for Linux<span>Win+Shift+S with arrows, blur and pins</span></a></li>
+      <li><a href="emoji-keyboard-linux.html">Emoji keyboard on Linux<span>Win+. on Ubuntu and Mint</span></a></li>
+      <li><a href="copy-text-from-image-linux.html">Copy text from an image on Linux<span>OCR from anywhere on screen</span></a></li>
+    </ul>
+  </div>
+</article>
+
+<section class="star" aria-labelledby="star-h">
+  <div class="wrap">
+    <h2 id="star-h">Like SuperV?</h2>
+    <p>A ⭐ on GitHub helps other Linux users find it. And if it saves you time, you can buy me a coffee.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://buymeacoffee.com/njmsaikat">☕ Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SuperV · free &amp; open source (MIT) · <a href="./">Home</a> · <a href="versions.html">Versions</a> · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
+    <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    try { var t = localStorage.getItem("superv-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("superv-theme", next); } catch (e) {}
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "copied ✓"; setTimeout(function () { b.textContent = "copy"; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+<script src="signature.js" defer></script>
+</body>
+</html>

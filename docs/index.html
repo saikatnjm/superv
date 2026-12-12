@@ -249,6 +249,11 @@
   .answer kbd, .sub kbd, .lead kbd, .feat kbd, .way kbd { box-shadow: none; padding: 0 6px; font-size: .82em; line-height: 1.6; vertical-align: 1px; }
   code.inl { background: var(--bg-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; font-size: .88em; }
 
+  .guides { border-top: 1px solid var(--line); }
+  .guides a.feat { display: block; height: 100%; color: var(--text); }
+  .guides a.feat:hover { border-color: var(--accent); text-decoration: none; }
+  .guides a.feat h3 { color: var(--text); }
+  .guides .feat kbd { box-shadow: none; padding: 0 6px; font-size: .82em; line-height: 1.6; vertical-align: 1px; }
   .star { text-align: center; }
   .star h2 { margin-bottom: 10px; }
   .star .sub { margin: 0 auto 28px; }
@@ -286,6 +291,7 @@
       <a href="#features">Features</a>
       <a href="#compare">Windows vs SuperV</a>
       <a href="#install">Install</a>
+      <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
       <a href="versions.html">Versions</a>
       <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
@@ -636,6 +642,21 @@
         <p>Your desktop's shortcuts are restored. Your history and settings are kept in case you reinstall; to delete them too, run <code class="inl">rm -r ~/.local/share/superv ~/.config/superv</code>.</p>
       </div></details>
     </div>
+  </div>
+</section>
+
+<section id="guides" class="guides" aria-labelledby="guides-h">
+  <div class="wrap">
+    <p class="eyebrow">Guides</p>
+    <h2 id="guides-h">Windows habits, on Linux</h2>
+    <p class="sub">Step-by-step guides for the shortcuts people miss most after switching, with the built-in options and the alternatives side by side.</p>
+    <ul class="grid">
+      <li><a class="feat" href="clipboard-history-linux-mint.html"><h3>Clipboard history in Linux Mint</h3><p>See and paste what you copied with <kbd>Super</kbd>+<kbd>V</kbd> on Cinnamon, MATE and Xfce.</p></a></li>
+      <li><a class="feat" href="clipboard-history-ubuntu.html"><h3>Clipboard history on Ubuntu</h3><p>Win+V on Ubuntu 22.04, 24.04 and 26.04, on Wayland and X11.</p></a></li>
+      <li><a class="feat" href="snipping-tool-linux.html"><h3>A Snipping Tool for Linux</h3><p><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> with arrows, text, blur and pinned captures.</p></a></li>
+      <li><a class="feat" href="emoji-keyboard-linux.html"><h3>Emoji keyboard on Linux</h3><p>The Win+. emoji panel on Ubuntu and Linux Mint, in every app.</p></a></li>
+      <li><a class="feat" href="copy-text-from-image-linux.html"><h3>Copy text from an image on Linux</h3><p>Offline OCR from anywhere on screen, like PowerToys' Text Extractor.</p></a></li>
+    </ul>
   </div>
 </section>
 
