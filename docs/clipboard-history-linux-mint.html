@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipboard History in Linux Mint: Win+V-Style Guide</title>
+<meta name="description" content="Linux Mint has no built-in clipboard history. Compare CopyQ, Diodon and GPaste, or get a Win+V-style panel on Cinnamon, MATE and Xfce with SuperV.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://saikatnjm.github.io/superv/clipboard-history-linux-mint.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuperV">
+<meta property="og:url" content="https://saikatnjm.github.io/superv/clipboard-history-linux-mint.html">
+<meta property="og:title" content="Clipboard History in Linux Mint: Win+V-Style Guide">
+<meta property="og:description" content="Linux Mint has no built-in clipboard history. Compare CopyQ, Diodon and GPaste, or get a Win+V-style panel on Cinnamon, MATE and Xfce with SuperV.">
+<meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clipboard History in Linux Mint: Win+V-Style Guide">
+<meta name="twitter:description" content="Linux Mint has no built-in clipboard history. Compare CopyQ, Diodon and GPaste, or get a Win+V-style panel on Cinnamon, MATE and Xfce with SuperV.">
+<meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Clipboard history in Linux Mint (and a Win+V shortcut)",
+      "description": "Linux Mint has no built-in clipboard history. Compare CopyQ, Diodon and GPaste, or get a Win+V-style panel on Cinnamon, MATE and Xfce with SuperV.",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "publisher": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "image": "https://saikatnjm.github.io/superv/og-image.png",
+      "mainEntityOfPage": "https://saikatnjm.github.io/superv/clipboard-history-linux-mint.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SuperV", "item": "https://saikatnjm.github.io/superv/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saikatnjm.github.io/superv/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "Clipboard history in Linux Mint", "item": "https://saikatnjm.github.io/superv/clipboard-history-linux-mint.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"How do I enable clipboard history in Linux Mint?","acceptedAnswer":{"@type":"Answer","text":"There is nothing to switch on, because Cinnamon does not ship a clipboard history. You install a clipboard manager instead. SuperV is one that works like Windows: install it from the PPA, open it once from the Menu, then press Super+V."}},
+        {"@type":"Question","name":"How do I see my clipboard history in Linux Mint?","acceptedAnswer":{"@type":"Answer","text":"Once a clipboard manager is installed, open its panel. With SuperV that is Super+V, which shows the last 25 texts and images you copied, plus any pinned items. With CopyQ or Diodon, open the tray icon or use the shortcut you set."}},
+        {"@type":"Question","name":"Does Windows + V work in Linux Mint?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Windows' Win+V is a Windows feature, and Mint has no panel behind that key out of the box. SuperV adds the same shortcut using the Super key, which is the Windows key on most keyboards."}},
+        {"@type":"Question","name":"What is the best clipboard manager for Linux Mint Cinnamon?","acceptedAnswer":{"@type":"Answer","text":"It depends on what you want. CopyQ has the most features and works on Cinnamon, MATE and Xfce. GPaste has a Cinnamon applet but some users report problems on newer versions. SuperV is the closest to Windows' Win+V: one key, a simple panel, and almost nothing to configure."}},
+        {"@type":"Question","name":"Is there a clipboard app for Linux Mint that works on Xfce and MATE too?","acceptedAnswer":{"@type":"Answer","text":"Yes. CopyQ and SuperV both work on Cinnamon, MATE and Xfce. SuperV is built on GTK 3, which Mint already uses, and it never touches the network."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SuperV home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#sv-logo)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperV</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#guides">Guides</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="guide">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">SuperV</a> › <a href="./#guides">Guides</a> › Clipboard history in Linux Mint</p>
+    <p class="kicker">Linux Mint guide</p>
+    <h1><em>Clipboard history in Linux Mint</em> (and a Win+V shortcut)</h1>
+    <p class="lead">Linux Mint has no clipboard history out of the box. Here is how to add one, what the options are, and how to get the Windows <kbd>Win</kbd>+<kbd>V</kbd> panel on Cinnamon, MATE and Xfce.</p>
+    <p class="byline">By <a href="https://saikatroy.netlify.app/">Saikat Roy</a>, maker of SuperV · Updated 12 December 2026 · 6 min read</p>
+
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> To get clipboard history in Linux Mint, install a clipboard manager. The quickest way to a Windows-style one:</p>
+      <ol>
+        <li>Open a terminal and run <code class="inl">sudo add-apt-repository ppa:saikatnjm/superv</code>, then <code class="inl">sudo apt install superv</code>.</li>
+        <li>Open <b>SuperV</b> once from the Menu. That sets up the shortcut.</li>
+        <li>Copy a few things, then press <kbd>Super</kbd>+<kbd>V</kbd> to see them.</li>
+        <li>Click an item, or press <kbd>Enter</kbd>, to paste it.</li>
+      </ol>
+    </div>
+
+    <nav class="toc" aria-label="On this page"><b>On this page</b>
+      <ol>
+        <li><a href="#builtin">Does Linux Mint have clipboard history?</a></li>
+        <li><a href="#enable">How to enable clipboard history in Linux Mint</a></li>
+        <li><a href="#options">Clipboard manager for Linux Mint Cinnamon: the options</a></li>
+        <li><a href="#windows-v">Windows + V on Linux Mint</a></li>
+        <li><a href="#superv">See your clipboard history in Linux Mint with SuperV</a></li>
+        <li><a href="#best">Best clipboard manager for Linux Mint: which one?</a></li>
+        <li><a href="#xfce-mate">Clipboard app for Linux Mint on MATE and Xfce</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </nav>
+
+
+    <h2 id="builtin">Does Linux Mint have clipboard history?</h2>
+    <p>No. Cinnamon, Mint's main desktop, does not ship a clipboard history. Copy something new and the old thing is gone. If you came from Windows, where <kbd>Win</kbd>+<kbd>V</kbd> shows your last copies, that feels like something is missing.</p>
+    <p>The good news is that it is easy to add. Mint has an applet catalogue (the Cinnamon Spices) and its software sources carry clipboard managers such as CopyQ. The rest of this guide shows what is out there, what each one is like, and how to get a Windows-style panel.</p>
+
+    <h2 id="enable">How to enable clipboard history in Linux Mint</h2>
+    <p>There is no switch in System Settings for this. To enable clipboard history in Linux Mint you install a clipboard manager. It watches what you copy and keeps a list.</p>
+    <p>The quickest route, if you want the Windows feel, is SuperV. The steps are in the short answer above, and the full install box is <a href="#install">further down</a>. If you would rather try something else first, the next section lists the main choices.</p>
+
+    <h2 id="options">Clipboard manager for Linux Mint Cinnamon: the options</h2>
+    <p>These are the tools people usually use on Mint. I have only listed what I could confirm from their own pages and Mint's community pages.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>How you get it</th><th>What it is like</th></tr></thead>
+        <tbody>
+          <tr><th>CopyQ</th><td>In Mint's repositories (<code class="inl">sudo apt install copyq</code>)</td><td>Very full-featured: tabs, search, scripting. Works on Cinnamon, MATE and Xfce. Lots of settings to look through.</td></tr>
+          <tr><th>GPaste Reloaded</th><td>Cinnamon applet from the Spices catalogue, plus the <code class="inl">gpaste</code> packages</td><td>Sits in the panel as an applet. Comments on its page include Mint 22 users, and a few report it breaking on certain Cinnamon versions, so check before you rely on it.</td></tr>
+          <tr><th>Diodon</th><td>Listed on Mint's community software pages</td><td>Light GTK clipboard manager. You can bind it to <kbd>Super</kbd>+<kbd>V</kbd> yourself. User reviews are mixed: some say it works on Cinnamon, others say it does not.</td></tr>
+          <tr><th>Clipman, ClipIt</th><td>Xfce and lightweight desktops</td><td>Made for the leaner desktops. Handy if you run Mint Xfce, not really aimed at Cinnamon.</td></tr>
+          <tr><th>SuperV</th><td>PPA for Mint 21 and 22, or a .deb</td><td>Copies Windows' <kbd>Win</kbd>+<kbd>V</kbd>: one shortcut, one small panel, text and images, pinning. Built for Cinnamon, MATE and Xfce.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One tool you may see recommended, Clipboard Indicator, is a GNOME Shell extension, so it does not apply to Cinnamon.</p>
+
+    <h2 id="windows-v">Windows + V on Linux Mint</h2>
+    <p>Windows + V is a Windows feature. Mint has nothing behind that key combination, so pressing <kbd>Super</kbd>+<kbd>V</kbd> on a fresh Mint install does nothing useful for your clipboard. The Super key is the one with the Windows logo on most keyboards.</p>
+    <p>You have two ways to get it. You can install a manager like Diodon and bind <kbd>Super</kbd>+<kbd>V</kbd> yourself in the keyboard settings. Or you can use SuperV, which registers the shortcut for you when you open it for the first time. If you want to change it later, SuperV lets you pick your own shortcut in its settings.</p>
+
+    <h2 id="superv">See your clipboard history in Linux Mint with SuperV</h2>
+    <p>SuperV is a small, free, open source clipboard history for Linux. I made it because I missed <kbd>Win</kbd>+<kbd>V</kbd>. After you install it, only the clipboard is on. Everything else it can do is off until you turn it on in the settings.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="screenshot-light.png">
+        <img src="screenshot-dark.png" alt="SuperV clipboard history panel showing a message, an SQL query, a pinned link, a chart and a docker command" width="382" height="622" loading="lazy">
+      </picture>
+      <figcaption>The SuperV clipboard panel, opened with <kbd>Super</kbd>+<kbd>V</kbd>.</figcaption>
+    </figure>
+    <p>What you get:</p>
+    <ul>
+      <li><b>Text and images.</b> It keeps your last 25 copies, newest first. Screenshots land in the list too.</li>
+      <li><b>Click or Enter to paste.</b> It pastes into the app you were just using.</li>
+      <li><b>Pinned items.</b> Pin the things you paste all the time, and they survive a restart.</li>
+      <li><b>A tick on what you already pasted.</b> Pasting ten things in a row? Each pasted item gets a tick, the latest says "Last pasted", and the panel opens on the next one. Windows does not do this.</li>
+      <li><b>Private.</b> It never uses the network, and copies from password managers that mark them as secret are not recorded.</li>
+      <li><b>Light.</b> One small C program on GTK 3, which Mint already has loaded.</li>
+    </ul>
+    <p>It works on Cinnamon, MATE and Xfce, and on both Wayland and X11 elsewhere. The emoji panel, screenshots and its other features stay off until you ask. There is more on those in the <a href="./#features">features list</a>, and the <a href="emoji-keyboard-linux.html">emoji keyboard guide</a> shows the <kbd>Win</kbd>+<kbd>.</kbd> panel.</p>
+
+    <section class="get" id="install">
+      <h2 id="install-h">Install SuperV on Linux Mint</h2>
+      <p>Free and open source. On Linux Mint, add the PPA so updates arrive through Update Manager with your normal system updates:</p>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv">copy</button></div>
+        <pre><span class="p">$ </span>sudo add-apt-repository ppa:saikatnjm/superv
+<span class="p">$ </span>sudo apt install superv</pre>
+      </div>
+      <p>Then open <b>SuperV</b> once from your app menu. That sets up <kbd>Super</kbd>+<kbd>V</kbd>.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download .deb</a>
+        <a class="btn ghost" href="./#install">Fedora, Arch &amp; others</a>
+      </div>
+    </section>
+
+    <h2 id="best">Best clipboard manager for Linux Mint: which one?</h2>
+    <p>There is no single best one. It depends on how you work.</p>
+    <ul>
+      <li><b>You want power and settings:</b> CopyQ. It does far more than SuperV, such as tabs and scripts.</li>
+      <li><b>You like an applet in the panel:</b> look at GPaste Reloaded, and read its comments for your Mint version first.</li>
+      <li><b>You want what Windows does, with no setup:</b> SuperV. One key, a short list, pin what you need. If you never used a clipboard manager, this is the gentlest start.</li>
+    </ul>
+    <p>SuperV is not for you if you want hundreds of saved items or custom scripting. It keeps 25 on purpose, like Windows. If that sounds too small, try CopyQ.</p>
+    <p>Using Ubuntu on another machine? The <a href="clipboard-history-ubuntu.html">Ubuntu clipboard history guide</a> covers the same job there.</p>
+
+    <h2 id="xfce-mate">Clipboard app for Linux Mint on MATE and Xfce</h2>
+    <p>Not everyone runs Cinnamon. Mint also comes in MATE and Xfce editions, and Cinnamon applets are made for Cinnamon. A standalone app is the safer choice. CopyQ works on all three desktops. SuperV does too, and it uses the same <kbd>Super</kbd>+<kbd>V</kbd> shortcut on each.</p>
+    <p>If you also take screenshots, SuperV can do that on <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, once you switch it on. See the <a href="snipping-tool-linux.html">snipping tool guide</a>.</p>
+
+        <h2 id="faq">Questions</h2>
+    <details><summary>How do I enable clipboard history in Linux Mint?</summary><div class="faq-a"><p>There is nothing to switch on, because Cinnamon does not ship a clipboard history. You install a clipboard manager instead. SuperV is one that works like Windows: install it from the PPA, open it once from the Menu, then press <kbd>Super</kbd>+<kbd>V</kbd>.</p></div></details>
+    <details><summary>How do I see my clipboard history in Linux Mint?</summary><div class="faq-a"><p>Once a clipboard manager is installed, open its panel. With SuperV that is <kbd>Super</kbd>+<kbd>V</kbd>, which shows the last 25 texts and images you copied, plus any pinned items. With CopyQ or Diodon, open the tray icon or use the shortcut you set.</p></div></details>
+    <details><summary>Does Windows + V work in Linux Mint?</summary><div class="faq-a"><p>Not by itself. Windows' <kbd>Win</kbd>+<kbd>V</kbd> is a Windows feature, and Mint has no panel behind that key out of the box. SuperV adds the same shortcut using the Super key, which is the Windows key on most keyboards.</p></div></details>
+    <details><summary>What is the best clipboard manager for Linux Mint Cinnamon?</summary><div class="faq-a"><p>It depends on what you want. CopyQ has the most features and works on Cinnamon, MATE and Xfce. GPaste has a Cinnamon applet but some users report problems on newer versions. SuperV is the closest to Windows' <kbd>Win</kbd>+<kbd>V</kbd>: one key, a simple panel, and almost nothing to configure.</p></div></details>
+    <details><summary>Is there a clipboard app for Linux Mint that works on Xfce and MATE too?</summary><div class="faq-a"><p>Yes. CopyQ and SuperV both work on Cinnamon, MATE and Xfce. SuperV is built on GTK 3, which Mint already uses, and it never touches the network.</p></div></details>
+
+    <h2 id="more">More guides</h2>
+    <ul class="related">
+      <li><a href="clipboard-history-ubuntu.html">Clipboard history on Ubuntu<span>22.04, 24.04 and 26.04</span></a></li>
+      <li><a href="snipping-tool-linux.html">A Snipping Tool for Linux<span>Win+Shift+S with arrows, blur and pins</span></a></li>
+      <li><a href="emoji-keyboard-linux.html">Emoji keyboard on Linux<span>Win+. on Ubuntu and Mint</span></a></li>
+      <li><a href="copy-text-from-image-linux.html">Copy text from an image on Linux<span>OCR from anywhere on screen</span></a></li>
+    </ul>
+  </div>
+</article>
+
+<section class="star" aria-labelledby="star-h">
+  <div class="wrap">
+    <h2 id="star-h">Like SuperV?</h2>
+    <p>A ⭐ on GitHub helps other Linux users find it. And if it saves you time, you can buy me a coffee.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://buymeacoffee.com/njmsaikat">☕ Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SuperV · free &amp; open source (MIT) · <a href="./">Home</a> · <a href="versions.html">Versions</a> · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
+    <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    try { var t = localStorage.getItem("superv-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("superv-theme", next); } catch (e) {}
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "copied ✓"; setTimeout(function () { b.textContent = "copy"; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+<script src="signature.js" defer></script>
+</body>
+</html>

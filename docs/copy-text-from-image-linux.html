@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy Text From Image on Linux: 4 OCR Ways (2026)</title>
+<meta name="description" content="Copy text from an image on Linux: use Tesseract, NormCap, Frog, gImageReader, or SuperV for a PowerToys-style Text Extractor on Super+Shift+T.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://saikatnjm.github.io/superv/copy-text-from-image-linux.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuperV">
+<meta property="og:url" content="https://saikatnjm.github.io/superv/copy-text-from-image-linux.html">
+<meta property="og:title" content="Copy Text From Image on Linux: 4 OCR Ways (2026)">
+<meta property="og:description" content="Copy text from an image on Linux: use Tesseract, NormCap, Frog, gImageReader, or SuperV for a PowerToys-style Text Extractor on Super+Shift+T.">
+<meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copy Text From Image on Linux: 4 OCR Ways (2026)">
+<meta name="twitter:description" content="Copy text from an image on Linux: use Tesseract, NormCap, Frog, gImageReader, or SuperV for a PowerToys-style Text Extractor on Super+Shift+T.">
+<meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Copy text from image on Linux (OCR guide)",
+      "description": "Copy text from an image on Linux: use Tesseract, NormCap, Frog, gImageReader, or SuperV for a PowerToys-style Text Extractor on Super+Shift+T.",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "publisher": { "@type": "Person", "name": "Saikat Roy", "url": "https://saikatroy.netlify.app/" },
+      "image": "https://saikatnjm.github.io/superv/og-image.png",
+      "mainEntityOfPage": "https://saikatnjm.github.io/superv/copy-text-from-image-linux.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SuperV", "item": "https://saikatnjm.github.io/superv/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saikatnjm.github.io/superv/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "Copy text from an image on Linux", "item": "https://saikatnjm.github.io/superv/copy-text-from-image-linux.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I copy text from an image on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Take a screenshot or open the image, then run OCR on it. On the command line, run tesseract on the file. With a GUI tool such as NormCap, Frog or gImageReader, you select the text and it lands in the clipboard or a text box. With SuperV, turn on Copy text from screen, press Super+Shift+T and drag over the text."}},
+        {"@type": "Question", "name": "How do I copy text from an image in Linux Mint?", "acceptedAnswer": {"@type": "Answer", "text": "Linux Mint runs on X11 by default, so every tool in this guide works. Install SuperV from the PPA, turn on Copy text from screen in its settings, install Tesseract when it asks, then press Super+Shift+T and drag over the text."}},
+        {"@type": "Question", "name": "What is the best OCR screenshot tool for Linux?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how you work. Tesseract is the engine behind most of them and is best for scripts. NormCap and Frog are standalone apps. gImageReader suits whole documents and PDFs. SuperV suits people who want a PowerToys-style shortcut that reads any part of the screen."}},
+        {"@type": "Question", "name": "Can I copy text from the screen on Linux, even from a video?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OCR reads pixels, so it works on a picture, a PDF page, a paused video or a locked document. SuperV freezes the screen when you press Super+Shift+T, so you can drag over whatever is shown."}},
+        {"@type": "Question", "name": "Is there a PowerToys Text Extractor for Linux?", "acceptedAnswer": {"@type": "Answer", "text": "PowerToys itself is Windows only. SuperV adds the same idea on Super+Shift+T: select an area of the screen and its text is copied. It uses Tesseract on your computer and nothing is uploaded."}},
+        {"@type": "Question", "name": "What is a good PowerToys alternative for Linux?", "acceptedAnswer": {"@type": "Answer", "text": "For Text Extractor, SuperV or NormCap. SuperV also covers PowerToys-style plain-text paste (Ctrl+Super+Alt+V) and a colour picker (Super+Shift+C), and each is off until you switch it on."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SuperV home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#sv-logo)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperV</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#guides">Guides</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="guide">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">SuperV</a> › <a href="./#guides">Guides</a> › Copy text from an image on Linux</p>
+    <p class="kicker">OCR guide</p>
+    <h1><em>Copy text from image</em> on Linux</h1>
+    <p class="lead">You can copy text from an image on Linux without retyping it. Here are the command-line way, the OCR apps, and a one-shortcut option.</p>
+    <p class="byline">By <a href="https://saikatroy.netlify.app/">Saikat Roy</a>, maker of SuperV · Updated 12 December 2026 · 6 min read</p>
+
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> To copy text from an image on Linux, run OCR on it. In a terminal, <code class="inl">tesseract picture.png -</code> prints the text. For a shortcut, turn on SuperV's <b>Copy text from screen</b>, press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, and drag over the text: it is copied, offline, using Tesseract.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page"><b>On this page</b>
+      <ol>
+        <li><a href="#short">The quick way</a></li>
+        <li><a href="#ocr-screenshot-linux">How OCR on a screenshot works</a></li>
+        <li><a href="#tesseract-command-line">Extract text from an image with Tesseract</a></li>
+        <li><a href="#ocr-screenshot-tool-linux">OCR screenshot tools for Linux</a></li>
+        <li><a href="#copy-text-from-screen-linux">Copy text from the screen with one shortcut</a></li>
+        <li><a href="#copy-text-from-image-linux-mint">Linux Mint</a></li>
+        <li><a href="#powertoys-text-extractor-linux">PowerToys Text Extractor on Linux</a></li>
+        <li><a href="#powertoys-linux-alternative">A PowerToys alternative for Linux</a></li>
+        <li><a href="#install">Install SuperV</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="short">The quick way to extract text from an image on Linux</h2>
+    <p>You have three options. Run Tesseract on a file, use a small OCR app such as NormCap, Frog or gImageReader, or use a shortcut that reads any part of the screen. They all rely on OCR, which turns pixels into text. Most of them use the same engine, Tesseract. The difference is how many steps sit between you and the text.</p>
+
+    <h2 id="ocr-screenshot-linux">How OCR on a screenshot works</h2>
+    <p>An OCR screenshot tool does two jobs. It grabs an area of the screen, then it runs an OCR engine on that picture. Tesseract is the open-source engine most Linux tools use. It runs offline, so your text stays on your computer.</p>
+    <p>Results depend on the picture. Large, sharp, high-contrast text reads well. Tiny, blurry or stylised text reads badly. Zoom in before you capture if the text is small. Always read the result once, because OCR can swap similar characters.</p>
+
+    <h2 id="tesseract-command-line">Extract text from an image on Linux with Tesseract</h2>
+    <p>If you already have an image file, Tesseract alone is enough. Install it first. On Ubuntu, Mint and Debian:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo apt install tesseract-ocr">copy</button></div>
+      <pre><span class="p">$ </span>sudo apt install tesseract-ocr</pre>
+    </div>
+    <p>Then point it at the file. The <code class="inl">-</code> in the output position sends the text to the terminal instead of a file. <code class="inl">-l eng</code> picks English, which is also the default:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="tesseract picture.png - -l eng">copy</button></div>
+      <pre><span class="p">$ </span>tesseract picture.png - -l eng</pre>
+    </div>
+    <p>To combine languages, join their codes with a plus, for example <code class="inl">-l eng+deu</code>. Each language needs its data package installed.</p>
+    <h3>Select an area, then copy the text</h3>
+    <p>On an X11 desktop you can chain a screenshot tool and Tesseract. This example uses <code class="inl">scrot</code> to select an area, then <code class="inl">xclip</code> to copy the result:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="scrot -s -o /tmp/ocr.png && tesseract /tmp/ocr.png - | xclip -selection clipboard">copy</button></div>
+      <pre><span class="p">$ </span>scrot -s -o /tmp/ocr.png &amp;&amp; tesseract /tmp/ocr.png - | xclip -selection clipboard</pre>
+    </div>
+    <p>It works, and it is easy to put in a script. But you type it or bind it yourself, it needs three tools, and it is aimed at X11. Wayland needs different tools for the screenshot and the clipboard.</p>
+
+    <h2 id="ocr-screenshot-tool-linux">OCR screenshot tools for Linux</h2>
+    <p>If you would rather not build a command, these apps do the job. I checked each project's own page for the details below.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tool</th><th>What it is</th><th>Install</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><th>Tesseract</th><td>The OCR engine and command-line program</td><td>Your distro's package manager</td><td>Scripts and files</td></tr>
+        <tr><th><a href="https://github.com/dynobo/normcap">NormCap</a></th><td>Screen-capture tool that copies text instead of saving an image. Uses Tesseract</td><td>Flathub, AUR, or pip</td><td>Select an area, get the text</td></tr>
+        <tr><th><a href="https://github.com/tenderowl/frog">Frog</a></th><td>GNOME app that extracts text from screenshots, photos, PDFs and more. Also reads QR codes</td><td>Flathub or Snap Store</td><td>GNOME users</td></tr>
+        <tr><th><a href="https://github.com/manisandro/gImageReader">gImageReader</a></th><td>Gtk or Qt front-end for Tesseract with PDF and batch support</td><td>Distro packages, a PPA for Ubuntu, or Flathub</td><td>Documents and long scans</td></tr>
+        <tr><th>SuperV</th><td>Clipboard history with a built-in text-from-screen shortcut. Uses Tesseract</td><td>PPA, .deb, and other packages</td><td>A Windows-style shortcut</td></tr>
+      </tbody>
+    </table></div>
+    <p>NormCap and Frog are small apps you open when you need them. gImageReader is the one to choose when you have a whole PDF. SuperV is different because the OCR is one switch inside a tool you may already use for clipboard history.</p>
+
+    <h2 id="copy-text-from-screen-linux">Copy text from the screen on Linux with one shortcut</h2>
+    <p>This is what SuperV does. Press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. The screen freezes. Drag over the text, let go, and the text is copied. The same works on a picture, a video frame, a PDF that will not let you select text, or an error dialog.</p>
+    <ol>
+      <li>Turn on <b>Copy text from screen</b> in SuperV's settings.</li>
+      <li>Press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</li>
+      <li>Drag over the text and let go.</li>
+      <li>Paste it anywhere with <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+    </ol>
+    <p>It uses Tesseract on your computer, so nothing leaves it. Tesseract runs only while it reads the area you selected. The feature is <b>off by default</b>, and a part that is off uses no memory. If Tesseract is missing, the first press offers an <b>Install Tesseract</b> button.</p>
+    <p>Pasted text can carry fonts and colours from the source. SuperV also has a plain-text paste shortcut for that. See the <a href="./#features">feature list</a>. The same screen-freeze idea powers its <a href="snipping-tool-linux.html">screenshot tool</a>, so you can mark up a screenshot and copy its text too.</p>
+
+    <h2 id="copy-text-from-image-linux-mint">Copy text from an image in Linux Mint</h2>
+    <p>Linux Mint uses X11 by default, which suits all of the tools above, including the scrot command. On X11 desktops like Mint's Cinnamon, MATE and Xfce, SuperV reads the screen itself. Install it from the PPA below, turn the feature on, and press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. If you also want clipboard history on Mint, see the <a href="clipboard-history-linux-mint.html">Linux Mint clipboard guide</a>.</p>
+
+    <h2 id="powertoys-text-extractor-linux">PowerToys Text Extractor on Linux</h2>
+    <p>PowerToys is a Windows tool. Its Text Extractor lets you press <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, select an area, and get the text on your clipboard. There is no Linux build. SuperV matches that flow on the same keys, with <kbd>Super</kbd> in place of <kbd>Win</kbd>. NormCap gives you a similar result, but you start it as an app.</p>
+
+    <h2 id="powertoys-linux-alternative">A PowerToys alternative for Linux</h2>
+    <p>No one tool copies all of PowerToys. SuperV covers a few of its small utilities, each off until you turn it on:</p>
+    <ul>
+      <li>Text from the screen on <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></li>
+      <li>Paste as plain text on <kbd>Ctrl</kbd>+<kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></li>
+      <li>A colour picker on <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></li>
+    </ul>
+    <p>Details are on the <a href="./#features">features section</a> of the home page. If you only need OCR, NormCap or Frog are fine. If you want OCR, clipboard history, screenshots and an emoji panel from one small install, try SuperV. The <a href="emoji-keyboard-linux.html">emoji keyboard guide</a> covers that last part.</p>
+
+    <section class="get" id="install">
+      <h2>Install SuperV</h2>
+      <p>Free and open source. On Ubuntu and Linux Mint, add the PPA so updates arrive with your normal system updates:</p>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv">copy</button></div>
+        <pre><span class="p">$ </span>sudo add-apt-repository ppa:saikatnjm/superv
+<span class="p">$ </span>sudo apt install superv</pre>
+      </div>
+      <p>Then open <b>SuperV</b> once from your app menu. That sets up <kbd>Super</kbd>+<kbd>V</kbd>. To read text from the screen, press <kbd>Super</kbd>+<kbd>V</kbd>, click the gear, and switch on <b>Copy text from screen</b>. It needs Tesseract, and SuperV offers to install it the first time you press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download .deb</a>
+        <a class="btn ghost" href="./#install">Fedora, Arch &amp; others</a>
+      </div>
+    </section>
+
+    <h3>Other languages</h3>
+    <p>SuperV reads English, plus your own language when its Tesseract data is installed. For example, <code class="inl">tesseract-ocr-ben</code> adds Bengali on Ubuntu or Mint. Other packages are named the same way.</p>
+
+    <h2 id="faq">Questions</h2>
+    <details><summary>How do I copy text from an image on Linux?</summary><div class="faq-a"><p>Take a screenshot or open the image, then run OCR on it. On the command line, run tesseract on the file. With a GUI tool such as NormCap, Frog or gImageReader, you select the text and it lands in the clipboard or a text box. With SuperV, turn on Copy text from screen, press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> and drag over the text.</p></div></details>
+    <details><summary>How do I copy text from an image in Linux Mint?</summary><div class="faq-a"><p>Linux Mint runs on X11 by default, so every tool in this guide works. Install SuperV from the PPA, turn on Copy text from screen in its settings, install Tesseract when it asks, then press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> and drag over the text.</p></div></details>
+    <details><summary>What is the best OCR screenshot tool for Linux?</summary><div class="faq-a"><p>It depends on how you work. Tesseract is the engine behind most of them and is best for scripts. NormCap and Frog are standalone apps. gImageReader suits whole documents and PDFs. SuperV suits people who want a PowerToys-style shortcut that reads any part of the screen.</p></div></details>
+    <details><summary>Can I copy text from the screen on Linux, even from a video?</summary><div class="faq-a"><p>Yes. OCR reads pixels, so it works on a picture, a PDF page, a paused video or a locked document. SuperV freezes the screen when you press <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, so you can drag over whatever is shown.</p></div></details>
+    <details><summary>Is there a PowerToys Text Extractor for Linux?</summary><div class="faq-a"><p>PowerToys itself is Windows only. SuperV adds the same idea on <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>: select an area of the screen and its text is copied. It uses Tesseract on your computer and nothing is uploaded.</p></div></details>
+    <details><summary>What is a good PowerToys alternative for Linux?</summary><div class="faq-a"><p>For Text Extractor, SuperV or NormCap. SuperV also covers PowerToys-style plain-text paste (<kbd>Ctrl</kbd>+<kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>) and a colour picker (<kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>), and each is off until you switch it on.</p></div></details>
+
+    <h2 id="more">More guides</h2>
+    <ul class="related">
+      <li><a href="clipboard-history-linux-mint.html">Clipboard history in Linux Mint<span>Win+V on Cinnamon, MATE and Xfce</span></a></li>
+      <li><a href="clipboard-history-ubuntu.html">Clipboard history on Ubuntu<span>22.04, 24.04 and 26.04</span></a></li>
+      <li><a href="snipping-tool-linux.html">A Snipping Tool for Linux<span>Win+Shift+S with arrows, blur and pins</span></a></li>
+      <li><a href="emoji-keyboard-linux.html">Emoji keyboard on Linux<span>Win+. on Ubuntu and Mint</span></a></li>
+    </ul>
+  </div>
+</article>
+
+<section class="star" aria-labelledby="star-h">
+  <div class="wrap">
+    <h2 id="star-h">Like SuperV?</h2>
+    <p>A ⭐ on GitHub helps other Linux users find it. And if it saves you time, you can buy me a coffee.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://buymeacoffee.com/njmsaikat">☕ Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SuperV · free &amp; open source (MIT) · <a href="./">Home</a> · <a href="versions.html">Versions</a> · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
+    <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    try { var t = localStorage.getItem("superv-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("superv-theme", next); } catch (e) {}
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "copied ✓"; setTimeout(function () { b.textContent = "copy"; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+<script src="signature.js" defer></script>
+</body>
+</html>
