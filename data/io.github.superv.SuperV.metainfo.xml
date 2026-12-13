@@ -22,7 +22,7 @@
       <li>Pin items so they survive restarts; everything else clears on reboot, like Windows</li>
       <li>Shows what you already pasted: a tick on each pasted item, "Last pasted" on the latest, and the panel opens on the next one</li>
       <li>Emoji panel: search by name, recently used first, skin tones, kaomoji ¯\_(ツ)_/¯ and symbols; your clipboard is put back afterwards</li>
-      <li>Screenshots on Super+Shift+S, Flameshot-style: select an area, draw arrows, boxes, text, highlights, numbers or blur on it, then copy, save or pin it on top of everything</li>
+      <li>Screenshots on Super+Shift+S, Flameshot-style: select an area, draw arrows, boxes, text, highlights, numbers or blur on it, then copy, save or pin it on top of everything, or scroll a long page into one tall picture</li>
       <li>Paste as plain text (Ctrl+Super+Alt+V), a colour picker (Super+Shift+C) and copying text from the screen (Super+Shift+T)</li>
       <li>One colour palette for every SuperV window, violet by default</li>
       <li>Only the clipboard is on at first; turn each other feature on or off in the settings. A feature that is off uses no memory and leaves its shortcut to your desktop</li>
@@ -103,6 +103,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0" date="2026-12-13">
+      <description>
+        <p>Scrolling screenshots: in the screenshot tool (Super+Shift+S), select the part of a window that scrolls and press S. SuperV scrolls it for you and joins the parts into one tall picture to copy, save or copy the text from. Works on X11 and on GNOME.</p>
+      </description>
+    </release>
     <release version="2.1.0" date="2026-11-12">
       <description>
         <p>Screenshots on Super+Shift+S, Flameshot-style, plus paste as plain text (Ctrl+Super+Alt+V), a colour picker (Super+Shift+C) and copying text from the screen (Super+Shift+T), each with its own switch, and one colour palette for every SuperV window.</p>

@@ -10,6 +10,7 @@
 #   sudo apt install devscripts dput debhelper
 #   a GPG key registered on your Launchpad account
 #   export DEBFULLNAME="Your Name" DEBEMAIL="you@example.com"   # must match your GPG key
+#   optional: export GPG_KEY=<full 40-character fingerprint>    # debsign refuses a short key ID
 # Re-uploading the same version to the same series? Bump PPA_REV: PPA_REV=2 upload.sh …
 set -euo pipefail
 
