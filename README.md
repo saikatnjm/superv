@@ -154,6 +154,8 @@ cd superv
 
 ### Updating
 
+Step by step for every system (PPA, .deb, .rpm, Arch, source), with fixes if something looks wrong: **[How to update SuperV](https://saikatnjm.github.io/superv/update.html)**.
+
 Installed from the PPA? Updates arrive with your normal system updates (`sudo apt update && sudo apt upgrade`). Otherwise, install the new package the same way. **SuperV notices it was updated and restarts itself into the new version** as soon as the panel is closed, keeping what's on your clipboard. (Coming from 1.1.2 or older? Run `superv --quit` and open SuperV once; from 1.2.0 on, this is automatic.)
 
 **Updating to 2.1** keeps what you already use: if the emoji panel or another feature was on, it stays on. New installs start with the clipboard only. **Had SuperDot?** The SuperV 2 package replaces it, brings its settings and recently used emoji along, and turns the emoji panel on for you.
