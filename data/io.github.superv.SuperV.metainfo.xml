@@ -103,6 +103,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0" date="2026-12-13">
+      <description>
+        <p>Scrolling screenshots: in the screenshot tool (Super+Shift+S), select the part of a window that scrolls and press S. SuperV scrolls it for you and joins the parts into one tall picture to copy, save or copy the text from. Works on X11 and on GNOME.</p>
+      </description>
+    </release>
     <release version="2.1.0" date="2026-11-12">
       <description>
         <p>Screenshots on Super+Shift+S, Flameshot-style, plus paste as plain text (Ctrl+Super+Alt+V), a colour picker (Super+Shift+C) and copying text from the screen (Super+Shift+T), each with its own switch, and one colour palette for every SuperV window.</p>

@@ -14,7 +14,7 @@
 #ifndef SV_APP_ID
 #define SV_APP_ID   "io.github.superv.SuperV"   /* D-Bus name, icon and desktop file */
 #endif
-#define SV_VERSION  "2.1.0"
+#define SV_VERSION  "2.2.0"
 #define SV_REPO_URL "https://github.com/saikatnjm/superv"
 
 /* ---- superv.c */

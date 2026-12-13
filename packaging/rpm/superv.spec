@@ -3,7 +3,7 @@
 # Local build: spectool -g -R packaging/rpm/superv.spec && rpmbuild -bb packaging/rpm/superv.spec
 # The GitHub release workflow builds it too, from a local tarball of the same name.
 Name:           superv
-Version:        2.1.0
+Version:        2.2.0
 Release:        1%{?dist}
 Summary:        Clipboard, emoji and more Windows shortcuts for Linux
 License:        MIT AND Unicode-3.0
@@ -93,6 +93,9 @@ fi
 %{_modulesloaddir}/superv-uinput.conf
 
 %changelog
+* Sun Dec 13 2026 SuperV <saikatnjm@users.noreply.github.com> - 2.2.0-1
+- Scrolling screenshots: press S in the screenshot tool to capture a whole long page
+
 * Thu Nov 12 2026 SuperV <saikatnjm@users.noreply.github.com> - 2.1.0-1
 - Plain-text paste, colour picker and copy text from the screen, each with an on/off switch
 

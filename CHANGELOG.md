@@ -5,7 +5,9 @@ Every release can be downloaded from [GitHub Releases](https://github.com/saikat
 
 ## [Unreleased]
 
-Coming in 2.2.0.
+## [2.2.0] - 2026-12-13
+
+Scrolling screenshots: capture a whole long page, chat or document as one tall picture.
 
 ### Added
 - **Scrolling screenshots** in the screenshot tool (Super+Shift+S): select the part of a window that scrolls and press <kbd>S</kbd> (or the new page button in the toolbar). SuperV scrolls it for you, takes a picture after each turn of the wheel and joins them into one tall picture, lining each part up with the last and leaving out a sticky header or footer that would repeat. It stops at the end of the page or at 30,000 pixels; Stop, Esc or Super+Shift+S again stop it sooner (on X11, so does moving the mouse). A window shows the result to copy, save or copy its text. Works on X11 and on GNOME (Wayland, through GNOME's instant screenshot, one per part; scrolling there uses a virtual pointer made only while it runs). Not offered on other Wayland desktops, which ask before every screenshot.
@@ -130,6 +132,7 @@ First public release.
 
 The emoji panel as a separate app, merged into SuperV 2.0.0. Its history is in the [SuperDot repository](https://github.com/saikatnjm/superdot).
 
+[2.2.0]: https://github.com/saikatnjm/superv/releases/tag/v2.2.0
 [2.1.0]: https://github.com/saikatnjm/superv/releases/tag/v2.1.0
 [2.0.0]: https://github.com/saikatnjm/superv/releases/tag/v2.0.0
 [1.2.3]: https://github.com/saikatnjm/superv/releases/tag/v1.2.3
