@@ -32,6 +32,13 @@ enum { SV_PASTE_OK, SV_PASTE_ASK, SV_PASTE_FAILED, SV_PASTE_RELOGIN, SV_PASTE_EN
 int sv_paste_state(void);                                   /* the one-time permission for typing into Wayland apps */
 void sv_enable_paste(void);                                 /* ask for it (the desktop's password dialog) */
 
+/* scrolling, for the screenshot tool's scrolling capture (X11: XTest; Wayland: a virtual pointer while it runs) */
+gboolean sv_scroll_possible(void);
+gboolean sv_pointer_start(void);                            /* Wayland: give it a moment to appear */
+void sv_pointer_move(double x, double y);                   /* screen coordinates */
+void sv_scroll(int notches);                                /* > 0: down */
+void sv_pointer_stop(void);
+
 /* the clipboard */
 void sv_clipboard_guard(gboolean on);                       /* don't record the clipboard; off: put yours back */
 void sv_copy_image(GdkPixbuf *pb);                          /* a picture of ours: on the clipboard and into history */
@@ -88,6 +95,8 @@ void extras_capture_screen(SvShotDone done, gpointer data);  /* the whole screen
 void extras_ocr_pixbuf(GdkPixbuf *pb);       /* copy the text in a picture */
 void extras_toast(const char *title, const char *body);     /* a small card for a few seconds */
 gboolean extras_capturing(void);         /* reading the screen right now */
+gboolean extras_quick_capture_possible(void);                  /* again and again, with no dialog */
+void extras_capture_quick(SvShotDone done, gpointer data);     /* the whole screen, at once: for scrolling capture */
 
 /* ---- shot.c: the screenshot tool, Flameshot-style. Only alive while you take a screenshot (and for pins). */
 void shot_start(int delay_s);

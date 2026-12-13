@@ -1002,6 +1002,7 @@ static gint64 g_pressed;    /* when Shift+Print was pressed for you (real time, 
 static gboolean g_seen;     /* a new picture showed up: GNOME got the key press */
 static CaptureReq *g_req;
 static char *g_combo;
+static gboolean g_quick;    /* a scrolling capture's next picture: no keys are held, and no dialog if GNOME fails */
 
 static char *gnome_shot_combo(void) {   /* GNOME's "screenshot" shortcut as "shift+print", if it has one */
     if (!sv_wayland) return NULL;
@@ -1042,7 +1043,10 @@ static void gnome_unwatch(void) {
 }
 
 static gboolean gnome_linger_end(gpointer d) { g_linger_src = 0; gnome_unwatch(); return G_SOURCE_REMOVE; }
-static gboolean guard_off(gpointer d) { sv_clipboard_guard(FALSE); return G_SOURCE_REMOVE; }
+static gboolean guard_off(gpointer d) {
+    if (!g_req) sv_clipboard_guard(FALSE);   /* else the next picture is on its way: its own end turns it off */
+    return G_SOURCE_REMOVE;
+}
 
 static void gnome_done(GdkPixbuf *pb) {
     CaptureReq *c = g_req;
@@ -1130,6 +1134,18 @@ static gboolean gnome_press_again(gpointer d) {   /* you were still holding Supe
 static gboolean gnome_give_up(gpointer d) {
     g_fail_src = 0;
     if (!g_req) return G_SOURCE_REMOVE;
+    if (g_quick) {   /* in the middle of a scrolling capture a dialog would only get in the way */
+        logmsg("GNOME didn't save a screenshot");
+        gnome_unwatch();
+        g_timeout_add(400, guard_off, NULL);
+        CaptureReq *q = g_req;
+        g_req = NULL;
+        gnome_stop_timers();
+        portal_pending--;
+        q->done(NULL, q->data);
+        g_free(q);
+        return G_SOURCE_REMOVE;
+    }
     logmsg("GNOME didn't save a screenshot: asking the desktop portal instead");
     CaptureReq *c = g_req;
     g_req = NULL;
@@ -1143,7 +1159,7 @@ static gboolean gnome_give_up(gpointer d) {
     return G_SOURCE_REMOVE;
 }
 
-static gboolean gnome_capture(CaptureReq *c) {
+static gboolean gnome_capture(CaptureReq *c, gboolean quick) {
     char *combo = gnome_shot_combo();
     if (!combo || !sv_paste_everywhere()) { g_free(combo); return FALSE; }   /* no shortcut, or can't press keys */
     gnome_unwatch();
@@ -1155,12 +1171,12 @@ static gboolean gnome_capture(CaptureReq *c) {
     gnome_watch(pics); gnome_watch(en); gnome_watch(own);
     g_free(en); g_free(own);
     g_req = c; g_combo = combo;
-    g_pressed = 0; g_seen = FALSE;
+    g_pressed = 0; g_seen = FALSE; g_quick = quick;
     portal_pending++;   /* busy */
     sv_clipboard_guard(TRUE);
     /* the shortcut you pressed (Super+Shift+S) must be let go first, or GNOME sees Super+Shift+Print */
-    g_send_src = g_timeout_add(450, gnome_press, NULL);
-    g_resend_src = g_timeout_add(1700, gnome_press_again, NULL);
+    g_send_src = g_timeout_add(quick ? 10 : 450, gnome_press, NULL);
+    if (!quick) g_resend_src = g_timeout_add(1700, gnome_press_again, NULL);
     g_fail_src = g_timeout_add(4500, gnome_give_up, NULL);
     return TRUE;
 }
@@ -1192,10 +1208,33 @@ void extras_capture_screen(SvShotDone done, gpointer data) {
         return;
     }
     clear_screen_then(NULL);
-    if (gnome_capture(c)) return;
+    if (gnome_capture(c, FALSE)) return;
     GVariantBuilder *o = g_variant_builder_new(G_VARIANT_TYPE("a{sv}"));
     g_variant_builder_add(o, "{sv}", "interactive", g_variant_new_boolean(FALSE));
     portal_call("Screenshot", o, capture_from_portal, c);
+}
+
+/* For scrolling capture: one picture after another, each at once and with no dialog. X11: read the screen.
+ * GNOME on Wayland: its instant screenshot. Other Wayland desktops ask every time, so it isn't offered there. */
+gboolean extras_quick_capture_possible(void) {
+    if (!sv_wayland) return TRUE;
+    char *combo = gnome_shot_combo();
+    gboolean ok = combo && sv_paste_everywhere();
+    g_free(combo);
+    return ok;
+}
+
+void extras_capture_quick(SvShotDone done, gpointer data) {
+    if (!sv_wayland) {
+        GdkWindow *root = gdk_get_default_root_window();
+        GdkPixbuf *pb = gdk_pixbuf_get_from_window(root, 0, 0, gdk_window_get_width(root), gdk_window_get_height(root));
+        done(pb, data);
+        if (pb) g_object_unref(pb);
+        return;
+    }
+    CaptureReq *c = g_new0(CaptureReq, 1);
+    c->done = done; c->data = data;
+    if (g_req || !gnome_capture(c, TRUE)) { g_free(c); done(NULL, data); }
 }
 
 void extras_ocr_pixbuf(GdkPixbuf *pb) { if (!ocr_proc) ocr(pb); }

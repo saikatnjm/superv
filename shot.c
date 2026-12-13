@@ -9,6 +9,7 @@
  *   mouse wheel  [  ]     thinner / thicker
  *   Ctrl+Z  Ctrl+Y        undo / redo
  *   Enter  Ctrl+C         copy        Ctrl+S save        Ctrl+P pin        Ctrl+T copy the text
+ *   S                     scrolling capture: the area is scrolled for you and joined into one tall picture
  *   arrows                move the selection by a pixel (Shift: resize)       Ctrl+A the whole screen
  *   Esc                   close
  *
@@ -72,7 +73,10 @@ static int tool = T_MOVE, color = 0, hover = -1, handle = -1;
 static double size = 4;
 static enum { D_NONE, D_SELECT, D_MOVE, D_RESIZE, D_DRAW } drag;
 
-gboolean shot_busy(void) { return wins != NULL || starting; }
+typedef struct Scroll Scroll;
+static Scroll *sc;                 /* a scrolling capture, while it runs */
+static gboolean can_scroll;        /* worked out when the screen freezes */
+gboolean shot_busy(void) { return wins != NULL || starting || sc != NULL; }
 int shot_pins(void) { return n_pins; }
 
 static void cur_color(double rgb[3]) {
@@ -269,8 +273,9 @@ static void draw_marks(cairo_t *cr) {
 
 /* ------------------------------------------------------------------ the toolbar (drawn by us, under the selection) */
 
-enum { B_TOOL, B_UNDO = N_TOOLS, B_REDO, B_OCR, B_PIN, B_SAVE, B_COPY, B_CLOSE, N_BTNS };
+enum { B_TOOL, B_UNDO = N_TOOLS, B_REDO, B_SCROLL, B_OCR, B_PIN, B_SAVE, B_COPY, B_CLOSE, N_BTNS };
 static const char *BTN_TIPS[] = { [B_UNDO] = "Undo (Ctrl+Z)", [B_REDO] = "Redo (Ctrl+Y)",
+    [B_SCROLL] = "Scrolling capture: scrolls the area and joins it into one tall picture (S)",
     [B_OCR] = "Copy the text in it (Ctrl+T)", [B_PIN] = "Pin to the screen (Ctrl+P)",
     [B_SAVE] = "Save to Pictures/Screenshots (Ctrl+S)", [B_COPY] = "Copy (Enter or Ctrl+C)", [B_CLOSE] = "Close (Esc)" };
 #define BS 34      /* button size */
@@ -296,7 +301,7 @@ static void bar_layout(void) {
 /* where button i is (the gaps separate tools / undo, redo / actions) */
 static void bar_button(int i, double *x, double *y) {
     int gap = i >= B_UNDO ? 1 : 0;
-    gap += i >= B_OCR ? 1 : 0;
+    gap += i >= B_SCROLL ? 1 : 0;
     gap += i >= B_CLOSE ? 1 : 0;
     *x = bar_x + 6 + i * BS + gap * 8;
     *y = bar_y + 6;
@@ -372,6 +377,13 @@ static void icon(cairo_t *cr, int i, double cx, double cy) {
         cairo_move_to(cr, cx - d * 7, cy - 7); cairo_line_to(cr, cx - d * 6, cy - 2); cairo_line_to(cr, cx - d * 1, cy - 3);
         cairo_stroke(cr); break;
     }
+    case B_SCROLL:   /* a page, and an arrow going down past it */
+        rounded(cr, cx - 6, cy - 9, 12, 10, 2); cairo_stroke(cr);
+        cairo_move_to(cr, cx - 3, cy - 6); cairo_line_to(cr, cx + 3, cy - 6);
+        cairo_move_to(cr, cx - 3, cy - 3); cairo_line_to(cr, cx + 3, cy - 3);
+        cairo_move_to(cr, cx, cy + 3); cairo_line_to(cr, cx, cy + 9);
+        cairo_move_to(cr, cx - 3, cy + 6); cairo_line_to(cr, cx, cy + 9); cairo_line_to(cr, cx + 3, cy + 6);
+        cairo_stroke(cr); break;
     case B_OCR:
         cairo_move_to(cr, cx - 8, cy - 4); cairo_line_to(cr, cx - 8, cy - 8); cairo_line_to(cr, cx - 4, cy - 8);
         cairo_move_to(cr, cx + 4, cy - 8); cairo_line_to(cr, cx + 8, cy - 8); cairo_line_to(cr, cx + 8, cy - 4);
@@ -431,7 +443,8 @@ static void draw_bar(cairo_t *cr) {
     for (int i = 0; i < N_BTNS; i++) {
         double bx, by;
         bar_button(i, &bx, &by);
-        gboolean active = i < N_TOOLS && i == tool, off = (i == B_UNDO && !shapes->len) || (i == B_REDO && !redo->len);
+        gboolean active = i < N_TOOLS && i == tool, off = (i == B_UNDO && !shapes->len) || (i == B_REDO && !redo->len)
+                                                          || (i == B_SCROLL && !can_scroll);
         if (active || i == hover) {
             rounded(cr, bx + 2, by + 2, BS - 4, BS - 4, 7);
             if (active) cairo_set_source_rgba(cr, ac[0], ac[1], ac[2], 0.30);
@@ -481,7 +494,8 @@ static void draw_bar(cairo_t *cr) {
     if (hover >= 0 && hover < N_BTNS) {
         double bx, by;
         bar_button(hover, &bx, &by);
-        draw_tip(cr, hover < N_TOOLS ? TOOL_TIPS[hover] : BTN_TIPS[hover], bx + BS / 2.0, by);
+        draw_tip(cr, hover < N_TOOLS ? TOOL_TIPS[hover] : hover == B_SCROLL && !can_scroll
+                     ? "Scrolling capture works on X11 and on GNOME (Wayland)" : BTN_TIPS[hover], bx + BS / 2.0, by);
     }
 }
 
@@ -586,12 +600,17 @@ static gboolean on_draw(GtkWidget *w, cairo_t *cr, gpointer mon) {
 
 /* ------------------------------------------------------------------ results */
 
-static GdkPixbuf *render(void) {   /* the selected area with the marks, in real pixels */
+static void sel_pixels(int *X, int *Y, int *W, int *H) {   /* the selection, in real pixels */
     double x1, y1, x2, y2;
     sel_norm(&x1, &y1, &x2, &y2);
-    int X = CLAMP((int)lround(x1 * scale), 0, shot_w), Y = CLAMP((int)lround(y1 * scale), 0, shot_h);
-    int W = MIN((int)lround(x2 * scale) - X, shot_w - X);
-    int H = MIN((int)lround(y2 * scale) - Y, shot_h - Y);
+    *X = CLAMP((int)lround(x1 * scale), 0, shot_w); *Y = CLAMP((int)lround(y1 * scale), 0, shot_h);
+    *W = MIN((int)lround(x2 * scale) - *X, shot_w - *X);
+    *H = MIN((int)lround(y2 * scale) - *Y, shot_h - *Y);
+}
+
+static GdkPixbuf *render(void) {   /* the selected area with the marks, in real pixels */
+    int X, Y, W, H;
+    sel_pixels(&X, &Y, &W, &H);
     if (W < 1 || H < 1) return NULL;
     cairo_surface_t *s = cairo_image_surface_create(CAIRO_FORMAT_RGB24, W, H);
     cairo_t *cr = cairo_create(s);
@@ -652,6 +671,7 @@ static char *save_path(void) {
 }
 
 static void pin(GdkPixbuf *pb, double x, double y);
+static void scroll_start(void);
 
 enum { A_COPY, A_SAVE, A_PIN, A_OCR };
 static void act(int what) {
@@ -729,6 +749,7 @@ static void press_button(int b) {
     if (b < N_TOOLS) set_tool(b);
     else if (b == B_UNDO) undo();
     else if (b == B_REDO) redo_one();
+    else if (b == B_SCROLL) scroll_start();
     else if (b == B_OCR) act(A_OCR);
     else if (b == B_PIN) act(A_PIN);
     else if (b == B_SAVE) act(A_SAVE);
@@ -973,6 +994,7 @@ static gboolean on_key(GtkWidget *w, GdkEventKey *e, gpointer d) {
         redraw();
         return TRUE;
     }
+    if (!ctrl && k == GDK_KEY_s) { scroll_start(); return TRUE; }
     if (!ctrl)
         for (int t = 0; t < N_TOOLS; t++) if (k == TOOL_KEYS[t]) { set_tool(t); return TRUE; }
     return TRUE;
@@ -1111,6 +1133,547 @@ static void pin(GdkPixbuf *pb, double x, double y) {
     logmsg("pinned a %d × %d screenshot", gdk_pixbuf_get_width(pb), gdk_pixbuf_get_height(pb));
 }
 
+/* ------------------------------------------------------------------ scrolling capture
+ * S, or the toolbar's page button: the area is scrolled for you, a picture is taken after each turn of the wheel
+ * and the pictures are joined into one tall one. Each new picture is lined up with the one before by finding
+ * where its rows were; rows that stay put at the top and bottom (a sticky header or footer) aren't repeated.
+ * It stops at the end of the page, at MAX_TALL pixels, or when you press Stop, Esc or the shortcut again
+ * (X11: or move the mouse). Nothing of it exists before you press S, and all of it is freed when you're done. */
+
+#define MAX_TALL 30000                    /* rows; a picture can't be much taller anyway */
+#define MAX_BYTES (160u * 1024 * 1024)
+
+struct Scroll {
+    int X, Y, W, H;                /* the area, in real pixels of a screen picture */
+    double cx, cy, bx, by;         /* its middle, where the wheel is turned; where the pointer was (bx < 0: unknown) */
+    guchar *out;                   /* the tall picture so far: RGB, W * 3 bytes a row */
+    gsize cap;
+    int rows, max_rows;
+    guchar *prev, *settle;         /* the last picture (no marks); X11: the one just before, to see the page settle */
+    int notches, tries, parts;
+    double per_notch;              /* rows one notch scrolls, once seen */
+    guint src;
+    gboolean waiting, stopping;    /* a picture is being taken; Stop was pressed meanwhile */
+    gboolean have_ref;             /* a fresh picture taken before the first turn, with the pointer already there */
+    gboolean retried;              /* this part didn't line up once already: looked again */
+    int dumps, protect;            /* protect: rows of the first part with your drawing on them */
+    GtkWidget *bar, *label;
+    char *test_out;
+};
+
+/* A part of a screen picture as plain RGB rows. NULL if the picture is smaller than that. */
+static guchar *crop_rgb(GdkPixbuf *pb, int X, int Y, int W, int H) {
+    if (!pb || gdk_pixbuf_get_width(pb) < X + W || gdk_pixbuf_get_height(pb) < Y + H) return NULL;
+    int n = gdk_pixbuf_get_n_channels(pb), rs = gdk_pixbuf_get_rowstride(pb);
+    const guchar *src = gdk_pixbuf_read_pixels(pb);
+    guchar *out = g_malloc((gsize)W * 3 * H);
+    for (int y = 0; y < H; y++) {
+        const guchar *s = src + (gsize)(Y + y) * rs + (gsize)X * n;
+        guchar *d = out + (gsize)y * W * 3;
+        if (n == 3) { memcpy(d, s, (gsize)W * 3); continue; }
+        for (int x = 0; x < W; x++, d += 3, s += n) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; }
+    }
+    return out;
+}
+
+static guchar *crop_surface(cairo_surface_t *sf, int X, int Y, int W, int H) {   /* the frozen screen, no marks */
+    const guchar *src = cairo_image_surface_get_data(sf);
+    int ss = cairo_image_surface_get_stride(sf);
+    guchar *out = g_malloc((gsize)W * 3 * H), *d = out;
+    for (int y = 0; y < H; y++) {
+        const guint32 *row = (const guint32 *)(const void *)(src + (gsize)(Y + y) * ss) + X;
+        for (int x = 0; x < W; x++, d += 3) { guint32 c = row[x]; d[0] = c >> 16 & 255; d[1] = c >> 8 & 255; d[2] = c & 255; }
+    }
+    return out;
+}
+
+static int row_diff(const guchar *a, const guchar *b, const int *cols, int n) {
+    int s = 0;
+    for (int i = 0; i < n; i++) s += abs(a[cols[i]] - b[cols[i]]);
+    return s;
+}
+
+/* How alike two rows are, in 8 blocks across: *ok blocks alike, *bad not; blocks that are flat in both tell
+ * nothing and aren't counted. Counting blocks, not whole rows, means a photo that zooms under the pointer, a video
+ * or an ad that changed spoils only its own blocks, and the rest of the row still lines up. */
+static void row_blocks(const guchar *a, const guchar *b, const int *cols, int n, int *ok, int *bad) {
+    int nb = MIN(8, n);
+    for (int k = 0; k < nb; k++) {
+        int i0 = k * n / nb, i1 = (k + 1) * n / nb, d = 0, alo = 255, ahi = 0, blo = 255, bhi = 0;
+        for (int i = i0; i < i1; i++) {
+            int x = a[cols[i]], y = b[cols[i]];
+            d += abs(x - y);
+            alo = MIN(alo, x); ahi = MAX(ahi, x); blo = MIN(blo, y); bhi = MAX(bhi, y);
+        }
+        if (ahi - alo < 16 && bhi - blo < 16) continue;   /* flat in both (an empty ad slot may change shade) */
+        if (d <= (i1 - i0) * 6) (*ok)++; else (*bad)++;
+    }
+}
+
+static gboolean row_stayed(const guchar *a, const guchar *b, const int *cols, int n, int need) {   /* need of 8 alike */
+    int nb = MIN(8, n), ok = 0;
+    for (int k = 0; k < nb; k++) {
+        int i0 = k * n / nb, i1 = (k + 1) * n / nb, d = 0;
+        for (int i = i0; i < i1; i++) d += abs(a[cols[i]] - b[cols[i]]);
+        ok += d <= (i1 - i0) * 6;
+    }
+    return ok * 8 >= nb * need;
+}
+
+static gboolean row_busy(const guchar *a, const int *cols, int n) {   /* not one flat colour: worth lining up */
+    int lo = 255, hi = 0;
+    for (int i = 0; i < n; i++) { lo = MIN(lo, a[cols[i]]); hi = MAX(hi, a[cols[i]]); }
+    return hi - lo >= 16;
+}
+
+/* How many rows the page moved up between two pictures of the area. 0: it didn't move; -1: they don't line up.
+ * top, bot: how many rows at the top and bottom stayed put. Rows are compared in grey, on up to 160 columns away
+ * from the edges (scrollbars come and go there), with a little slack for fractional scaling; columns that never
+ * change (a sidebar that doesn't scroll) are left out. Of the shifts that line up, the one closest to what the
+ * wheel should have done wins, so a list of look-alike rows doesn't fool it. */
+static int find_shift(const guchar *P, const guchar *C, int W, int H, int expect, int *top, int *bot) {
+    int x0 = W / 50 + 2, x1 = W - W / 33 - 16;
+    if (x1 - x0 < 16) { x0 = 0; x1 = W; }
+    int S = MIN(160, x1 - x0);
+    guchar *gp = g_malloc((gsize)S * H), *gc = g_malloc((gsize)S * H);
+    for (int y = 0; y < H; y++)
+        for (int k = 0; k < S; k++) {
+            int x = x0 + (int)((gint64)k * (x1 - x0) / S);
+            const guchar *a = P + ((gsize)y * W + x) * 3, *b = C + ((gsize)y * W + x) * 3;
+            gp[y * S + k] = (a[0] * 77 + a[1] * 150 + a[2] * 29) >> 8;
+            gc[y * S + k] = (b[0] * 77 + b[1] * 150 + b[2] * 29) >> 8;
+        }
+    int *cols = g_new(int, S), na = S, t = 0, b = 0, best = -1;
+    for (int k = 0; k < S; k++) cols[k] = k;
+    /* rows that stayed put: alike as a whole, or in most of their width (at the bottom a browser shows the address
+     * of the link under the pointer) */
+#define STAYED(y, need) (row_diff(gp + (y) * S, gc + (y) * S, cols, S) <= S * 2 || row_stayed(gp + (y) * S, gc + (y) * S, cols, S, need))
+    while (t < H && STAYED(t, 6)) t++;
+    if (t == H) { best = 0; *top = H; *bot = 0; goto out; }
+    while (b < H - t && STAYED(H - 1 - b, 5)) b++;
+#undef STAYED
+    *top = t; *bot = b;
+    int lo = t, hi = H - b, hc = hi - lo, minov = MAX(12, hc / 8);
+    if (hc < minov + 1) goto out;
+    na = 0;   /* the columns that changed */
+    for (int k = 0; k < S; k++) {
+        int same = 0;
+        for (int y = lo; y < hi; y++) same += abs(gp[y * S + k] - gc[y * S + k]) <= 3;
+        if (same < hc * 97 / 100) cols[na++] = k;
+    }
+    if (na < 8) { na = S; for (int k = 0; k < S; k++) cols[k] = k; }
+    gboolean *bp = g_new(gboolean, H), *bc = g_new(gboolean, H);
+    for (int y = lo; y < hi; y++) { bp[y] = row_busy(gp + y * S, cols, na); bc[y] = row_busy(gc + y * S, cols, na); }
+    /* a quick look first, on up to 64 busy rows spread over the area; only shifts where a quarter of their blocks
+     * line up are counted in full. The right shift is the one that lines up clearly best, even if parts of the
+     * page changed meanwhile (an image that loaded, a hover, a video). */
+    int samp[64], ns = 0, nbusy = 0;
+    for (int y = lo; y < hi; y++) nbusy += bc[y];
+    for (int y = lo, i = 0; y < hi && ns < 64; y++)
+        if (bc[y] && i++ % MAX(1, nbusy / 64) == 0) samp[ns++] = y;
+    double *score = g_new(double, hc), top_score = 0;
+    for (int d = 1; d < hc; d++) {
+        score[d] = -1;
+        if (hc - d < minov) continue;
+        int ok = 0, bad = 0;
+        for (int i = 0; i < ns && samp[i] < hi - d; i++) row_blocks(gc + samp[i] * S, gp + (samp[i] + d) * S, cols, na, &ok, &bad);
+        if (ok + bad >= 8 && ok * 4 < ok + bad) continue;
+        ok = bad = 0;
+        for (int y = lo; y < hi - d; y++)
+            if (bc[y] || bp[y + d]) row_blocks(gc + y * S, gp + (y + d) * S, cols, na, &ok, &bad);
+        if (ok < 24 || ok * 10 < (ok + bad) * 3) continue;   /* at least 30% alike */
+        score[d] = (double)ok * ok / (ok + bad);              /* how much lines up, and how well */
+        top_score = MAX(top_score, score[d]);
+    }
+    for (int d = 1; d < hc && top_score > 0; d++) {
+        if (score[d] < top_score * 0.9) continue;
+        if (best < 0) best = d;
+        else if (expect > 0 && abs(d - expect) < abs(best - expect)) best = d;
+        else if (expect <= 0 && score[d] > score[best]) best = d;
+    }
+    g_free(score); g_free(bp); g_free(bc);
+out:
+    g_free(cols); g_free(gp); g_free(gc);
+    return best;
+}
+
+static gboolean frames_close(const guchar *a, const guchar *b, int W, int H) {   /* a blinking cursor is fine */
+    int differ = 0;
+    for (int y = 0; y < H; y++) differ += memcmp(a + (gsize)y * W * 3, b + (gsize)y * W * 3, (gsize)W * 3) != 0;
+    return differ <= H / 100 + 2;
+}
+
+static void scroll_end(const char *title, const char *body);
+static void tall_show(GdkPixbuf *pb, double cx, double cy);
+
+static void scroll_stop(void) {
+    if (!sc || sc->stopping) return;
+    sc->stopping = TRUE;
+    if (!sc->waiting) scroll_end(NULL, NULL);   /* else when the picture being taken arrives */
+}
+
+static void bar_stop(GtkButton *b, gpointer d) { scroll_stop(); }
+static gboolean bar_key(GtkWidget *w, GdkEventKey *e, gpointer d) {
+    if (e->keyval == GDK_KEY_Escape) scroll_stop();
+    return TRUE;
+}
+
+/* The little "Stop" card, put beside the area: it must not be in the pictures. If there's no room, there's no
+ * card (Esc, the shortcut again, or on X11 moving the mouse still stop it). */
+static void scroll_bar(double x1, double y1, double x2, double y2) {
+    GtkWidget *w = gtk_window_new(GTK_WINDOW_POPUP);
+    gtk_window_set_type_hint(GTK_WINDOW(w), GDK_WINDOW_TYPE_HINT_NOTIFICATION);
+    sv_style_window(w);
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_style_context_add_class(gtk_widget_get_style_context(box), "cbh-panel");
+    sc->label = gtk_label_new("Scrolling capture…");
+    GtkWidget *stop = gtk_button_new_with_label("Stop");
+    gtk_style_context_add_class(gtk_widget_get_style_context(stop), "cbh-flat");
+    gtk_widget_set_margin_start(sc->label, 6);
+    gtk_box_pack_start(GTK_BOX(box), sc->label, TRUE, TRUE, 0);
+    gtk_box_pack_start(GTK_BOX(box), stop, FALSE, FALSE, 0);
+    gtk_container_add(GTK_CONTAINER(w), box);
+    g_signal_connect(stop, "clicked", G_CALLBACK(bar_stop), NULL);
+    g_signal_connect(w, "key-press-event", G_CALLBACK(bar_key), NULL);
+    gtk_widget_show_all(box);
+    GtkRequisition nat;
+    gtk_widget_get_preferred_size(w, NULL, &nat);
+    nat.width = MAX(nat.width, 250);
+    GdkRectangle a;
+    gdk_monitor_get_geometry(gdk_display_get_monitor_at_point(gdk_display_get_default(),
+                             (int)((x1 + x2) / 2), (int)((y1 + y2) / 2)), &a);
+    double x = CLAMP((x1 + x2) / 2 - nat.width / 2.0, a.x + 6, a.x + a.width - nat.width - 6), y;
+    if (y2 + 12 + nat.height <= a.y + a.height) y = y2 + 12;
+    else if (y1 - 12 - nat.height >= a.y) y = y1 - 12 - nat.height;
+    else { gtk_widget_destroy(w); sc->label = NULL; return; }
+    gtk_window_resize(GTK_WINDOW(w), nat.width, nat.height);
+    gtk_window_move(GTK_WINDOW(w), (int)x, (int)y);
+    gtk_widget_show(w);
+    sc->bar = w;
+    if (!sv_wayland)   /* X11: Esc reaches us while the wheel goes to the page */
+        gdk_seat_grab(gdk_display_get_default_seat(gdk_display_get_default()), gtk_widget_get_window(w),
+                      GDK_SEAT_CAPABILITY_KEYBOARD, FALSE, NULL, NULL, NULL, NULL);
+}
+
+static gboolean scroll_step(gpointer d);
+static gboolean scroll_capture(gpointer d);
+
+static void scroll_dump(const guchar *f) {   /* SUPERV_DEBUG: every part, to see why one didn't line up */
+    if (!sv_debug) return;
+    GdkPixbuf *pb = gdk_pixbuf_new_from_data(f, GDK_COLORSPACE_RGB, FALSE, 8, sc->W, sc->H, sc->W * 3, NULL, NULL);
+    char *p = g_strdup_printf("%s/superv-scroll-%02d.png", g_get_user_runtime_dir(), sc->dumps++);
+    gdk_pixbuf_save(pb, p, "png", NULL, "compression", "1", NULL);
+    g_object_unref(pb);
+    g_free(p);
+}
+
+static void scroll_frame(guchar *f) {   /* a new picture of the area: line it up, add what's new */
+    Scroll *s = sc;
+    scroll_dump(f);
+    if (!s->have_ref) {   /* the live page, as it is now: hover effects and all. The next parts line up with it. */
+        g_free(s->prev);
+        s->prev = f;
+        s->have_ref = TRUE;
+        s->src = g_timeout_add(10, scroll_step, NULL);
+        return;
+    }
+    int top, bot, expect = s->per_notch > 0 ? (int)lround(s->per_notch * s->notches) : 0;
+    int d = find_shift(s->prev, f, s->W, s->H, expect, &top, &bot);
+    logmsg("scroll: %d notch%s, moved %d rows (expected %d), top %d, bottom %d",
+                         s->notches, s->notches == 1 ? "" : "es", d, expect, top, bot);
+    if (d < 0 && !s->retried) {   /* maybe caught mid-change (a slideshow, an image fading in): look once more */
+        g_free(f);
+        s->retried = TRUE;
+        s->tries = 0;
+        s->src = g_timeout_add(400, scroll_capture, NULL);
+        return;
+    }
+    s->retried = FALSE;
+    if (d <= 0) {
+        g_free(f);
+        if (d == 0 && !s->parts) scroll_end("The area didn't scroll", "Put the selection over a page or a list that scrolls, then press S.");
+        else if (d == 0) scroll_end(NULL, NULL);   /* the end of the page */
+        else if (!s->parts) scroll_end("Couldn't join the parts", "The page jumped too far or changed by itself. Try a taller area.");
+        else scroll_end("Stopped here", "The next part didn't line up (something moved by itself). Here's what was captured.");
+        return;
+    }
+    gsize row = (gsize)s->W * 3;
+    /* The footer goes (it comes again last), then this picture is laid over the end, from a little below the
+     * sticky header down: what's new is added, and what was there is refreshed, so an image that loaded late shows.
+     * The first part keeps what you drew on it. */
+    int keep = s->rows - bot, from = s->H - bot - d;
+    int edge = CLAMP(s->H / 40, 4, 24);   /* not the rows right under the top: apps shade a scrolled view's edge */
+    int at = MAX(keep - MAX(0, from - top - edge), MIN(s->protect, keep)), src = from - (keep - at);
+    int add = s->H - src;
+    gboolean full = at + add >= s->max_rows;
+    if (full) add = MAX(0, s->max_rows - at);
+    if ((gsize)(at + add) * row > s->cap) {
+        s->cap = MAX(s->cap * 2, (gsize)(at + add) * row);
+        s->out = g_realloc(s->out, s->cap);
+    }
+    memcpy(s->out + at * row, f + src * row, add * row);
+    s->rows = at + add;
+    s->per_notch = (double)d / s->notches;
+    /* half the area a step; on Wayland, where each step is a GNOME screenshot, 70%: fewer, bigger steps */
+    s->notches = CLAMP((int)((s->H - top - bot) * (sv_wayland ? 0.7 : 0.5) / s->per_notch), 1, 25);
+    s->parts++;
+    g_free(s->prev);
+    s->prev = f;
+    if (s->label) {
+        char t[64];
+        g_snprintf(t, sizeof t, "Scrolling capture… %d px", s->rows);
+        gtk_label_set_text(GTK_LABEL(s->label), t);
+    }
+    if (full) { scroll_end("That's as tall as it goes", "The picture stopped at 30,000 pixels."); return; }
+    s->src = g_timeout_add(10, scroll_step, NULL);
+}
+
+static void scroll_got(GdkPixbuf *pb, gpointer d) {
+    if (!sc) return;
+    sc->waiting = FALSE;
+    if (sc->stopping) { scroll_end(NULL, NULL); return; }
+    guchar *f = crop_rgb(pb, sc->X, sc->Y, sc->W, sc->H);
+    if (!f) { scroll_end("Couldn't read the screen", sc->parts ? "Here's what was captured." : NULL); return; }
+    /* Not moved yet? A browser may take a moment to start scrolling: look again before calling it the end. */
+    gboolean unmoved = sc->have_ref && frames_close(sc->prev, f, sc->W, sc->H);
+    if (!sv_wayland) {   /* wait for the page to stop moving (smooth scrolling): two pictures alike in a row */
+        gboolean still = sc->settle && frames_close(sc->settle, f, sc->W, sc->H);
+        g_free(sc->settle);
+        sc->settle = NULL;
+        if ((!still || unmoved) && ++sc->tries < 12) {
+            sc->settle = f;
+            sc->src = g_timeout_add(60, scroll_capture, NULL);
+            return;
+        }
+    } else if (unmoved && ++sc->tries < 2) {   /* Wayland: each look is a GNOME screenshot: one more */
+        g_free(f);
+        sc->src = g_timeout_add(300, scroll_capture, NULL);
+        return;
+    }
+    scroll_frame(f);
+}
+
+static gboolean scroll_capture(gpointer d) {
+    sc->src = 0;
+    sc->waiting = TRUE;
+    extras_capture_quick(scroll_got, NULL);   /* X11: answers at once */
+    return G_SOURCE_REMOVE;
+}
+
+static gboolean scroll_step(gpointer d) {
+    sc->src = 0;
+    if (sc->stopping) { scroll_end(NULL, NULL); return G_SOURCE_REMOVE; }
+    if (!sv_wayland && sc->parts) {   /* X11: you moved the mouse: that's a stop */
+        double x, y;
+        GdkDevice *p = gdk_seat_get_pointer(gdk_display_get_default_seat(gdk_display_get_default()));
+        gdk_device_get_position_double(p, NULL, &x, &y);
+        if (hypot(x - sc->cx, y - sc->cy) > 8) { sc->bx = -1; scroll_end(NULL, NULL); return G_SOURCE_REMOVE; }
+    }
+    if (!sc->parts) sv_pointer_move(sc->cx, sc->cy);   /* again: the first may have come before the pointer was ready */
+    if (sc->have_ref) sv_scroll(sc->notches);
+    sc->tries = 0;
+    sc->src = g_timeout_add(sv_wayland ? (sc->have_ref ? 450 : 250) : 90, scroll_capture, NULL);
+    return G_SOURCE_REMOVE;
+}
+
+static gboolean scroll_first(gpointer d) {   /* the screenshot tool's windows are gone: put the pointer on the area */
+    sc->src = 0;
+    sv_pointer_move(sc->cx, sc->cy);
+    sc->src = g_timeout_add(sv_wayland ? 200 : 40, scroll_step, NULL);
+    return G_SOURCE_REMOVE;
+}
+
+static void scroll_end(const char *title, const char *body) {
+    Scroll *s = sc;
+    sc = NULL;
+    if (s->src) g_source_remove(s->src);
+    if (s->bar) {
+        if (!sv_wayland) gdk_seat_ungrab(gdk_display_get_default_seat(gdk_display_get_default()));
+        gtk_widget_destroy(s->bar);
+    }
+    if (s->bx >= 0) sv_pointer_move(s->bx, s->by);   /* the pointer goes back where it was */
+    if (sv_wayland) { g_usleep(80000); sv_pointer_stop(); }   /* after it has moved */
+    GdkPixbuf *pb = NULL;
+    if (s->parts) {
+        s->out = g_realloc(s->out, (gsize)s->rows * s->W * 3);
+        pb = gdk_pixbuf_new_from_data(s->out, GDK_COLORSPACE_RGB, FALSE, 8, s->W, s->rows, s->W * 3,
+                                      (GdkPixbufDestroyNotify)(void (*)(void))g_free, NULL);
+        s->out = NULL;
+        logmsg("scrolling capture: %d parts, %d × %d", s->parts + 1, s->W, s->rows);
+    }
+    if (title) extras_toast(title, body);
+    if (pb && s->test_out) {
+        gdk_pixbuf_save(pb, s->test_out, "png", NULL, NULL);
+        logmsg("saved %s", s->test_out);
+    } else if (pb) tall_show(pb, s->cx, s->cy);
+    if (pb) g_object_unref(pb);
+    g_free(s->out); g_free(s->prev); g_free(s->settle); g_free(s->test_out);
+    g_free(s);
+    g_timeout_add(500, trim, NULL);
+}
+
+static void scroll_start(void) {
+    if (!has_sel || sc) return;
+    if (!can_scroll) {
+        extras_toast("Scrolling capture isn't available here", sv_wayland
+            ? "On Wayland it works on GNOME, once SuperV may type for you (the same permission as click-to-paste)."
+            : "It needs the XTest library: sudo apt install libxtst6");
+        return;
+    }
+    commit_text();
+    int X, Y, W, H;
+    sel_pixels(&X, &Y, &W, &H);
+    if (W < 32 || H < 64) { extras_toast("Select a bigger area", "Scrolling capture needs an area at least 64 pixels tall."); return; }
+    GdkPixbuf *marked = render();   /* the first part keeps what you drew */
+    if (!marked) return;
+    sc = g_new0(Scroll, 1);
+    sc->X = X; sc->Y = Y; sc->W = W; sc->H = H;
+    sc->out = crop_rgb(marked, 0, 0, W, H);
+    g_object_unref(marked);
+    sc->prev = crop_surface(shot, X, Y, W, H);
+    sc->cap = (gsize)W * 3 * H;
+    sc->rows = H;
+    sc->protect = shapes->len ? H : 0;
+    sc->max_rows = MIN(MAX_TALL, (int)(MAX_BYTES / ((gsize)W * 3)));
+    sc->notches = 1;   /* to see how far one notch goes */
+    double x1, y1, x2, y2;
+    sel_norm(&x1, &y1, &x2, &y2);
+    sc->cx = (x1 + x2) / 2; sc->cy = (y1 + y2) / 2;
+    sc->bx = mx; sc->by = my;
+    finish();
+    if (!sv_pointer_start()) {
+        g_free(sc->out); g_free(sc->prev); g_clear_pointer(&sc, g_free);
+        extras_toast("Couldn't start scrolling", "SuperV couldn't make its virtual pointer (/dev/uinput).");
+        return;
+    }
+    scroll_bar(x1, y1, x2, y2);
+    logmsg("scrolling capture of %d × %d", W, H);
+    sc->src = g_timeout_add(sv_wayland ? 600 : 150, scroll_first, NULL);   /* Wayland: the new pointer appears */
+}
+
+/* ------------------------------------------------------------------ the tall picture */
+
+typedef struct { GdkPixbuf *pb; cairo_surface_t *view; GtkWidget *w; } Tall;
+
+static gboolean tall_draw(GtkWidget *w, cairo_t *cr, gpointer p) {
+    Tall *t = p;
+    cairo_set_source_surface(cr, t->view, 0, 0);
+    cairo_paint(cr);
+    return TRUE;
+}
+
+static void tall_free(gpointer p) {
+    Tall *t = p;
+    g_object_unref(t->pb);
+    cairo_surface_destroy(t->view);
+    g_free(t);
+    g_timeout_add(500, trim, NULL);
+}
+
+static void tall_copy(GtkButton *b, gpointer p) {
+    Tall *t = p;
+    sv_copy_image(t->pb);
+    extras_toast("Scrolling screenshot copied", "Paste it anywhere with Ctrl+V. It's in your clipboard history too.");
+    gtk_widget_destroy(t->w);
+}
+
+static void tall_save(GtkButton *b, gpointer p) {
+    Tall *t = p;
+    char *path = save_path();
+    GError *e = NULL;
+    if (gdk_pixbuf_save(t->pb, path, "png", &e, NULL)) {
+        char *base = g_path_get_basename(path), *body = g_strdup_printf("Pictures/Screenshots/%s", base);
+        extras_toast("Scrolling screenshot saved", body);
+        logmsg("saved %s", path);
+        g_free(base); g_free(body);
+        gtk_widget_destroy(t->w);
+    } else {
+        extras_toast("Couldn't save the screenshot", e->message);
+        g_error_free(e);
+    }
+    g_free(path);
+}
+
+static void tall_text(GtkButton *b, gpointer p) {
+    Tall *t = p;
+    extras_ocr_pixbuf(t->pb);
+    gtk_widget_destroy(t->w);
+}
+
+static gboolean tall_key(GtkWidget *w, GdkEventKey *e, gpointer p) {
+    guint k = latin_key(e);
+    gboolean ctrl = (e->state & GDK_CONTROL_MASK) != 0;
+    if (e->keyval == GDK_KEY_Escape) gtk_widget_destroy(w);
+    else if (e->keyval == GDK_KEY_Return || e->keyval == GDK_KEY_KP_Enter || (ctrl && k == GDK_KEY_c)) tall_copy(NULL, p);
+    else if (ctrl && k == GDK_KEY_s) tall_save(NULL, p);
+    else if (ctrl && k == GDK_KEY_t) tall_text(NULL, p);
+    else return FALSE;   /* scrolling with the keys */
+    return TRUE;
+}
+
+static GtkWidget *tall_button(const char *label, const char *tip, GCallback cb, Tall *t) {
+    GtkWidget *b = gtk_button_new_with_label(label);
+    gtk_widget_set_tooltip_text(b, tip);
+    g_signal_connect(b, "clicked", cb, t);
+    return b;
+}
+
+static gboolean tall_focused(GtkWidget *w, GdkEvent *e, gpointer p) {   /* it's in front now: an ordinary window again */
+    gtk_window_set_keep_above(GTK_WINDOW(w), FALSE);
+    return FALSE;
+}
+
+/* The tall picture, to look over before you copy or save it: shrunk to fit the width, scrolled like a page. It opens
+ * in the middle of the screen you captured on, on top: desktops don't bring a window forward by itself (GNOME left
+ * it behind the browser), so it stays above until you click it. */
+static void tall_show(GdkPixbuf *pb, double cx, double cy) {
+    Tall *t = g_new0(Tall, 1);
+    t->pb = g_object_ref(pb);
+    int W = gdk_pixbuf_get_width(pb), H = gdk_pixbuf_get_height(pb);
+    int vw = MIN((int)lround(W / scale), 760), vh = MAX(1, (int)lround((double)H * vw / W));
+    GdkPixbuf *small = vw == W ? g_object_ref(pb) : gdk_pixbuf_scale_simple(pb, vw, vh, GDK_INTERP_BILINEAR);
+    t->view = cairo_image_surface_create(CAIRO_FORMAT_RGB24, vw, vh);
+    cairo_t *cr = cairo_create(t->view);
+    gdk_cairo_set_source_pixbuf(cr, small, 0, 0);
+    cairo_paint(cr);
+    cairo_destroy(cr);
+    g_object_unref(small);
+    t->w = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    GtkWindow *w = GTK_WINDOW(t->w);
+    gtk_window_set_icon_name(w, SV_APP_ID);
+    gtk_style_context_add_class(gtk_widget_get_style_context(t->w), sv_theme_is_dark() ? "cbh-dark" : "cbh-light");
+    GtkWidget *hb = gtk_header_bar_new();
+    gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(hb), TRUE);
+    gtk_header_bar_set_title(GTK_HEADER_BAR(hb), "Scrolling screenshot");
+    char sub[48];
+    g_snprintf(sub, sizeof sub, "%d × %d", W, H);
+    gtk_header_bar_set_subtitle(GTK_HEADER_BAR(hb), sub);
+    GtkWidget *copy = tall_button("Copy", "Copy the picture (Enter or Ctrl+C)", G_CALLBACK(tall_copy), t);
+    gtk_style_context_add_class(gtk_widget_get_style_context(copy), "cbh-primary");   /* SuperV's colour */
+    gtk_header_bar_pack_end(GTK_HEADER_BAR(hb), copy);
+    gtk_header_bar_pack_end(GTK_HEADER_BAR(hb), tall_button("Save", "Save to Pictures/Screenshots (Ctrl+S)", G_CALLBACK(tall_save), t));
+    gtk_header_bar_pack_start(GTK_HEADER_BAR(hb), tall_button("Copy text", "Copy the text in it (Ctrl+T)", G_CALLBACK(tall_text), t));
+    gtk_window_set_titlebar(w, hb);
+    GtkWidget *area = gtk_drawing_area_new();
+    gtk_widget_set_size_request(area, vw, vh);
+    g_signal_connect(area, "draw", G_CALLBACK(tall_draw), t);
+    GtkWidget *sw = gtk_scrolled_window_new(NULL, NULL);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sw), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_container_add(GTK_CONTAINER(sw), area);
+    gtk_container_add(GTK_CONTAINER(t->w), sw);
+    GdkRectangle a;
+    gdk_monitor_get_workarea(gdk_display_get_monitor_at_point(gdk_display_get_default(), (int)cx, (int)cy), &a);
+    int ww = MIN(vw, a.width * 9 / 10), wh = MIN(vh, a.height * 8 / 10);
+    gtk_window_set_default_size(w, ww, wh);
+    gtk_window_move(w, a.x + (a.width - ww) / 2, a.y + (a.height - wh) / 2 - 20);
+    gtk_window_set_keep_above(w, TRUE);
+    g_signal_connect(t->w, "focus-in-event", G_CALLBACK(tall_focused), NULL);
+    g_signal_connect(t->w, "key-press-event", G_CALLBACK(tall_key), t);
+    g_object_set_data_full(G_OBJECT(t->w), "tall", t, tall_free);
+    gtk_widget_show_all(t->w);
+    gtk_window_present(w);
+}
+
 /* ------------------------------------------------------------------ starting */
 
 static guint grab_src;
@@ -1126,6 +1689,18 @@ static gboolean grab_keyboard(gpointer d) {
                                      GDK_SEAT_CAPABILITY_ALL, TRUE, NULL, NULL, NULL, NULL) != GDK_GRAB_SUCCESS
         && ++grab_tries < 50) return G_SOURCE_CONTINUE;
     grab_src = 0;
+    return G_SOURCE_REMOVE;
+}
+
+static gboolean scroll_test(gpointer p) {
+    double x, y, w, h;
+    char out[512] = "";
+    if (wins && sscanf(p, "%lf,%lf,%lf,%lf,%511s", &x, &y, &w, &h, out) == 5) {
+        has_sel = TRUE; sx1 = x; sy1 = y; sx2 = x + w; sy2 = y + h;
+        if (!strcmp(out, "-")) { tool = T_ARROW; redraw(); return G_SOURCE_REMOVE; }   /* only select it */
+        scroll_start();
+        if (sc && strcmp(out, "show")) sc->test_out = g_strdup(out);   /* "show": the usual window */
+    }
     return G_SOURCE_REMOVE;
 }
 
@@ -1188,12 +1763,16 @@ static void got_screen(GdkPixbuf *pb, gpointer d) {
     grab_tries = 0;
     if (grab_src) g_source_remove(grab_src);
     grab_src = g_timeout_add(30, grab_keyboard, NULL);
+    can_scroll = !text_mode && sv_scroll_possible() && extras_quick_capture_possible();
     logmsg("screen frozen: %d × %d pixels on %d monitor%s", shot_w, shot_h, n, n == 1 ? "" : "s");
+    const char *test = g_getenv("SUPERV_SCROLL_TEST");   /* "x,y,w,h,out.png": scroll-capture that area (tests) */
+    if (test && !text_mode) g_timeout_add(400, scroll_test, (gpointer)test);
 }
 
 static gboolean capture_now(gpointer d) { extras_capture_screen(got_screen, NULL); return G_SOURCE_REMOVE; }
 
 void shot_start(int delay_s) {
+    if (sc) { scroll_stop(); return; }   /* the shortcut again stops a scrolling capture */
     if (wins || starting || extras_capturing()) return;   /* one thing reads the screen at a time */
     text_mode = FALSE;
     starting = TRUE;

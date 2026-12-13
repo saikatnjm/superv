@@ -17,6 +17,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <malloc.h>
+#include <math.h>
 #include <string.h>
 #include <sys/wait.h>
 #include <sys/ioctl.h>
@@ -67,6 +68,8 @@ static gint64 ignore_until, hotkey_applied_at;
 static guint pending_src;
 static int ui_fd = -1;
 static int (*xtest_fake)(Display *, unsigned int, int, unsigned long);
+static int (*xtest_button)(Display *, unsigned int, int, unsigned long);
+static int (*xtest_motion)(Display *, int, int, int, unsigned long);
 GtkApplication *sv_app;
 static GtkClipboard *clip, *prim;
 static GtkWidget *win, *listbox, *stack, *clear_btn, *switch_w, *settings_pop, *hotkey_btn, *hint_lbl;
@@ -569,7 +572,11 @@ gboolean sv_paste_everywhere(void) { return ui_fd >= 0 || (xtest_fake && !sv_way
 
 static void paste_init(void) {
     void *h = dlopen("libXtst.so.6", RTLD_LAZY);   /* X11 apps, even on Wayland (XWayland) */
-    if (h) xtest_fake = dlsym(h, "XTestFakeKeyEvent");
+    if (h) {
+        xtest_fake = dlsym(h, "XTestFakeKeyEvent");
+        xtest_button = dlsym(h, "XTestFakeButtonEvent");   /* the screenshot tool's scrolling capture */
+        xtest_motion = dlsym(h, "XTestFakeMotionEvent");
+    }
     if (!sv_uinput_open())
         logmsg("paste backend: %s (%s)", xtest_fake ? (sv_wayland ? "XTest for X11 apps only" : "XTest") : "none",
                paste_err);
@@ -608,6 +615,96 @@ gboolean sv_send_keys(const char *combo, gboolean to_x11) {
         return TRUE;
     }
     return FALSE;
+}
+
+/* ------------------------------------------------------------------ scrolling (the screenshot tool's scrolling capture)
+ * X11: XTest moves the pointer and turns the wheel. Wayland: apps can't do either, so a virtual pointer is made
+ * through /dev/uinput (the same permission as the virtual keyboard) only while a scrolling capture runs. It is an
+ * absolute pointer, like a virtual machine's, so it can be put exactly over the area; then it turns its wheel. */
+
+static int ptr_fd = -1;
+static double ptr_w, ptr_h;   /* the desktop it covers, in screen coordinates */
+#define PTR_MAX 32767
+
+gboolean sv_scroll_possible(void) {
+    if (!sv_wayland) return xtest_button && xtest_motion;
+    return ptr_fd >= 0 || access("/dev/uinput", W_OK) == 0;
+}
+
+gboolean sv_pointer_start(void) {
+    if (!sv_wayland) return xtest_button && xtest_motion;
+    if (ptr_fd >= 0) return TRUE;
+    int fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) { logmsg("virtual pointer: /dev/uinput: %s", g_strerror(errno)); return FALSE; }
+    GdkWindow *root = gdk_get_default_root_window();
+    ptr_w = gdk_window_get_width(root); ptr_h = gdk_window_get_height(root);
+    struct uinput_user_dev dev = { 0 };
+    ioctl(fd, UI_SET_EVBIT, EV_KEY);
+    ioctl(fd, UI_SET_KEYBIT, BTN_LEFT); ioctl(fd, UI_SET_KEYBIT, BTN_RIGHT); ioctl(fd, UI_SET_KEYBIT, BTN_MIDDLE);
+    ioctl(fd, UI_SET_EVBIT, EV_REL);
+    ioctl(fd, UI_SET_RELBIT, REL_WHEEL); ioctl(fd, UI_SET_RELBIT, REL_WHEEL_HI_RES);
+    ioctl(fd, UI_SET_EVBIT, EV_ABS);
+    ioctl(fd, UI_SET_ABSBIT, ABS_X); ioctl(fd, UI_SET_ABSBIT, ABS_Y);
+    ioctl(fd, UI_SET_EVBIT, EV_SYN);
+    dev.absmax[ABS_X] = dev.absmax[ABS_Y] = PTR_MAX;
+    snprintf(dev.name, UINPUT_MAX_NAME_SIZE, "SuperV virtual pointer");
+    dev.id.bustype = BUS_VIRTUAL; dev.id.vendor = 0x1209; dev.id.product = 0xC11C; dev.id.version = 1;
+    if (write(fd, &dev, sizeof dev) != sizeof dev || ioctl(fd, UI_DEV_CREATE) != 0) {
+        logmsg("virtual pointer: %s", g_strerror(errno));
+        close(fd);
+        return FALSE;
+    }
+    ptr_fd = fd;
+    return TRUE;
+}
+
+static void ptr_emit(int type, int code, int value) {
+    struct input_event ev = { 0 };
+    gettimeofday(&ev.time, NULL);
+    ev.type = type; ev.code = code; ev.value = value;
+    if (write(ptr_fd, &ev, sizeof ev) < 0) logmsg("virtual pointer: %s", g_strerror(errno));
+}
+
+void sv_pointer_move(double x, double y) {   /* screen coordinates */
+    if (!sv_wayland) {
+        if (!xtest_motion) return;
+        int k = gdk_window_get_scale_factor(gdk_get_default_root_window());
+        Display *d = gdk_x11_display_get_xdisplay(gdk_display_get_default());
+        xtest_motion(d, -1, (int)lround(x * k), (int)lround(y * k), 0);
+        XFlush(d);
+        return;
+    }
+    if (ptr_fd < 0 || ptr_w < 1 || ptr_h < 1) return;
+    ptr_emit(EV_ABS, ABS_X, (int)lround(CLAMP(x / ptr_w, 0, 1) * PTR_MAX));
+    ptr_emit(EV_ABS, ABS_Y, (int)lround(CLAMP(y / ptr_h, 0, 1) * PTR_MAX));
+    ptr_emit(EV_SYN, SYN_REPORT, 0);
+}
+
+void sv_scroll(int notches) {   /* > 0: down, the way a mouse wheel turned towards you scrolls */
+    if (!sv_wayland) {
+        if (!xtest_button) return;
+        Display *d = gdk_x11_display_get_xdisplay(gdk_display_get_default());
+        for (int i = 0; i < abs(notches); i++) {
+            xtest_button(d, notches > 0 ? 5 : 4, True, 0);
+            xtest_button(d, notches > 0 ? 5 : 4, False, 0);
+        }
+        XFlush(d);
+        return;
+    }
+    if (ptr_fd < 0) return;
+    for (int i = 0; i < abs(notches); i++) {
+        ptr_emit(EV_REL, REL_WHEEL, notches > 0 ? -1 : 1);
+        ptr_emit(EV_REL, REL_WHEEL_HI_RES, notches > 0 ? -120 : 120);
+        ptr_emit(EV_SYN, SYN_REPORT, 0);
+        g_usleep(4000);
+    }
+}
+
+void sv_pointer_stop(void) {
+    if (ptr_fd < 0) return;
+    ioctl(ptr_fd, UI_DEV_DESTROY);
+    close(ptr_fd);
+    ptr_fd = -1;
 }
 
 /* ------------------------------------------------------------------ clipboard */
@@ -1526,6 +1623,10 @@ const char *sv_paste_keys(void) { return cfg.paste_keys; }
 /* GNOME's instant screenshot also lands on the clipboard. While on: nothing is recorded.
  * Off: what you had copied comes back, if GNOME really replaced it. */
 void sv_clipboard_guard(gboolean on) {
+    if (on && guard_until > g_get_monotonic_time()) {   /* already on (a scrolling capture): keep what we knew */
+        guard_until = g_get_monotonic_time() + 8 * G_USEC_PER_SEC;
+        return;
+    }
     if (on) {
         guard_until = g_get_monotonic_time() + 8 * G_USEC_PER_SEC;
         guard_changed = FALSE;
