@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Update SuperV on Ubuntu, Mint, Fedora &amp; Arch</title>
+<meta name="description" content="Update SuperV to the latest version on Ubuntu, Linux Mint, Debian, Fedora, openSUSE, Arch or a source install. Your clipboard history and settings stay.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://saikatnjm.github.io/superv/update.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuperV">
+<meta property="og:url" content="https://saikatnjm.github.io/superv/update.html">
+<meta property="og:title" content="How to Update SuperV on Ubuntu, Mint, Fedora &amp; Arch">
+<meta property="og:description" content="Update SuperV to the latest version on Ubuntu, Linux Mint, Debian, Fedora, openSUSE, Arch or a source install. Your clipboard history and settings stay.">
+<meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Update SuperV on Ubuntu, Mint, Fedora &amp; Arch">
+<meta name="twitter:description" content="Update SuperV to the latest version on Ubuntu, Linux Mint, Debian, Fedora, openSUSE, Arch or a source install. Your clipboard history and settings stay.">
+<meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "How to update SuperV to the latest version",
+      "description": "Update SuperV on Ubuntu, Linux Mint, Debian, Fedora, openSUSE, Arch or a source install. Your clipboard history and settings stay.",
+      "step": [
+        { "@type": "HowToStep", "name": "Check your version", "text": "Press Super+V: the version is at the bottom of the panel. Or run superv --version." },
+        { "@type": "HowToStep", "name": "Install the new version", "text": "PPA: run sudo apt update && sudo apt upgrade, or use Software Updater. Otherwise install the newest package from GitHub Releases over the old one." },
+        { "@type": "HowToStep", "name": "Keep working", "text": "SuperV notices the update and restarts itself into the new version the next time its panel is closed. Nothing to log out of." }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SuperV", "item": "https://saikatnjm.github.io/superv/" },
+        { "@type": "ListItem", "position": 2, "name": "Install", "item": "https://saikatnjm.github.io/superv/#install" },
+        { "@type": "ListItem", "position": 3, "name": "How to update", "item": "https://saikatnjm.github.io/superv/update.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does SuperV check for updates by itself?", "acceptedAnswer": { "@type": "Answer", "text": "No. SuperV never connects to the internet: no update checks, no telemetry. On Ubuntu and Linux Mint, the PPA brings updates through your normal system updates. On other systems, watch the GitHub repository's releases to hear about new versions." } },
+        { "@type": "Question", "name": "Will updating delete my clipboard history?", "acceptedAnswer": { "@type": "Answer", "text": "No. History, pinned items, settings and the features you turned on all stay. SuperV even keeps what is on your clipboard while it restarts into the new version." } },
+        { "@type": "Question", "name": "Do I need to log out or restart after updating?", "acceptedAnswer": { "@type": "Answer", "text": "No. SuperV sees that its program file was replaced and restarts itself into the new version as soon as its panel is closed. Only updates from version 1.1.2 or older need superv --quit and opening SuperV once." } },
+        { "@type": "Question", "name": "I installed the .deb. Can I switch to the PPA?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Run sudo add-apt-repository ppa:saikatnjm/superv and sudo apt install superv. The PPA package replaces the one you installed, keeps your history, and from then on updates arrive with your system updates." } },
+        { "@type": "Question", "name": "How do I go back to an older version?", "acceptedAnswer": { "@type": "Answer", "text": "The versions page keeps the last stable build of each line. Install that package the same way, for example sudo apt install --allow-downgrades ./superv_amd64.deb on Ubuntu or Mint." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SuperV home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#sv-logo)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperV</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#guides">Guides</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="guide">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">SuperV</a> › <a href="./#install">Install</a> › How to update</p>
+    <p class="kicker">Update guide · every Linux</p>
+    <h1>How to update SuperV to the <em>latest version</em></h1>
+    <p class="lead">One section per way of installing. Find yours, run one command or click one button, and keep working: your clipboard history, pins and settings stay where they are.</p>
+    <p class="byline">By <a href="https://saikatroy.netlify.app/">Saikat Roy</a>, maker of SuperV · Updated 13 December 2026 · 4 min read</p>
+
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> installed from the <b>PPA</b> (Ubuntu, Mint)? Updates come with your normal system updates, or right now with <code class="inl">sudo apt update &amp;&amp; sudo apt upgrade</code>. Installed a <b>.deb, .rpm or Arch package</b>? Download the newest one from <a href="https://github.com/saikatnjm/superv/releases/latest">GitHub Releases</a> and install it over the old one. <b>From source?</b> <code class="inl">git pull &amp;&amp; ./install.sh</code>. SuperV then restarts itself into the new version. No logout needed.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page"><b>On this page</b>
+      <ol>
+        <li><a href="#which">Which way did you install it?</a></li>
+        <li><a href="#version">Check your version</a></li>
+        <li><a href="#ppa">Ubuntu and Linux Mint (PPA)</a></li>
+        <li><a href="#deb">Debian, Pop!_OS, Zorin, elementary (.deb)</a></li>
+        <li><a href="#rpm">Fedora and openSUSE (.rpm)</a></li>
+        <li><a href="#arch">Arch, Manjaro, EndeavourOS</a></li>
+        <li><a href="#source">Installed from source</a></li>
+        <li><a href="#after">What happens after an update</a></li>
+        <li><a href="#trouble">If something looks wrong</a></li>
+        <li><a href="#older">Going back to an older version</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="which">Which way did you install it?</h2>
+    <p>Not sure? Run this in a terminal. It tells you where your copy of SuperV came from:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="command -v superv; apt policy superv 2>/dev/null | head -n 6">copy</button></div>
+      <pre><span class="p">$ </span>command -v superv; apt policy superv 2>/dev/null | head -n 6</pre>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What you see</th><th>You installed with</th><th>Jump to</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inl">/usr/bin/superv</code> and <code class="inl">ppa.launchpadcontent.net</code> in the list</td><td>the PPA</td><td><a href="#ppa">PPA</a></td></tr>
+          <tr><td><code class="inl">/usr/bin/superv</code> and only <code class="inl">/var/lib/dpkg/status</code></td><td>a downloaded .deb</td><td><a href="#deb">.deb</a></td></tr>
+          <tr><td><code class="inl">/usr/bin/superv</code> on Fedora or openSUSE</td><td>the .rpm</td><td><a href="#rpm">.rpm</a></td></tr>
+          <tr><td><code class="inl">/usr/bin/superv</code> on Arch-based systems</td><td>the Arch package</td><td><a href="#arch">Arch</a></td></tr>
+          <tr><td><code class="inl">~/.local/bin/superv</code></td><td><code class="inl">install.sh</code> from source</td><td><a href="#source">Source</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="version">Check your version</h2>
+    <p>Press <kbd>Super</kbd>+<kbd>V</kbd>. The version is at the bottom of the panel, next to <b>GitHub ↗</b> (for example <code class="inl">v2.1.0</code>). Or in a terminal:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="superv --version">copy</button></div>
+      <pre><span class="p">$ </span>superv --version</pre>
+    </div>
+    <p>Compare it with the newest one on <a href="https://github.com/saikatnjm/superv/releases/latest">GitHub Releases</a>. What changed in each version is in the <a href="https://github.com/saikatnjm/superv/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+    <h2 id="ppa">Ubuntu and Linux Mint (PPA)</h2>
+    <p>This is the easy one: <b>you don't have to do anything</b>. New versions of SuperV arrive with your normal system updates, like Firefox or the kernel.</p>
+    <ul>
+      <li><b>Ubuntu, Pop!_OS, Zorin, elementary:</b> open <b>Software Updater</b> (or wait for it to pop up) and click <b>Install Now</b>.</li>
+      <li><b>Linux Mint:</b> open <b>Update Manager</b> (the shield in the panel), click <b>Refresh</b>, then <b>Install Updates</b>.</li>
+    </ul>
+    <p>Want it right now? In a terminal:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo apt update && sudo apt install --only-upgrade superv">copy</button></div>
+      <pre><span class="p">$ </span>sudo apt update
+<span class="p">$ </span>sudo apt install --only-upgrade superv</pre>
+    </div>
+    <p>That updates SuperV only. <code class="inl">sudo apt upgrade</code> updates it together with everything else.</p>
+    <p><b>Installed the .deb but want automatic updates?</b> Add the PPA once. It takes over the package you installed and keeps your history:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv">copy</button></div>
+      <pre><span class="p">$ </span>sudo add-apt-repository ppa:saikatnjm/superv
+<span class="p">$ </span>sudo apt install superv</pre>
+    </div>
+    <p>The PPA covers Ubuntu 22.04, 24.04, 26.04 and 26.10, Linux Mint 21 and 22, and systems based on them.</p>
+
+    <h2 id="deb">Debian, Pop!_OS, Zorin, elementary (.deb)</h2>
+    <p>A .deb you downloaded doesn't update by itself. Install the new one over the old one:</p>
+    <ol>
+      <li>Download the newest <b><a href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">superv_amd64.deb</a></b>. This link always gives the latest version.</li>
+      <li>Double-click it and choose <b>Install</b> (or <b>Update</b>). Enter your password once.</li>
+    </ol>
+    <p>Or in a terminal, in the folder you downloaded it to:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo apt install ./superv_amd64.deb">copy</button></div>
+      <pre><span class="p">$ </span>sudo apt install ./superv_amd64.deb</pre>
+    </div>
+    <p>On Ubuntu-based systems, adding the <a href="#ppa">PPA</a> once saves you doing this every time.</p>
+
+    <h2 id="rpm">Fedora and openSUSE (.rpm)</h2>
+    <ol>
+      <li>Download the newest <b><a href="https://github.com/saikatnjm/superv/releases/latest/download/superv.x86_64.rpm">superv.x86_64.rpm</a></b>.</li>
+      <li>Double-click it to open it in <b>Software</b> and click <b>Install</b>. Or use the terminal:</li>
+    </ol>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo dnf install ./superv.x86_64.rpm">copy</button></div>
+      <pre><span class="c"># Fedora</span>
+<span class="p">$ </span>sudo dnf install ./superv.x86_64.rpm</pre>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo zypper install ./superv.x86_64.rpm">copy</button></div>
+      <pre><span class="c"># openSUSE</span>
+<span class="p">$ </span>sudo zypper install ./superv.x86_64.rpm</pre>
+    </div>
+    <p>Both see that SuperV is already installed and upgrade it in place.</p>
+
+    <h2 id="arch">Arch, Manjaro, EndeavourOS</h2>
+    <p>Built it with <code class="inl">makepkg</code>? Pull the new version and build again, from the <code class="inl">superv</code> folder you cloned:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="git pull && cd packaging/arch && makepkg -si">copy</button></div>
+      <pre><span class="p">$ </span>git pull
+<span class="p">$ </span>cd packaging/arch &amp;&amp; makepkg -si</pre>
+    </div>
+    <p>Used the ready-built package? Download the newest <b><a href="https://github.com/saikatnjm/superv/releases/latest/download/superv-x86_64.pkg.tar.zst">superv-x86_64.pkg.tar.zst</a></b> and install it:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo pacman -U superv-x86_64.pkg.tar.zst">copy</button></div>
+      <pre><span class="p">$ </span>sudo pacman -U superv-x86_64.pkg.tar.zst</pre>
+    </div>
+
+    <h2 id="source">Installed from source</h2>
+    <p>Run these in the <code class="inl">superv</code> folder you cloned. <code class="inl">install.sh</code> builds the new version and replaces the old one in your home folder:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="git pull && ./install.sh">copy</button></div>
+      <pre><span class="p">$ </span>git pull
+<span class="p">$ </span>./install.sh</pre>
+    </div>
+    <p>Deleted the folder? Clone it again with <code class="inl">git clone https://github.com/saikatnjm/superv.git</code> and run <code class="inl">./install.sh</code> inside it. If you chose your own shortcut the first time (<code class="inl">--hotkey</code>), add it again.</p>
+
+    <h2 id="after">What happens after an update</h2>
+    <ul>
+      <li><b>No restart, no logout.</b> SuperV notices that its program file was replaced and restarts itself into the new version. It waits until its panel is closed, so it never disappears from under you.</li>
+      <li><b>Nothing is lost.</b> Clipboard history, pinned items, settings, shortcuts and the features you turned on all stay. Even what's on your clipboard right now stays pasteable.</li>
+      <li><b>New features start off.</b> SuperV only does what you turned on. To see what's new, press <kbd>Super</kbd>+<kbd>V</kbd>, click <b>⚙</b> and look at the switches.</li>
+    </ul>
+
+    <h2 id="trouble">If something looks wrong</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>The panel still shows the old version</td><td>Close the panel and open it again. Still old? Run <code class="inl">superv --quit</code>, then open SuperV from your app menu. (Always needed when updating <i>from</i> 1.1.2 or older.)</td></tr>
+          <tr><td>The PPA doesn't offer the new version yet</td><td>A new release takes a few hours to build on Launchpad. Run <code class="inl">sudo apt update</code> later, and check with <code class="inl">apt policy superv</code>.</td></tr>
+          <tr><td><kbd>Super</kbd>+<kbd>V</kbd> or another shortcut stopped working</td><td>Run <code class="inl">superv --doctor</code>. It checks the setup and says what to fix.</td></tr>
+          <tr><td>"Package has a lower version" or a downgrade warning</td><td>You downloaded an older file. Use the links above: they always point to the latest release.</td></tr>
+          <tr><td>Anything else</td><td><a href="https://github.com/saikatnjm/superv/issues">Open an issue</a> with the output of <code class="inl">superv --version</code> and <code class="inl">superv --doctor</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="older">Going back to an older version</h2>
+    <p>The <a href="versions.html">versions page</a> keeps the last stable build of each line, and <a href="https://github.com/saikatnjm/superv/releases">GitHub Releases</a> has every build. Install the older package the same way. On Ubuntu and Mint, apt needs permission to go backwards:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo apt install --allow-downgrades ./superv_amd64.deb">copy</button></div>
+      <pre><span class="p">$ </span>sudo apt install --allow-downgrades ./superv_amd64.deb</pre>
+    </div>
+    <p>With the PPA added, the next system update brings the newest version back. Your history and settings stay either way.</p>
+
+    <section class="get" id="install">
+      <h2>Don't have SuperV yet?</h2>
+      <p>Free and open source. On Ubuntu and Linux Mint, add the PPA so updates arrive with your normal system updates:</p>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv">copy</button></div>
+        <pre><span class="p">$ </span>sudo add-apt-repository ppa:saikatnjm/superv
+<span class="p">$ </span>sudo apt install superv</pre>
+      </div>
+      <p>Then open <b>SuperV</b> once from your app menu. That sets up <kbd>Super</kbd>+<kbd>V</kbd>.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download .deb</a>
+        <a class="btn ghost" href="./#install">Fedora, Arch &amp; others</a>
+      </div>
+    </section>
+
+    <h2 id="faq">Questions</h2>
+    <details><summary>Does SuperV check for updates by itself?</summary><div class="faq-a"><p>No. SuperV never connects to the internet: no update checks, no telemetry. On Ubuntu and Linux Mint, the PPA brings updates through your normal system updates. On other systems, click <b>Watch → Custom → Releases</b> on the <a href="https://github.com/saikatnjm/superv">GitHub repository</a> to hear about new versions.</p></div></details>
+    <details><summary>Will updating delete my clipboard history?</summary><div class="faq-a"><p>No. History, pinned items, settings and the features you turned on all stay. SuperV even keeps what is on your clipboard while it restarts into the new version.</p></div></details>
+    <details><summary>Do I need to log out or restart after updating?</summary><div class="faq-a"><p>No. SuperV sees that its program file was replaced and restarts itself into the new version as soon as its panel is closed. Only updates from version 1.1.2 or older need <code class="inl">superv --quit</code> and opening SuperV once.</p></div></details>
+    <details><summary>I installed the .deb. Can I switch to the PPA?</summary><div class="faq-a"><p>Yes. Run <code class="inl">sudo add-apt-repository ppa:saikatnjm/superv</code> and <code class="inl">sudo apt install superv</code>. The PPA package replaces the one you installed, keeps your history, and from then on updates arrive with your system updates.</p></div></details>
+    <details><summary>How do I go back to an older version?</summary><div class="faq-a"><p>The <a href="versions.html">versions page</a> keeps the last stable build of each line. Install that package the same way, for example <code class="inl">sudo apt install --allow-downgrades ./superv_amd64.deb</code> on Ubuntu or Mint.</p></div></details>
+
+    <h2 id="more">Guides</h2>
+    <ul class="related">
+      <li><a href="clipboard-history-linux-mint.html">Clipboard history in Linux Mint<span>Win+V on Cinnamon, MATE and Xfce</span></a></li>
+      <li><a href="clipboard-history-ubuntu.html">Clipboard history on Ubuntu<span>22.04, 24.04 and 26.04</span></a></li>
+      <li><a href="snipping-tool-linux.html">A Snipping Tool for Linux<span>Win+Shift+S with arrows, blur and pins</span></a></li>
+      <li><a href="emoji-keyboard-linux.html">Emoji keyboard on Linux<span>Win+. on Ubuntu and Mint</span></a></li>
+      <li><a href="copy-text-from-image-linux.html">Copy text from an image on Linux<span>OCR from anywhere on screen</span></a></li>
+    </ul>
+  </div>
+</article>
+
+<section class="star" aria-labelledby="star-h">
+  <div class="wrap">
+    <h2 id="star-h">Like SuperV?</h2>
+    <p>A ⭐ on GitHub helps other Linux users find it. And if it saves you time, you can buy me a coffee.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://buymeacoffee.com/njmsaikat">☕ Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SuperV · free &amp; open source (MIT) · <a href="./">Home</a> · <a href="versions.html">Versions</a> · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
+    <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    try { var t = localStorage.getItem("superv-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("superv-theme", next); } catch (e) {}
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "copied ✓"; setTimeout(function () { b.textContent = "copy"; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+<script src="signature.js" defer></script>
+</body>
+</html>
