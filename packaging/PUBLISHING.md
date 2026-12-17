@@ -126,3 +126,6 @@ signs and uploads it. Default targets: `jammy` (Ubuntu 22.04, Mint 21), `noble` 
 3. AUR: `packaging/arch/bump.sh X.Y.Z`, copy, push.
 4. COPR: set Committish to `vX.Y.Z`, Rebuild.
 5. PPA: `packaging/ppa/upload.sh <you>`.
+6. Website: set `<lastmod>` in `docs/sitemap.xml` for the pages you changed. Once GitHub Pages has deployed them,
+   run `tools/indexnow.py` to tell Bing and the other IndexNow engines; Bing also feeds ChatGPT search. Leave the
+   key file `docs/<32 hex>.txt` in place: it proves the request came from this site.

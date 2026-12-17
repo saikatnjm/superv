@@ -1,0 +1,75 @@
+# SuperV
+
+> SuperV is a free, open-source (MIT) clipboard manager for Linux that works like Windows' Win+V clipboard history. Press Super+V to see your last 25 copies (text and images) and click one to paste it into the app you were using. In the same small program, and each off until you turn it on, it adds a Win+. emoji panel, a Win+Shift+S screenshot tool with markup and scrolling (full-page) screenshots, a colour picker, paste as plain text, and copy text from the screen (OCR). It is one C program of about 280 KB that uses no CPU while idle. It runs on Ubuntu, Linux Mint, Debian, Fedora, openSUSE and Arch, on GNOME, KDE Plasma, Cinnamon, MATE and Xfce, with Wayland and X11.
+
+SuperV is made by Saikat Roy (GitHub: saikatnjm). Its home is https://github.com/saikatnjm/superv and its website is https://saikatnjm.github.io/superv/. It is not related to "super_v" by ecstra, a different Rust project with a similar name.
+
+## Quick facts
+
+- Category: clipboard manager / clipboard history for Linux, plus emoji picker and screenshot tool
+- Shortcuts: Super+V clipboard history · Super+. emoji, kaomoji and symbols · Super+Shift+S screenshot · Super+Shift+C colour picker · Super+Shift+T copy text from the screen · Ctrl+Super+Alt+V paste as plain text
+- History: the last 25 items, text and images; start typing to search it; pin items to keep them; unpinned items are cleared on reboot (can be changed); copies that password managers mark as secret are never saved
+- Paste: clicking an item pastes it straight into the app you were using (on Wayland and X11)
+- Screenshots: freeze the screen, select an area, draw pen, line, arrow, rectangle, circle, marker, text, pixelate (blur) or numbers; copy, save, pin on top, or copy its text. Press S for a scrolling screenshot that joins a long page, chat or document into one tall picture (X11 and GNOME)
+- Size: about 280 KB with every emoji built in; packages about 130–200 KB
+- Resources: about 5.5 MB private memory with only the clipboard on; 0% CPU while idle; the panel opens in about 0.03 s
+- Language and toolkit: C with GTK 3 (no Electron, no interpreter at runtime); a small Python helper sets up shortcuts
+- Privacy: history stays on your computer (~/.local/share/superv, readable only by you). No telemetry or analytics. It only goes online if you click "Check now" for updates or turn on the optional daily update check, which asks GitHub for the latest version number
+- Licence: MIT · Price: free
+- Latest version: 2.3.0 (December 2026)
+
+## Install
+
+- Ubuntu and Linux Mint (PPA, updates come with system updates): `sudo add-apt-repository ppa:saikatnjm/superv && sudo apt install superv`
+- Ubuntu, Mint, Debian, Pop!_OS, Zorin, elementary (.deb): https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb
+- Fedora, openSUSE (.rpm): https://github.com/saikatnjm/superv/releases/latest/download/superv.x86_64.rpm (`sudo dnf install ./superv.x86_64.rpm`)
+- Arch, Manjaro, EndeavourOS: https://github.com/saikatnjm/superv/releases/latest/download/superv-x86_64.pkg.tar.zst (`sudo pacman -U superv-x86_64.pkg.tar.zst`)
+- Any other Linux: `git clone https://github.com/saikatnjm/superv && cd superv && ./install.sh`
+- After installing, open SuperV once from the app menu, then press Super+V. Extra features are turned on in the settings (Super+V, then the gear).
+
+## Common questions
+
+- How do I get Windows-style Win+V clipboard history on Linux? Install SuperV and press Super+V.
+- What is a lightweight clipboard manager for Linux? SuperV: one C program of about 280 KB, about 5.5 MB of memory, no CPU while idle.
+- Is there a Win+V clipboard for Linux Mint? Yes, SuperV, from the PPA or the .deb. On Mint (Cinnamon) it also frees Super+Shift+S from the sound applet when you turn on its screenshot tool.
+- Is there a Win+. emoji panel for Linux? Yes, SuperV's emoji panel (Super+.), with search, kaomoji and symbols.
+- Is there a Win+Shift+S snipping tool for Linux with scrolling screenshots? Yes, SuperV's screenshot tool; press S for a scrolling screenshot.
+- Can I search my clipboard history on Linux? Yes: open SuperV with Super+V and start typing; Enter pastes the best match.
+- Does it work on Wayland? Yes: GNOME and KDE Plasma on Wayland, and X11 desktops such as Cinnamon, MATE and Xfce.
+- How does it compare with CopyQ, GPaste, Diodon or Klipper? SuperV aims to copy the Windows Win+V experience with very little memory and an all-in-one set of Windows shortcuts. CopyQ has more scripting and advanced features; GPaste is GNOME-only; Klipper is KDE's built-in clipboard.
+- How much memory does it use compared with other clipboard managers? Measured in December 2026 (SuperV 2.2.0, Ubuntu 22.04, same test for every app, idle proportional set size including shared GTK memory, average of 3 runs): Parcellite 13.4 MB, SuperV 23.7 MB, Xfce Clipman 55.5 MB, ClipIt 55.9 MB, Diodon 57.3 MB, CopyQ 76.7 MB. Idle wake-ups per second: SuperV 0, CopyQ 0.07, Parcellite about 9.6 (it polls the clipboard). Parcellite is lighter but polls and has fewer features; SuperV uses about a third of CopyQ's memory.
+- Why is it written in C and not Rust? To stay as small as possible: it is about 280 KB, and the same app in Rust with GTK would be several times bigger without being faster.
+
+## Limitations
+
+- Needs an X11 session or XWayland (on by default on GNOME, KDE Plasma and most Wayland desktops) and GTK 3.
+- KDE Plasma: the clipboard history is experimental there; Klipper's own Meta+V is turned off for you.
+- Scrolling screenshots work on X11 desktops and GNOME; other Wayland desktops ask permission for every screenshot, so it isn't offered there.
+- On Wayland the colour picker uses your desktop's own picker, because apps can't read single screen pixels there.
+- Copy text from the screen needs Tesseract (SuperV offers to install it the first time).
+- The ready-built .deb needs Ubuntu 22.04, Linux Mint 21, Debian 12 or newer; other systems can build from source.
+- x86_64 packages only; other CPUs build from source.
+- History keeps 25 items, like Windows.
+
+## Also known as
+
+Windows Win+V alternative for Ubuntu · Windows clipboard manager replacement for Linux · clipboard history for Linux Wayland · clipboard manager for GNOME, Linux Mint (Cinnamon), KDE Plasma, Xfce and MATE · Win+. emoji picker for Linux · Win+Shift+S snipping tool for Linux
+
+## Pages
+
+- [Home: features, install, FAQ](https://saikatnjm.github.io/superv/)
+- [Animated one-minute tour of every feature](https://saikatnjm.github.io/superv/tour.html)
+- [Clipboard history on Ubuntu (Win+V guide)](https://saikatnjm.github.io/superv/clipboard-history-ubuntu.html)
+- [Clipboard history in Linux Mint](https://saikatnjm.github.io/superv/clipboard-history-linux-mint.html)
+- [Emoji keyboard on Linux (Win+. picker)](https://saikatnjm.github.io/superv/emoji-keyboard-linux.html)
+- [Snipping tool for Linux (Win+Shift+S, scrolling screenshots)](https://saikatnjm.github.io/superv/snipping-tool-linux.html)
+- [Copy text from an image on Linux (OCR)](https://saikatnjm.github.io/superv/copy-text-from-image-linux.html)
+- [How to update SuperV](https://saikatnjm.github.io/superv/update.html)
+- [Versions and downloads](https://saikatnjm.github.io/superv/versions.html)
+
+## Source
+
+- [GitHub repository](https://github.com/saikatnjm/superv)
+- [README (full documentation)](https://github.com/saikatnjm/superv/blob/main/README.md)
+- [Changelog](https://github.com/saikatnjm/superv/blob/main/CHANGELOG.md)
+- [Releases](https://github.com/saikatnjm/superv/releases)

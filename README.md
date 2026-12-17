@@ -46,6 +46,7 @@ Linux has no clipboard history out of the box, some desktops lose the clipboard 
 | Click or <kbd>Enter</kbd> pastes into the app you were using | ✓ | ✓ |
 | Keeps the last 25 items, newest first | ✓ | ✓ |
 | Copying something again moves it to the top | ✓ | ✓ |
+| **Start typing to search** the history (<kbd>Enter</kbd> pastes the best match, <kbd>Esc</kbd> shows everything again) | ✗ | ✓ |
 | Pin items; pinned items survive restarts | ✓ | ✓ |
 | History clears on restart (except pinned) | ✓ | ✓ |
 | ⋯ menu: Delete, Pin/Unpin, Clear all | ✓ | ✓ |

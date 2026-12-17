@@ -75,6 +75,8 @@ static int (*xtest_button)(Display *, unsigned int, int, unsigned long);
 static int (*xtest_motion)(Display *, int, int, int, unsigned long);
 GtkApplication *sv_app;
 static GtkClipboard *clip, *prim;
+static GtkWidget *search;   /* type to search the history: shown when you start typing */
+static char *query;         /* what's typed, case-folded; NULL: show everything */
 static GtkWidget *win, *listbox, *stack, *clear_btn, *switch_w, *settings_pop, *hotkey_btn, *hint_lbl;
 static GtkWidget *hk_status, *banner, *banner_lbl, *banner_btn, *theme_btns[3], *size_lbl;
 static GtkWidget *emoji_sw, *emoji_lbl, *emoji_btn;
@@ -137,6 +139,7 @@ static gboolean syncing;
 static GHashTable *thumbs;
 
 static void refresh(int keep);
+static GtkListBoxRow *first_shown_row(void);
 static void on_menu_closed(GtkPopover *p, gpointer d);
 
 static void logmsg(const char *fmt, ...) G_GNUC_PRINTF(1, 2);
@@ -908,6 +911,10 @@ static const char *CSS =
     "list.cbh-list row.cbh-row { padding: 0; margin: 0 2px 6px 2px; outline-style: none; border: none; }"
     "list.cbh-list row.cbh-row:selected { background-color: transparent; }"
     ".cbh-card { border-radius: 8px; padding: 10px 4px 10px 12px; border: 1px solid transparent; }"
+    "entry.cbh-search { border-radius: 8px; min-height: 32px; margin: 0 2px 8px 2px; background-image: none; box-shadow: none; }"
+    ".cbh-dark entry.cbh-search { background-color: mix(#1e1e24, @sv_d, 0.08); border: 1px solid mix(#2a2a30, @sv_d, 0.14); }"
+    ".cbh-light entry.cbh-search { background-color: #ffffff; border: 1px solid mix(#e4e4ec, @sv_l, 0.08); }"
+    ".cbh-dark entry.cbh-search:focus { border-color: @sv_d; } .cbh-light entry.cbh-search:focus { border-color: @sv_l; }"
     ".cbh-dark .cbh-card { background-color: mix(#1e1e24, @sv_d, 0.08); border-color: mix(#2a2a30, @sv_d, 0.14); }"
     ".cbh-light .cbh-card { background-color: #ffffff; border-color: mix(#e4e4ec, @sv_l, 0.08); }"
     ".cbh-dark list.cbh-list row.cbh-row:hover .cbh-card { background-color: mix(#24242b, @sv_d, 0.15); }"
@@ -1377,9 +1384,11 @@ static void refresh(int keep) {
         gtk_stack_set_visible_child_name(GTK_STACK(stack), "list");
         int idx = CLAMP(keep, 0, (int)items->len - 1);
         GtkListBoxRow *row = gtk_list_box_get_row_at_index(GTK_LIST_BOX(listbox), idx);
+        if (query && row && !gtk_widget_get_child_visible(GTK_WIDGET(row))) row = first_shown_row();
         gtk_list_box_select_row(GTK_LIST_BOX(listbox), row);
-        /* don't pull focus out of an open menu (that would close it) */
-        if (gtk_widget_get_visible(win) && !any_menu_open()) gtk_widget_grab_focus(GTK_WIDGET(row));
+        /* don't pull focus out of an open menu (that would close it) or the search box */
+        if (row && gtk_widget_get_visible(win) && !any_menu_open() && gtk_window_get_focus(GTK_WINDOW(win)) != search)
+            gtk_widget_grab_focus(GTK_WIDGET(row));
     }
 }
 
@@ -1931,24 +1940,79 @@ static gboolean capture_key(GdkEventKey *e) {
     return TRUE;
 }
 
+/* ---- type to search: the history filters as you type; pictures match "image", "picture" or "screenshot" */
+static gboolean row_matches(GtkListBoxRow *row, gpointer d) {
+    if (!query) return TRUE;
+    Item *it = find_item(g_object_get_data(G_OBJECT(row), "id"), NULL);
+    if (!it) return FALSE;
+    if (it->image) return strstr("image picture screenshot photo", query) != NULL;
+    char *f = g_utf8_casefold(it->text, -1);
+    gboolean yes = strstr(f, query) != NULL;
+    g_free(f);
+    return yes;
+}
+
+static GtkListBoxRow *first_shown_row(void) {
+    GtkListBoxRow *r;
+    for (int i = 0; (r = gtk_list_box_get_row_at_index(GTK_LIST_BOX(listbox), i)); i++)
+        if (gtk_widget_get_child_visible(GTK_WIDGET(r))) return r;
+    return NULL;
+}
+
+static void on_search_changed(GtkSearchEntry *e, gpointer d) {
+    const char *t = gtk_entry_get_text(GTK_ENTRY(search));
+    g_free(query);
+    query = *t ? g_utf8_casefold(t, -1) : NULL;
+    gtk_list_box_invalidate_filter(GTK_LIST_BOX(listbox));
+    gtk_list_box_select_row(GTK_LIST_BOX(listbox), first_shown_row());   /* Enter pastes the best match */
+}
+
+static void on_search_activate(GtkEntry *e, gpointer d) {   /* Enter: paste the selected match */
+    GtkListBoxRow *r = gtk_list_box_get_selected_row(GTK_LIST_BOX(listbox));
+    if (r && gtk_widget_get_child_visible(GTK_WIDGET(r))) g_signal_emit_by_name(listbox, "row-activated", r);
+}
+
+static void search_close(void) {   /* everything shows again */
+    if (!gtk_widget_get_visible(search)) return;
+    gtk_entry_set_text(GTK_ENTRY(search), "");
+    gtk_widget_hide(search);
+}
+
 static gboolean on_key(GtkWidget *w, GdkEventKey *e, gpointer d) {
     if (capturing) return capture_key(e);
     if (any_menu_open()) return FALSE;
+    gboolean in_search = gtk_window_get_focus(GTK_WINDOW(win)) == search;
     switch (e->keyval) {
     case GDK_KEY_Escape:
+        if (gtk_widget_get_visible(search)) {   /* first Esc ends the search, the next closes */
+            search_close();
+            GtkListBoxRow *r = gtk_list_box_get_selected_row(GTK_LIST_BOX(listbox));
+            if (r) gtk_widget_grab_focus(GTK_WIDGET(r));
+            return TRUE;
+        }
         gtk_widget_hide(win);
         return TRUE;
     case GDK_KEY_Delete: case GDK_KEY_KP_Delete: {
+        if (in_search) return FALSE;   /* deletes a letter */
         int i = focused_index();
         if (i >= 0 && i < (int)items->len) { drop_item(items->pdata[i]); history_save(); refresh(i); }
         return TRUE;
     }
     case GDK_KEY_Up: case GDK_KEY_Down:
-        if (focused_index() < 0) {
-            GtkListBoxRow *r = gtk_list_box_get_row_at_index(GTK_LIST_BOX(listbox), 0);
+        if (in_search || focused_index() < 0) {   /* from the search box: into the matches */
+            GtkListBoxRow *r = in_search ? gtk_list_box_get_selected_row(GTK_LIST_BOX(listbox)) : NULL;
+            if (!r) r = first_shown_row();
             if (r) gtk_widget_grab_focus(GTK_WIDGET(r));
             return TRUE;
         }
+    }
+    /* typing searches. Not a first space: on a row, Space pastes it */
+    gunichar c = gdk_keyval_to_unicode(e->keyval);
+    if (!in_search && c && g_unichar_isgraph(c) && !(e->state & (GDK_CONTROL_MASK | GDK_MOD1_MASK | GDK_SUPER_MASK))
+        && cfg.history_enabled && items->len) {
+        gtk_widget_show(search);
+        gtk_entry_grab_focus_without_selecting(GTK_ENTRY(search));
+        return gtk_widget_event(search, (GdkEvent *)e);
     }
     return FALSE;
 }
@@ -2017,6 +2081,7 @@ static void watch_for_updates(void) {
 }
 
 static void on_hide(GtkWidget *w, gpointer d) {
+    search_close();   /* next time it opens on the whole list */
     if (geom_dirty) { geom_dirty = FALSE; reload_hotkey(); config_save(); }
     if (tip_mode == TIP_EMOJI) tip_mode = TIP_NONE;   /* the question goes away with the panel */
     g_timeout_add(500, trim_memory, NULL);
@@ -2892,6 +2957,14 @@ static void build_window(void) {
     gtk_widget_show_all(tip_lbl); gtk_widget_show_all(tip_row);
     gtk_box_pack_start(GTK_BOX(panel), tip, FALSE, FALSE, 0);
 
+    search = gtk_search_entry_new();
+    add_class(search, "cbh-search");
+    gtk_entry_set_placeholder_text(GTK_ENTRY(search), "Search your clipboard");
+    gtk_widget_set_no_show_all(search, TRUE);   /* appears when you start typing */
+    g_signal_connect(search, "search-changed", G_CALLBACK(on_search_changed), NULL);
+    g_signal_connect(search, "activate", G_CALLBACK(on_search_activate), NULL);
+    gtk_box_pack_start(GTK_BOX(panel), search, FALSE, FALSE, 0);
+
     stack = gtk_stack_new();
     gtk_stack_set_hhomogeneous(GTK_STACK(stack), FALSE);
     gtk_box_pack_start(GTK_BOX(panel), stack, TRUE, TRUE, 0);
@@ -2900,6 +2973,12 @@ static void build_window(void) {
     gtk_list_box_set_selection_mode(GTK_LIST_BOX(listbox), GTK_SELECTION_SINGLE);
     gtk_list_box_set_activate_on_single_click(GTK_LIST_BOX(listbox), TRUE);
     g_signal_connect(listbox, "row-activated", G_CALLBACK(on_row_activated), NULL);
+    gtk_list_box_set_filter_func(GTK_LIST_BOX(listbox), row_matches, NULL, NULL);
+    GtkWidget *none = gtk_label_new("No matches");
+    add_class(none, "cbh-sub");
+    gtk_widget_set_margin_top(none, 24);
+    gtk_widget_show(none);
+    gtk_list_box_set_placeholder(GTK_LIST_BOX(listbox), none);
     GtkWidget *scroll = gtk_scrolled_window_new(NULL, NULL);
     add_class(scroll, "cbh-scroll");
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);

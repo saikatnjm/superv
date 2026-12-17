@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SuperV – Clipboard and emoji for Linux | Win+V clipboard history and Win+. emoji panel for Ubuntu, Mint, Fedora, Arch</title>
+<title>SuperV clipboard manager for Linux – Win+V clipboard history, Win+. emoji panel and screenshots for Ubuntu, Mint, Fedora, Arch</title>
 <meta name="description" content="Looking for the Windows clipboard (Win+V) or emoji panel (Win+.) on Linux? SuperV is a free, open-source clipboard history and emoji picker for Ubuntu, Linux Mint, Debian, Fedora, Arch and more. Press Super+V to paste from your last 25 copies, Super+. for emoji.">
 <meta name="keywords" content="windows clipboard for linux, win+v alternative linux, clipboard history like windows, clipboard history linux, win+v linux, clipboard manager ubuntu, clipboard manager linux mint, super+v, windows clipboard for linux, wayland clipboard manager, gnome clipboard history, clipboard manager fedora, clipboard manager arch linux, kde clipboard win+v, emoji picker linux, win+. linux, emoji keyboard ubuntu, emoji panel linux mint, kaomoji linux, color picker linux, ocr screen linux, text extractor linux, paste as plain text linux">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="RF5trxrdZtkytEnmTEsT2Wl1QqtxB0JtmKpjnZm3wFc">
 <meta name="theme-color" content="#7c3aed">
 <link rel="canonical" href="https://saikatnjm.github.io/superv/">
+<link rel="alternate" type="text/plain" href="https://saikatnjm.github.io/superv/llms.txt" title="SuperV facts for AI assistants">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SuperV">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://saikatnjm.github.io/superv/">
-<meta property="og:title" content="SuperV – Clipboard and emoji for Linux">
+<meta property="og:title" content="SuperV clipboard manager for Linux">
 <meta property="og:description" content="Press Super+V on Linux for the clipboard history you know from Windows, and Super+. for emoji. Ubuntu, Mint, Debian, Fedora, Arch and more. Free and open source.">
 <meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SuperV clipboard history panel on Linux, opened with Super+V">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SuperV – Clipboard and emoji for Linux">
+<meta name="twitter:title" content="SuperV clipboard manager for Linux">
 <meta name="twitter:description" content="Clipboard history and emoji for Linux, the Windows way: Ubuntu, Mint, Fedora, Arch and more. Free and open source.">
 <meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
 
@@ -38,7 +39,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "SuperV",
-      "alternateName": ["SuperV clipboard history", "Windows clipboard for Linux", "Win+V for Linux", "Win+. emoji panel for Linux", "SuperDot"],
+      "alternateName": ["SuperV clipboard manager", "SuperV clipboard history", "saikatnjm/superv", "Windows clipboard for Linux", "Win+V for Linux", "Win+. emoji panel for Linux", "SuperDot"],
       "description": "Windows-style Win+V clipboard history and Win+. emoji panel for Linux: Ubuntu, Linux Mint, Debian, Fedora, Arch, openSUSE and more. Press Super+V to paste any of your last 25 copies, Super+. for emoji, kaomoji and symbols.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Linux: Ubuntu 22.04+, Linux Mint 21+, Debian 12+, Fedora, Arch, Manjaro, openSUSE (GNOME, Cinnamon, MATE, Xfce, KDE Plasma; Wayland and X11)",
@@ -57,6 +58,7 @@
         "Text and image history (last 25 items)",
         "Click or Enter to paste into the active app",
         "Pin items that survive restarts",
+        "Type to search the clipboard history",
         "Custom keyboard shortcut",
         "System, light and dark theme; adjustable text size",
         "Move and resize the panel",
@@ -83,6 +85,8 @@
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open the panel, click the gear icon, choose Shortcut and press a combination with Super or Ctrl+Alt, such as Ctrl+Alt+V. A green tick confirms it is saved; combinations apps need, like Ctrl+V, are refused with the reason shown." } },
         { "@type": "Question", "name": "How much memory does SuperV use?",
           "acceptedAnswer": { "@type": "Answer", "text": "SuperV is one small C program (about 280 KB with every emoji built in). As installed it uses about 5.5 MB of private memory, because only the clipboard is on; about 7 MB with the emoji panel turned on (11 MB once you have opened it). It uses no CPU while idle." } },
+        { "@type": "Question", "name": "Why is SuperV written in C and not Rust?",
+          "acceptedAnswer": { "@type": "Answer", "text": "To stay as small and light as it can be. SuperV is about 280 KB with every emoji built in; a GTK app written in Rust usually comes out several times bigger, because it carries Rust's standard library and the GTK bindings. It would not be faster either: Rust compiles to much the same machine code as C, most of the memory any GTK app uses is GTK itself, and SuperV already uses no CPU while idle. C also keeps the packages simple to build for Ubuntu, Debian, Fedora and Arch. The code is checked with AddressSanitizer, UndefinedBehaviorSanitizer and GCC's static analyzer before releases." } },
         { "@type": "Question", "name": "Is there a Win+. emoji panel for Linux?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. SuperV 2 includes it: press Super+. in any app, type to search emoji, kaomoji and symbols, and the one you pick is typed where you were writing. It is off at first: turn it on in SuperV's settings, or click the smiley in the clipboard panel." } },
         { "@type": "Question", "name": "Where is my clipboard history stored?",
@@ -312,6 +316,7 @@
       <div class="cta">
         <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download for Ubuntu / Mint (.deb)</a>
         <a class="btn ghost" href="#install">Fedora, Arch &amp; others</a>
+        <a class="btn ghost" href="tour.html">▶ One-minute tour</a>
       </div>
       <p class="meta-line"><a href="versions.html">Version 2.3.0</a> · Ubuntu · Mint · Debian · Fedora · Arch · openSUSE · Wayland &amp; X11 · MIT license</p>
     </div>
@@ -493,6 +498,7 @@
           <tr><th scope="row">Turn history off / on</th><td class="c y">✓</td><td class="c y">✓</td></tr>
           <tr><th scope="row">Clipboard survives closing the source app</th><td class="c y">✓</td><td class="c y">✓</td></tr>
           <tr><th scope="row">Ignores password-manager copies</th><td class="c y">✓</td><td class="c y">✓</td></tr>
+          <tr><th scope="row">Start typing to search the history</th><td class="c n">✗</td><td class="c y">✓</td></tr>
           <tr><th scope="row">Choose your own shortcut</th><td class="c n">✗</td><td class="c y">✓</td></tr>
           <tr><th scope="row">Adjustable text size in the panel</th><td class="c n">✗</td><td class="c y">✓</td></tr>
           <tr><th scope="row">Free and open source</th><td class="c n">✗</td><td class="c y">✓</td></tr>
@@ -615,6 +621,11 @@
     <details><summary>How much memory does SuperV use?</summary>
       <div class="answer">
         <p>About 5.5 MB as installed, because only the clipboard is on. With the emoji panel on it's about 7 MB, and 11 MB once you've opened it. SuperV is one small C program, and it uses no CPU until the clipboard changes or you press a shortcut. A feature that is off isn't loaded at all.</p>
+      </div></details>
+    <details><summary>Why is SuperV written in C and not Rust?</summary>
+      <div class="answer">
+        <p>To stay as small and light as it can be. SuperV is about 280 KB with every emoji built in. A GTK app written in Rust usually comes out several times bigger, because it carries Rust's standard library and the GTK bindings.</p>
+        <p>It wouldn't be faster either: Rust compiles to much the same machine code as C, most of the memory any GTK app uses is GTK itself, and SuperV already uses no CPU while idle. C also keeps the packages simple to build for Ubuntu, Debian, Fedora and Arch. Before releases the code is checked with AddressSanitizer, UndefinedBehaviorSanitizer and GCC's static analyzer, which look for the kind of memory mistakes Rust rules out.</p>
       </div></details>
     <details><summary>How do I copy text from an image or the screen on Linux?</summary>
       <div class="answer">

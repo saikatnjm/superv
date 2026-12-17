@@ -94,7 +94,7 @@ fi
 
 %changelog
 * Thu Dec 17 2026 SuperV <saikatnjm@users.noreply.github.com> - 2.3.0-1
-- Check for updates and Update in the settings; Linux Mint applets no longer take Super+Shift+S or Super+Shift+C
+- Type to search the clipboard history; Check for updates and Update in the settings; Linux Mint applets no longer take Super+Shift+S or Super+Shift+C
 
 * Sun Dec 13 2026 SuperV <saikatnjm@users.noreply.github.com> - 2.2.0-1
 - Scrolling screenshots: press S in the screenshot tool to capture a whole long page

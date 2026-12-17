@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperV tour: every feature in one minute | Clipboard manager for Linux</title>
+<meta name="description" content="An animated tour of SuperV for Linux: Win+V clipboard history with search and pins, the Win+. emoji panel, Win+Shift+S screenshots with scrolling capture, colour picker, copy text from the screen and plain-text paste.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://saikatnjm.github.io/superv/tour.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SuperV">
+<meta property="og:url" content="https://saikatnjm.github.io/superv/tour.html">
+<meta property="og:title" content="SuperV tour: every feature in one minute">
+<meta property="og:description" content="Watch Win+V clipboard history, the emoji panel, screenshots, the colour picker, copy text from the screen and plain-text paste on Linux, one after another.">
+<meta property="og:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SuperV tour: every feature in one minute">
+<meta name="twitter:description" content="Watch Win+V clipboard history, the emoji panel, screenshots, the colour picker, copy text from the screen and plain-text paste on Linux.">
+<meta name="twitter:image" content="https://saikatnjm.github.io/superv/og-image.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="https://saikatnjm.github.io/superv/llms.txt" title="SuperV facts for AI assistants">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "SuperV tour: every feature in one minute",
+  "url": "https://saikatnjm.github.io/superv/tour.html",
+  "description": "An animated tour of SuperV, the Windows-style clipboard manager, emoji panel and screenshot tool for Linux.",
+  "isPartOf": { "@type": "WebSite", "name": "SuperV", "url": "https://saikatnjm.github.io/superv/" },
+  "about": { "@type": "SoftwareApplication", "name": "SuperV", "operatingSystem": "Linux", "applicationCategory": "UtilitiesApplication",
+             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+  "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SuperV", "item": "https://saikatnjm.github.io/superv/" },
+    { "@type": "ListItem", "position": 2, "name": "Tour", "item": "https://saikatnjm.github.io/superv/tour.html" } ] }
+}
+</script>
+<style>
+  .tour { position: relative; padding: 40px 0 24px; overflow: hidden; }
+  .tour::before { content: ""; position: absolute; inset: -260px -200px auto auto; width: 640px; height: 640px;
+                  background: radial-gradient(circle, var(--glow), transparent 65%); pointer-events: none; }
+  .tour .wrap { position: relative; }
+  .tour h1 { font-size: clamp(30px, 4.4vw, 46px); max-width: 820px; }
+  .tour h1 em { font-style: normal; color: var(--accent); }
+
+  /* the stage: drawn at 960 × 600 and scaled to fit */
+  .stage-outer { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; margin-top: 26px;
+                 border: 1px solid var(--line-2); box-shadow: 0 30px 80px -30px var(--glow), 0 2px 0 var(--line) inset; background: #0c0a12; }
+  .stage { position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform-origin: 0 0; overflow: hidden;
+           font: 13px/1.45 var(--sans); color: var(--text); user-select: none;
+           --win: var(--card); --tb: var(--bg-2); --pan: #1a1724; --it: #24202f; --sh: 0 18px 50px -12px rgba(0,0,0,.6); }
+  :root[data-theme="light"] .stage { --pan: #f2f0f8; --it: #fff; --sh: 0 18px 50px -14px rgba(60,30,120,.35); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .stage { --pan: #f2f0f8; --it: #fff; --sh: 0 18px 50px -14px rgba(60,30,120,.35); } }
+  .desk { position: absolute; inset: 0; background: radial-gradient(900px 500px at 80% -10%, rgba(139,92,246,.45), transparent 60%),
+          radial-gradient(700px 500px at 0% 110%, rgba(34,211,238,.18), transparent 60%), linear-gradient(160deg, #1b1530, #0e0b18); }
+  :root[data-theme="light"] .desk { background: radial-gradient(900px 500px at 80% -10%, rgba(139,92,246,.35), transparent 60%),
+          radial-gradient(700px 500px at 0% 110%, rgba(34,211,238,.22), transparent 60%), linear-gradient(160deg, #e9e4fb, #d9e6f6); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .desk { background: radial-gradient(900px 500px at 80% -10%, rgba(139,92,246,.35), transparent 60%),
+          radial-gradient(700px 500px at 0% 110%, rgba(34,211,238,.22), transparent 60%), linear-gradient(160deg, #e9e4fb, #d9e6f6); } }
+  .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: rgba(10,8,16,.78); display: flex; align-items: center;
+             gap: 10px; padding: 0 12px; color: #cfc9e2; font-size: 12px; }
+  .taskbar i { width: 18px; height: 18px; border-radius: 5px; background: rgba(255,255,255,.18); }
+  .taskbar i:first-child { background: linear-gradient(135deg, #a78bfa, #6d28d9); }
+  .taskbar span { margin-left: auto; }
+
+  .win { position: absolute; background: var(--win); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: var(--sh); overflow: hidden;
+         transition: opacity .3s, transform .3s; }
+  .win.off { opacity: 0; transform: scale(.97); pointer-events: none; }
+  .win .tb { height: 32px; background: var(--tb); border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 12px; gap: 10px;
+             font-size: 12px; color: var(--muted); }
+  .win .tb b { flex: 1; text-align: center; font-weight: 600; color: var(--text); margin-right: 42px; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
+  .doc { padding: 14px 18px; font: 14px/1.75 var(--mono); white-space: pre-wrap; }
+  .doc .ln { min-height: 24px; }
+  .doc .new { animation: flash 1.2s; border-radius: 4px; }
+  @keyframes flash { 0% { background: color-mix(in srgb, var(--accent) 35%, transparent); } 100% { background: transparent; } }
+  .doc .rich { font: 700 22px/1.4 Georgia, serif; color: #dc2626; } .doc .rich u { color: #2563eb; font-weight: 400; }
+  .caret { display: inline-block; width: 2px; height: 17px; background: var(--accent); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* SuperV's clipboard panel */
+  .panel { position: absolute; background: var(--pan); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: var(--sh); padding: 12px;
+           opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .22s, transform .22s; pointer-events: none; }
+  .panel.on { opacity: 1; transform: none; }
+  .ph { display: flex; align-items: center; gap: 12px; margin: 0 2px 10px; font-weight: 700; font-size: 13.5px; }
+  .ph .ca { margin-left: auto; color: var(--accent); font-weight: 700; font-size: 12.5px; }
+  .ph .ic { color: var(--muted); font-size: 15px; }
+  .search { display: none; align-items: center; gap: 8px; border: 1.5px solid var(--accent); border-radius: 8px; padding: 6px 10px; margin-bottom: 10px;
+            background: var(--it); font-size: 13px; }
+  .search.on { display: flex; } .search::before { content: "⌕"; color: var(--muted); font-size: 15px; line-height: 1; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .it { position: relative; background: var(--it); border: 1px solid var(--line); border-radius: 9px; padding: 9px 30px 9px 12px; font-size: 12.5px;
+        max-height: 120px; overflow: hidden; transition: max-height .3s, opacity .25s, padding .3s, margin .3s, border-color .15s, box-shadow .15s; }
+  .it.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .it.done { opacity: .55; }
+  .it.gone { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; margin-top: -8px; border-width: 0; }
+  .it .mo { position: absolute; right: 9px; top: 7px; color: var(--muted); font-weight: 700; letter-spacing: 1px; }
+  .it .lp { display: block; color: var(--accent); font-size: 11px; font-weight: 700; margin-top: 3px; }
+  .it .pin { position: absolute; right: 9px; bottom: 6px; font-size: 12px; }
+  .it.mono { font-family: var(--mono); font-size: 11.5px; }
+  .it .pic { height: 74px; border-radius: 6px; background: linear-gradient(135deg, #7c3aed, #22d3ee); }
+  .it .shotpic { position: relative; height: 74px; border-radius: 6px; background: var(--win); border: 1px solid var(--line-2); overflow: hidden; }
+  .it .shotpic::before { content: ""; position: absolute; left: 10px; top: 12px; width: 60%; height: 40px;
+                         background: repeating-linear-gradient(var(--muted) 0 3px, transparent 3px 11px); opacity: .5; }
+  .it .shotpic::after { content: ""; position: absolute; right: 22px; top: 22px; width: 60px; height: 3px; background: #ef4444; transform: rotate(-30deg); }
+  .menu { position: absolute; background: var(--it); border: 1px solid var(--line-2); border-radius: 8px; box-shadow: var(--sh); padding: 5px; width: 120px;
+          opacity: 0; transform: scale(.96); transition: opacity .15s, transform .15s; font-size: 12.5px; }
+  .menu.on { opacity: 1; transform: none; }
+  .menu div { padding: 5px 9px; border-radius: 5px; } .menu div.hl { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+  /* emoji panel */
+  .tabs { display: flex; gap: 6px; margin-bottom: 9px; font-size: 12px; font-weight: 600; }
+  .tabs span { padding: 3px 9px; border-radius: 6px; color: var(--muted); }
+  .tabs span.on { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; font-size: 21px; text-align: center; }
+  .grid span { border-radius: 7px; padding: 3px 0; transition: background .15s; }
+  .grid span.sel { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+  .grid.wide { grid-template-columns: repeat(2, 1fr); font-size: 13.5px; } .grid.wide span { padding: 8px 4px; background: var(--it); }
+  .grid.wide span.sel { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+  .elabel { margin-top: 9px; font-size: 11.5px; color: var(--muted); min-height: 16px; }
+
+  /* screenshot tool */
+  .dim { position: absolute; inset: 0; background: rgba(8,6,14,.5); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .dim.on { opacity: 1; }
+  .hint { position: absolute; left: 0; right: 0; top: 12px; text-align: center; color: #fff; font-size: 12.5px; opacity: 0; transition: opacity .25s;
+          text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .hint.on { opacity: 1; }
+  .selr { position: absolute; border: 1.5px solid #a78bfa; box-shadow: 0 0 0 9999px rgba(8,6,14,.35); opacity: 0; transition-property: width, height; pointer-events: none; }
+  .selr.on { opacity: 1; }
+  .selr .dimtxt { position: absolute; left: 0; top: -22px; color: #fff; font: 11px var(--mono); background: rgba(0,0,0,.55); padding: 1px 6px; border-radius: 4px; }
+  .tools { position: absolute; display: flex; gap: 3px; padding: 6px; background: #1d1a28; border: 1px solid #3a3550; border-radius: 9px; color: #d9d4ea;
+           font-size: 13px; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+  .tools.on { opacity: 1; transform: none; }
+  .tools span { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; }
+  .tools span.on { background: #7c3aed; color: #fff; }
+  .tools .sw { width: 13px; height: 13px; border-radius: 50%; margin: 6px 3px; }
+  svg.ink { position: absolute; inset: 0; pointer-events: none; }
+  #arw { stroke: #ef4444; stroke-width: 4; fill: none; stroke-linecap: round; stroke-dasharray: 200; stroke-dashoffset: 200; opacity: 0; }
+  #arw.draw { transition: stroke-dashoffset .9s ease-in-out; stroke-dashoffset: 0; opacity: 1; }
+
+  /* scrolling capture */
+  .vp { position: absolute; left: 0; right: 0; top: 32px; bottom: 0; overflow: hidden; }
+  .feed { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition: transform .7s cubic-bezier(.4,0,.2,1); }
+  .msg { max-width: 72%; padding: 8px 11px; border-radius: 12px; background: var(--tb); border: 1px solid var(--line); font-size: 12.5px; }
+  .msg.me { align-self: flex-end; background: color-mix(in srgb, var(--accent) 24%, var(--win)); }
+  .msg b { display: block; font-size: 11px; color: var(--accent); }
+  .strip { position: absolute; left: 700px; top: 40px; width: 150px; height: 0; border-radius: 8px; background: var(--win); border: 1px solid var(--line-2);
+           box-shadow: var(--sh); overflow: hidden; opacity: 0; transition: height .7s cubic-bezier(.4,0,.2,1), opacity .2s; }
+  .strip.on { opacity: 1; }
+  .strip::before { content: ""; position: absolute; inset: 8px; background: repeating-linear-gradient(transparent 0 6px, var(--line-2) 6px 16px, transparent 16px 22px); }
+  .strip b { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 8px; font-size: 10.5px; background: var(--tb); color: var(--muted); }
+
+  /* colour picker */
+  .art { position: absolute; left: 0; right: 0; top: 32px; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .mag { position: absolute; left: 0; top: 0; width: 96px; height: 116px; opacity: 0; transition-property: transform; pointer-events: none; }
+  .mag.on { opacity: 1; }
+  .mag .lens { width: 96px; height: 96px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 6px 20px rgba(0,0,0,.5);
+               background-image: linear-gradient(rgba(0,0,0,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.18) 1px, transparent 1px);
+               background-size: 12px 12px; transition: background-color .25s; position: relative; }
+  .mag .lens::after { content: ""; position: absolute; left: 42px; top: 42px; width: 12px; height: 12px; outline: 2px solid #fff; }
+  .mag b { display: block; margin: 4px auto 0; width: max-content; padding: 1px 7px; border-radius: 5px; background: rgba(0,0,0,.7); color: #fff; font: 11px var(--mono); }
+
+  /* copy text from the screen */
+  .slide { position: absolute; left: 0; right: 0; top: 32px; bottom: 0; padding: 34px 34px; background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+           color: #fff; font-family: Georgia, serif; }
+  .slide h3 { font: 700 30px/1.2 Georgia, serif; } .slide p { margin: 12px 0 0; font-size: 18px; opacity: .9; }
+  .scan { position: absolute; height: 3px; background: linear-gradient(90deg, transparent, #22d3ee, transparent); box-shadow: 0 0 12px #22d3ee;
+          opacity: 0; transition-property: top; pointer-events: none; }
+  .scan.on { opacity: 1; }
+  .web { padding: 20px 22px; } .web .hl { background: color-mix(in srgb, #3b82f6 35%, transparent); }
+  .web .big { font: 700 24px/1.35 Georgia, serif; color: #dc2626; } .web u { color: #2563eb; }
+
+  .tm { padding: 14px 16px; font: 13.5px/1.7 var(--mono); color: #d9d4ea; background: #0f0d16; position: absolute; inset: 32px 0 0; }
+  .tm .p { color: #a78bfa; } .tm .ok { color: #34d399; } .tm .dimt { color: #7a748e; }
+  .rows { display: flex; flex-direction: column; gap: 2px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 8px; font-size: 12.5px; transition: background .2s; }
+  .row.hl { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .row b { font-weight: 600; flex: 1; } .row em { font-style: normal; color: var(--muted); font-size: 12px; }
+  .row .kb { font: 600 11px var(--sans); padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--muted); }
+  .sw2 { width: 34px; height: 20px; border-radius: 10px; background: var(--line-2); position: relative; transition: background .25s; flex: none; }
+  .sw2::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .25s; }
+  .row.on .sw2 { background: var(--accent-strong); } .row.on .sw2::after { transform: translateX(14px); }
+  .sec { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 8px 6px 2px; }
+  .bars { position: absolute; inset: 0; background: rgba(10,8,18,.9); color: #fff; padding: 40px 64px; opacity: 0; transition: opacity .4s; }
+  .bars.on { opacity: 1; }
+  .bars h3 { font-size: 26px; letter-spacing: -.02em; } .bars h3 + p { color: #a29db4; margin: 4px 0 22px; font-size: 13px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 14px; margin: 9px 0; font-size: 15px; }
+  .bar .tr { height: 22px; border-radius: 6px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .bar .fl { height: 100%; width: 0; border-radius: 6px; background: #5b5278; transition: width 1.1s cubic-bezier(.3,0,.2,1); }
+  .bar.us .fl { background: linear-gradient(90deg, #7c3aed, #a78bfa); } .bar.us { font-weight: 800; }
+  .bar span:last-child { color: #cfc9e2; font-variant-numeric: tabular-nums; text-align: right; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .cards div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); border-radius: 12px; padding: 14px 16px; opacity: 0; transform: translateY(8px);
+               transition: opacity .4s, transform .4s; font-size: 13px; color: #cfc9e2; }
+  .cards div.on { opacity: 1; transform: none; } .cards b { display: block; font-size: 22px; color: #c4b5fd; margin-bottom: 2px; }
+  .toast { position: absolute; left: 50%; bottom: 52px; display: flex; gap: 11px; align-items: center; background: #1d1a28; color: #ece9f6;
+           border: 1px solid #3a3550; border-radius: 11px; padding: 10px 14px; box-shadow: 0 16px 40px rgba(0,0,0,.45); font-size: 12.5px;
+           opacity: 0; transform: translate(-50%, 10px); transition: opacity .25s, transform .25s; max-width: 520px; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast b { display: block; font-size: 13px; } .toast span { color: #a29db4; }
+  .toast .swatch { width: 28px; height: 28px; border-radius: 7px; flex: none; display: none; }
+  .toast .swatch.on { display: block; }
+
+  .keys { position: absolute; left: 0; right: 0; top: 478px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+          opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; }
+  .keys.on { opacity: 1; transform: none; }
+  .keys div { display: flex; gap: 6px; align-items: center; color: #fff; font-weight: 700; }
+  .keys kbd { font: 700 17px var(--sans); padding: 6px 13px; border-radius: 9px; background: #1d1a28; color: #fff; border: 1px solid #4c4566;
+              box-shadow: 0 3px 0 #4c4566, 0 10px 24px rgba(0,0,0,.4); }
+  .keys small { color: #fff; font-size: 11.5px; opacity: .8; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+
+  .outro { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10,8,18,.72); opacity: 0; transition: opacity .4s; color: #fff; }
+  .outro.on { opacity: 1; }
+  .outro > div { text-align: center; }
+  .outro h2 { font-size: 44px; } .outro h2 em { font-style: normal; color: #a78bfa; }
+  .outro p { color: #cfc9e2; font-size: 16px; margin: 8px 0 24px; }
+  .outro ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 14px; }
+  .outro li { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 14px 18px; min-width: 150px; }
+  .outro li b { display: block; font-size: 26px; color: #c4b5fd; } .outro li span { font-size: 12.5px; color: #cfc9e2; }
+
+  .panel, .menu, .strip, .bars, .dim, .selr, .tools, svg.ink, .scan, .hint, .mag, .toast, .keys, .outro { z-index: 10; }   /* above every window */
+  .cur { position: absolute; left: 0; top: 0; width: 22px; height: 22px; transition-property: transform; z-index: 50; pointer-events: none;
+         filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+  .cur.click { animation: clk .25s; } @keyframes clk { 50% { scale: .82; } }
+
+  .playbig { position: absolute; inset: 0; display: none; place-items: center; background: rgba(10,8,18,.45); border: 0; cursor: pointer; z-index: 60; }
+  .playbig.on { display: grid; }
+  .playbig span { background: var(--accent-strong); color: #fff; font: 700 17px var(--sans); padding: 14px 24px; border-radius: 12px; box-shadow: 0 10px 30px var(--glow); }
+
+  /* under the stage */
+  .now { display: flex; align-items: flex-start; gap: 16px; margin: 18px 0 8px; min-height: 76px; }
+  .now h2 { font-size: 22px; } .now p { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+  .now > div { flex: 1; }
+  .ctl { display: flex; gap: 8px; flex: none; }
+  .ctl button { background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 9px; padding: 8px 13px; font: 600 14px var(--sans); cursor: pointer; }
+  .ctl button:hover { border-color: var(--accent); }
+  ol.chapters { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  ol.chapters button { position: relative; overflow: hidden; width: 100%; height: 100%; text-align: left; background: var(--card); border: 1px solid var(--line);
+                       border-radius: 12px; padding: 12px 14px 14px; color: var(--text); cursor: pointer; font: 14px/1.5 var(--sans); }
+  ol.chapters button:hover { border-color: var(--line-2); }
+  ol.chapters button.on { border-color: var(--accent); }
+  ol.chapters b { display: block; font-size: 15px; margin-bottom: 2px; }
+  ol.chapters span { color: var(--muted); }
+  ol.chapters kbd { font-size: .78em; }
+  ol.chapters i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); }
+  .after { padding: 30px 0 56px; }
+  .after h2 { font-size: 26px; margin-bottom: 8px; }
+  .after p { color: var(--muted); max-width: 760px; }
+  .after .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  /* recording mode (tour.html?record=16x9 or 9x16): a fixed frame for exporting a video */
+  .recintro, .recbrand, .recurl, .rechead { display: none; }
+  html.rec { --sans: Inter, "Noto Sans", system-ui, sans-serif; }
+  html.rec, html.rec body { margin: 0; width: var(--W); height: var(--H); overflow: hidden;
+    background: radial-gradient(1100px 700px at 88% -12%, rgba(139,92,246,.42), transparent 60%), radial-gradient(900px 600px at -5% 110%, rgba(34,211,238,.16), transparent 60%), #0b0913; }
+  html.rec-16x9 { --W: 1920px; --H: 1080px; } html.rec-9x16 { --W: 1080px; --H: 1920px; }
+  html.rec header.top, html.rec footer, html.rec .after, html.rec .ctl, html.rec .crumbs, html.rec .kicker, html.rec .tour h1, html.rec .lead,
+  html.rec .skip, html.rec .playbig, html.rec ol.chapters span, html.rec ol.chapters i { display: none !important; }
+  html.rec .tour { padding: 0; overflow: visible; } html.rec .tour::before { display: none; } html.rec .tour .wrap { max-width: none; padding: 0; position: static; }
+  html.rec .stage-outer { position: absolute; margin: 0; aspect-ratio: auto; border-radius: 22px; }
+  html.rec .now { position: absolute; margin: 0; min-height: 0; display: block; color: #fff; }
+  html.rec .now h2 { color: #fff; } html.rec .now p { color: #cfc9e2; margin-top: 12px; }
+  html.rec .recbrand, html.rec .recurl { display: flex; position: absolute; align-items: center; gap: 14px; color: #fff; }
+  .recbrand svg { width: 52px; height: 52px; } .recbrand b { font: 800 34px var(--sans); letter-spacing: -.02em; }
+  .recurl { font: 600 19px var(--sans); color: #a78bfa !important; }
+  html.rec-16x9 .stage-outer { left: 60px; top: 100px; width: 1408px; height: 880px; }
+  html.rec-16x9 .recbrand { left: 1510px; top: 100px; }
+  html.rec-16x9 .now { left: 1510px; top: 190px; width: 360px; } html.rec-16x9 .now h2 { font-size: 40px; line-height: 1.12; } html.rec-16x9 .now p { font-size: 23px; line-height: 1.45; }
+  html.rec-16x9 ol.chapters { position: absolute; left: 1510px; top: 500px; width: 360px; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+  html.rec-16x9 ol.chapters button { background: none; border: 0; border-left: 3px solid rgba(255,255,255,.12); border-radius: 0; padding: 4px 0 4px 14px; color: #7d7794; }
+  html.rec-16x9 ol.chapters b { font-size: 19px; font-weight: 600; margin: 0; }
+  html.rec-16x9 ol.chapters button.on { border-left-color: #a78bfa; color: #fff; }
+  html.rec-16x9 .recurl { left: 1510px; top: 957px; }
+  html.rec-9x16 ol.chapters, html.rec-9x16 .recbrand, html.rec-9x16 .recurl { display: none !important; }
+  html.rec-9x16 .rechead { display: block; position: absolute; left: 60px; right: 60px; top: 250px; color: #fff; }
+  .rechead .row { display: flex; align-items: center; gap: 18px; } .rechead svg { width: 84px; height: 84px; } .rechead .row b { font: 800 64px var(--sans); letter-spacing: -.02em; }
+  .rechead p { margin: 22px 0 0; font: 700 50px/1.15 var(--sans); letter-spacing: -.02em; } .rechead p em { font-style: normal; color: #a78bfa; }
+  html.rec-9x16 .stage-outer { left: 24px; top: 600px; width: 1032px; height: 645px; }
+  html.rec-9x16 .now { left: 60px; top: 1295px; width: 900px; } html.rec-9x16 .now h2 { font-size: 62px; line-height: 1.1; } html.rec-9x16 .now p { font-size: 38px; line-height: 1.4; }
+  html.rec .recintro { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: inherit; background: radial-gradient(1100px 700px at 50% 0%, rgba(139,92,246,.45), transparent 62%), #0b0913; color: #fff; opacity: 0; transition: opacity .5s; }
+  html.rec .recintro.on { opacity: 1; }
+  .recintro svg { width: 150px; height: 150px; } .recintro h2 { font: 800 104px var(--sans); letter-spacing: -.03em; margin: 22px 0 6px; }
+  .recintro h2 em { font-style: normal; color: #a78bfa; } .recintro p { font: 600 34px/1.35 var(--sans); color: #cfc9e2; margin: 0 40px; } .recintro small { margin-top: 26px; font: 600 22px var(--sans); color: #a78bfa; }
+  @media (max-width: 640px) { .now { flex-direction: column; } .now h2 { font-size: 19px; } .now p { font-size: 15px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="SuperV home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#sv-logo)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperV</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#guides">Guides</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a class="gh" href="https://github.com/saikatnjm/superv">GitHub ↗</a>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="tour">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">SuperV</a> › Tour</p>
+    <p class="kicker">One-minute tour</p>
+    <h1>Everything SuperV does, <em>in one minute</em></h1>
+    <p class="lead">The Windows clipboard, emoji panel and snipping tool, on Linux. Watch it run, or pick a part below.</p>
+
+    <div class="recintro on" id="recintro" aria-hidden="true"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#lg1)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Super<em>V</em></h2><p>Windows shortcuts, on Linux.</p><p>Win+V · Win+. · Win+Shift+S and more</p><small>Free and open source · saikatnjm.github.io/superv</small></div>
+    <div class="recbrand" aria-hidden="true"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#lg2)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SuperV</b></div>
+    <div class="recurl" aria-hidden="true">saikatnjm.github.io/superv</div>
+    <div class="rechead" aria-hidden="true"><div class="row"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#lg3)"/><rect x="30" y="26" width="60" height="76" rx="9" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><rect x="44" y="20" width="32" height="13" rx="5" fill="#fff" fill-opacity=".55"/><path d="M48 52 L64 86 L80 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SuperV</b></div><p>Windows shortcuts, <em>on Linux.</em></p></div>
+    <div class="stage-outer" id="outer">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="desk"></div>
+
+        <div class="win" id="ed" style="left:56px;top:50px;width:540px;height:400px">
+          <div class="tb"><span class="dots"><i></i><i></i><i></i></span><b id="edTitle">Notes – Text Editor</b></div>
+          <div class="doc" id="doc"></div>
+        </div>
+
+        <div class="win off" id="chat" style="left:120px;top:46px;width:470px;height:404px">
+          <div class="tb"><span class="dots"><i></i><i></i><i></i></span><b>Team chat – Browser</b></div>
+          <div class="vp"><div class="feed" id="feed"></div></div>
+        </div>
+
+        <div class="win off" id="photo" style="left:90px;top:60px;width:480px;height:340px">
+          <div class="tb"><span class="dots"><i></i><i></i><i></i></span><b>palette.png – Image Viewer</b></div>
+          <div class="art"><i style="background:#7c3aed"></i><i style="background:#22d3ee"></i><i style="background:#f59e0b"></i>
+                           <i style="background:#ef4444"></i><i style="background:#10b981"></i><i style="background:#1e293b"></i></div>
+        </div>
+
+        <div class="win off" id="viewer" style="left:90px;top:60px;width:500px;height:330px">
+          <div class="tb"><span class="dots"><i></i><i></i><i></i></span><b>meeting-slide.png – Image Viewer</b></div>
+          <div class="slide"><h3>Team sync, Friday 3:00 pm</h3><p>Room 4B · bring the Q4 numbers</p><p style="font-size:14px;opacity:.6">Slide 2 of 9</p></div>
+        </div>
+
+        <div class="win off" id="web" style="left:300px;top:80px;width:540px;height:230px">
+          <div class="tb"><span class="dots"><i></i><i></i><i></i></span><b>Offer – Browser</b></div>
+          <div class="web"><span id="webSel"><span class="big">Winter sale:</span> everything <u>50% off</u> until Sunday.</span>
+            <p style="color:var(--muted);font-size:12px;margin:14px 0 0">Shipping is free on orders over $30.</p></div>
+        </div>
+
+        <div class="win off" id="term" style="left:70px;top:56px;width:640px;height:360px">
+          <div class="tb"><span class="dots"><i></i><i></i><i></i></span><b>Terminal</b></div>
+          <div class="tm" id="tm"></div>
+        </div>
+        <div class="panel" id="sett" style="left:620px;top:34px;width:300px">
+          <div class="ph">Settings<span class="ic" style="margin-left:auto">✕</span></div>
+          <div class="rows" id="rows"></div>
+        </div>
+        <div class="panel" id="clip" style="left:620px;top:34px;width:292px">
+          <div class="ph">Clipboard <span class="ca">Clear all</span><span class="ic">☺</span><span class="ic">⚙</span></div>
+          <div class="search" id="q"></div>
+          <div class="list" id="list"></div>
+        </div>
+        <div class="menu" id="menu"><div>Pin</div><div>Delete</div><div>Clear all</div></div>
+
+        <div class="panel" id="emo" style="left:620px;top:34px;width:300px">
+          <div class="tabs" id="tabs"><span class="on">Emoji</span><span>Kaomoji</span><span>Symbols</span></div>
+          <div class="search on" id="eq"><span style="color:var(--muted)">Search emoji</span></div>
+          <div class="grid" id="grid"></div>
+          <div class="elabel" id="elabel"></div>
+        </div>
+
+        <div class="bars" id="bars"><h3>Idle memory: lower is better</h3><p>Proportional set size (PSS) in MB, same test for every app, Ubuntu 22.04, average of 3 runs</p>
+          <div id="barlist"></div>
+          <div class="cards"><div><b>0 wake-ups</b>a second while idle: SuperV sleeps until you copy (Parcellite: about 10)</div>
+            <div><b>Stays local</b>history lives only on your computer; unpinned items clear on restart</div>
+            <div><b>No passwords</b>copies from password managers are never saved</div></div></div>
+        <div class="strip" id="strip"><b>Joining… 1 part</b></div>
+        <div class="dim" id="dim"></div>
+        <div class="selr" id="selr"><span class="dimtxt" id="seltxt"></span></div>
+        <div class="tools" id="tools"><span>✎</span><span>╱</span><span id="tArrow">↗</span><span>▭</span><span>◯</span><span>T</span><span>▦</span><span>①</span>
+          <i class="sw" style="background:#ef4444"></i><span>⇣</span><span>⧉</span><span>✕</span></div>
+        <svg class="ink" viewBox="0 0 960 600"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#ef4444"/></marker></defs><path id="arw" d="M520 300 L392 206" marker-end="url(#ah)"/></svg>
+        <div class="scan" id="scan"></div>
+        <div class="hint" id="hint"></div>
+        <div class="mag" id="mag"><div class="lens" id="lens"></div><b id="hex">#000000</b></div>
+        <div class="toast" id="toast"><i class="swatch" id="swatch"></i><div><b id="tt"></b><span id="ts"></span></div></div>
+        <div class="keys" id="keys"><div id="kk"></div><small id="kn"></small></div>
+        <div class="outro" id="outro"><div>
+          <h2>Super<em>V</em></h2>
+          <p>Free and open source, for Ubuntu, Mint, Debian, Fedora, Arch and more.</p>
+          <ul><li><b>~280 KB</b><span>one small C program</span></li><li><b>&lt;6 MB</b><span>memory as installed</span></li>
+              <li><b>0%</b><span>CPU while idle</span></li><li><b>Off</b><span>every extra, until you turn it on</span></li></ul>
+        </div></div>
+        <div class="taskbar"><i></i><i></i><i></i><span id="clock">10:24</span></div>
+        <svg class="cur" id="cur" viewBox="0 0 22 22"><path d="M3 2 L3 18 L7.5 14 L10.5 20.5 L13.2 19.3 L10.3 12.9 L16.5 12.9 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+      <button class="playbig" id="playbig" aria-label="Play the animated tour"><span>▶ Play the tour</span></button>
+    </div>
+
+    <div class="now" aria-live="polite">
+      <div><h2 id="capT">Clipboard history</h2><p id="capS">Super+V shows the last 25 things you copied: text, links and pictures.</p></div>
+      <div class="ctl"><button id="pp" aria-label="Pause the tour">❚❚ Pause</button><button id="again" aria-label="Start the tour again">↺ Restart</button></div>
+    </div>
+
+    <ol class="chapters" id="chapters">
+      <li><button data-i="0"><b>Clipboard history</b><span><kbd>Super</kbd>+<kbd>V</kbd> shows your last 25 copies, text and pictures. Pick one and it's pasted.</span><i></i></button></li>
+      <li><button data-i="1"><b>Pin what you keep</b><span>Pinned items survive a restart; the rest clears, like on Windows.</span><i></i></button></li>
+      <li><button data-i="2"><b>Type to search</b><span>Open the panel and just type. <kbd>Enter</kbd> pastes the best match.</span><i></i></button></li>
+      <li><button data-i="3"><b>Emoji panel</b><span><kbd>Super</kbd>+<kbd>.</kbd> for emoji, kaomoji and symbols, typed where you are.</span><i></i></button></li>
+      <li><button data-i="4"><b>Screenshot and mark up</b><span><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>: select, draw arrows, boxes, text or blur, copy.</span><i></i></button></li>
+      <li><button data-i="5"><b>Scrolling screenshot</b><span>Press <kbd>S</kbd> and SuperV scrolls a long page for you, then joins one tall picture.</span><i></i></button></li>
+      <li><button data-i="6"><b>Colour picker</b><span><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>: click any pixel, its HEX colour is copied.</span><i></i></button></li>
+      <li><button data-i="7"><b>Copy text from the screen</b><span><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>: select text in a picture, video or app; it's copied as text.</span><i></i></button></li>
+      <li><button data-i="8"><b>Paste as plain text</b><span><kbd>Ctrl</kbd>+<kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> drops the fonts, colours and links.</span><i></i></button></li>
+      <li><button data-i="9"><b>Small and quiet</b><span>About 280 KB, 0% CPU when idle, and every extra is off until you turn it on.</span><i></i></button></li>
+    </ol>
+    <noscript><p>The animation needs JavaScript. Every part is described in the list above and on the <a href="./#features">home page</a>.</p></noscript>
+  </div>
+</section>
+
+<section class="after">
+  <div class="wrap">
+    <h2>Try it on your own desktop</h2>
+    <p>SuperV starts with just the clipboard history. Turn on the emoji panel, screenshots and the other shortcuts one by one from its settings (<kbd>Super</kbd>+<kbd>V</kbd>, then ⚙). Nothing you haven't turned on is loaded.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download for Ubuntu / Mint (.deb)</a>
+      <a class="btn ghost" href="./#install">Fedora, Arch &amp; others</a>
+      <a class="btn ghost" href="./#features">All features</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SuperV · free &amp; open source (MIT) · <a href="./">Home</a> · <a href="versions.html">Versions</a> · <a href="https://github.com/saikatnjm/superv">GitHub</a> · <a href="https://github.com/saikatnjm/superv/issues">Report an issue</a> · <a href="https://buymeacoffee.com/njmsaikat">Buy me a coffee</a></span>
+    <span>Windows is a trademark of Microsoft. SuperV is not affiliated with Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    try { var t = localStorage.getItem("superv-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var next = cur === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("superv-theme", next); } catch (e) {}
+    });
+  })();
+</script>
+<script>
+(function () {
+  "use strict";
+  var outer = document.getElementById("outer"), S = document.getElementById("stage");
+  function $(id) { return document.getElementById(id); }
+  var sc = 1;
+  function fit() { sc = outer.clientWidth / 960; S.style.transform = "scale(" + sc + ")"; }
+  fit(); addEventListener("resize", fit);
+
+  /* ---- timing: every wait goes through sleep(), so pausing and jumping work everywhere ---- */
+  var STOP = {}, gen = 0, paused = false, userPaused = false, hidden = false, cur = 0, played = 0;
+  var K = 1, DRY = false, dryT = 0, evLog = [];   /* recording only: K slows a scene to fit its spoken line; DRY measures a scene's length */
+  function ev(type, v) { if (t0 && !DRY) evLog.push({ t: (performance.now() - t0) / 1000, type: type, v: v }); }
+  function sleep(ms) {
+    if (DRY) { dryT += ms; return Promise.resolve(); }
+    var g = gen;
+    return new Promise(function (res, rej) {
+      var left = ms * K, last = performance.now();
+      (function tick(now) {
+        if (g !== gen) return rej(STOP);
+        var dt = now - last; last = now;
+        if (!paused && !hidden) { left -= dt; played += dt; fill(); }
+        if (left <= 0) res(); else requestAnimationFrame(tick);
+      })(last);
+    });
+  }
+
+  /* ---- the cursor (and the magnifier, which rides along) ---- */
+  var cx = 700, cy = 420, C = $("cur"), MAG = $("mag");
+  function place(ms) {
+    var tr = "transform " + (DRY ? 0 : ms * K) + "ms cubic-bezier(.45,0,.25,1)";
+    C.style.transition = tr; C.style.transform = "translate(" + cx + "px," + cy + "px)";
+    MAG.style.transition = tr + ", opacity .2s"; MAG.style.transform = "translate(" + (cx + 16) + "px," + (cy + 16) + "px)";
+  }
+  function moveTo(x, y, ms) { cx = x; cy = y; place(ms == null ? 650 : ms); return sleep((ms == null ? 650 : ms) + 60); }
+  function at(el, dx, dy) {
+    var r = el.getBoundingClientRect(), s = S.getBoundingClientRect();
+    return [(r.left - s.left) / sc + r.width / sc / 2 + (dx || 0), (r.top - s.top) / sc + r.height / sc / 2 + (dy || 0)];
+  }
+  function goTo(el, ms, dx, dy) { var p = at(el, dx, dy); return moveTo(p[0], p[1], ms); }
+  function click() { ev("click"); C.classList.remove("click"); void C.offsetWidth; C.classList.add("click"); return sleep(220); }
+
+  /* ---- captions, keys, toast ---- */
+  var REC = (location.search.match(/[?&]record=(16x9|9x16)/) || [])[1], capLog = [], t0 = 0;
+  function logCap() { if (t0) capLog.push({ t: (performance.now() - t0) / 1000, title: $("capT").textContent, sub: $("capS").textContent }); }
+  /* recording with a voice: each caption is one spoken beat, and the next beat waits until the voice has finished */
+  var VOICE = null, beat = 0, voiceEnd = 0;
+  async function beatWait() { if (!VOICE) return; var w = voiceEnd - performance.now(); if (w > 0) await sleep(w); }
+  function speak() { var d = VOICE && VOICE[cur] && VOICE[cur][beat]; if (d) { ev("voice", cur + "." + beat); voiceEnd = performance.now() + d * 1000 + 450; } beat++; }
+  async function cap(t, s) { await beatWait(); $("capT").textContent = t; $("capS").textContent = s; logCap(); speak(); }
+  async function sub(s) { await beatWait(); $("capS").textContent = s; logCap(); speak(); }
+  var keyTimer = 0;
+  function keys(list, note) {
+    $("kk").innerHTML = list.map(function (k) { return "<kbd>" + k + "</kbd>"; }).join("<span>+</span>");
+    $("kn").textContent = note || ""; $("keys").classList.add("on");
+    clearTimeout(keyTimer); keyTimer = setTimeout(function () { $("keys").classList.remove("on"); }, 1500);
+    ev("key", list.length); return sleep(450);
+  }
+  function toast(t, s, color) { ev("ding");
+    $("tt").textContent = t; $("ts").textContent = s || "";
+    $("swatch").classList.toggle("on", !!color); if (color) $("swatch").style.background = color;
+    $("toast").classList.add("on");
+  }
+  function on(id, yes) {
+    var el = $(id), was = el.classList.contains("on"); el.classList.toggle("on", yes !== false);
+    if (yes !== false && !was) { if (id === "clip" || id === "emo" || id === "menu" || id === "sett") ev("pop"); if (id === "dim") ev("shutter"); }
+  }
+
+  /* ---- the text editor ---- */
+  var DOC = $("doc");
+  function docSet(lines) { DOC.innerHTML = lines.map(function (l) { return '<div class="ln">' + l + "</div>"; }).join(""); caret(); }
+  function caret() { var c = DOC.querySelector(".caret"); if (c) c.remove(); var l = DOC.lastElementChild; if (l) l.insertAdjacentHTML("beforeend", '<span class="caret"></span>'); }
+  function docLine() { DOC.insertAdjacentHTML("beforeend", '<div class="ln"></div>'); caret(); }
+  function docPaste(html) {
+    var l = DOC.lastElementChild; l.querySelector(".caret").insertAdjacentHTML("beforebegin", '<span class="new">' + html + "</span>");
+  }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function front(id) {
+    ["ed", "chat", "photo", "viewer", "web", "term"].forEach(function (w) { $(w).style.zIndex = w === id ? 2 : 1; });
+    $(id).classList.remove("off");
+  }
+
+  /* ---- SuperV's clipboard panel ---- */
+  var LIST = $("list");
+  var BASE = [
+    { s: "milk, eggs, bread, coffee" },
+    { s: "Meeting moved to 4 pm, room 12" },
+    { pic: 1 },
+    { s: "https://github.com/saikatnjm/superv" },
+    { s: "SELECT name, total FROM orders WHERE total > 100;", mono: 1 }
+  ];
+  function clipSet(items) {
+    LIST.innerHTML = items.map(function (it) {
+      var body = it.pic ? '<div class="pic"></div>' : it.shot ? '<div class="shotpic"></div>' : esc(it.s);
+      return '<div class="it' + (it.mono ? " mono" : "") + (it.done ? " done" : "") + (it.sel ? " sel" : "") + '">' + body +
+             '<span class="mo">···</span>' + (it.last ? '<span class="lp">✓ Last pasted</span>' : "") + (it.pin ? '<span class="pin">📌</span>' : "") + "</div>";
+    }).join("");
+  }
+  function items() { return LIST.children; }
+  function select(i) { [].forEach.call(items(), function (e, j) { e.classList.toggle("sel", j === i); }); }
+  function copyOf(extra) { return BASE.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; for (k in extra || {}) c[k] = extra[k]; return c; }); }
+
+  /* ---- emoji panel ---- */
+  var EMO = "😀 😂 🥹 😍 🤔 😎 😭 🙏 👍 👏 🙌 💪 🔥 ✨ 🎉 ❤️ 💜 💯 ✅ 🚀 🌟 ☕ 🍕 🐱 🐶 🌈 ☀️ 🌙 🎵 📌 💡 📎".split(" ");
+  var PARTY = "🎉 🥳 🎊 🪅 🍾 🎈 🪩 🎂".split(" ");
+  var KAO = ["¯\\_(ツ)_/¯", "(╯°□°)╯︵ ┻━┻", "(づ｡◕‿‿◕｡)づ", "ʕ•ᴥ•ʔ", "(•‿•)", "( ˘▽˘)っ♨", "(ಥ﹏ಥ)", "(☞ﾟヮﾟ)☞"];
+  function grid(list, wide) {
+    var g = $("grid"); g.classList.toggle("wide", !!wide);
+    g.innerHTML = list.map(function (e) { return "<span>" + esc(e) + "</span>"; }).join("");
+  }
+  function typeInto(el, text, ms) {
+    var i = 0;
+    function step() { if (i >= text.length) return Promise.resolve(); el.textContent = text.slice(0, ++i); ev("type"); return sleep(ms || 140).then(step); }
+    return step();
+  }
+
+  /* ---- screenshot overlay helpers ---- */
+  var SEL = $("selr");
+  function selFrom(x, y) { SEL.style.transition = "none"; SEL.style.left = x + "px"; SEL.style.top = y + "px"; SEL.style.width = "0px"; SEL.style.height = "0px"; on("selr"); }
+  function selTo(w, h, ms) {
+    ms = DRY ? 0 : ms * K;
+    SEL.style.transition = "width " + ms + "ms cubic-bezier(.45,0,.25,1), height " + ms + "ms cubic-bezier(.45,0,.25,1)";
+    SEL.style.width = w + "px"; SEL.style.height = h + "px"; $("seltxt").textContent = w + " × " + h;
+  }
+  async function drag(x0, y0, x1, y1, ms) {
+    await moveTo(x0, y0, 600); selFrom(x0, y0); await sleep(120);
+    selTo(x1 - x0, y1 - y0, ms); await moveTo(x1, y1, ms);
+  }
+  function toolsAt(x, y) { var t = $("tools"); t.style.left = x + "px"; t.style.top = y + "px"; on("tools"); }
+
+  function reset() {
+    ["clip", "emo", "sett", "bars", "dim", "selr", "tools", "scan", "hint", "mag", "toast", "keys", "outro", "strip", "menu"].forEach(function (id) { on(id, false); });
+    ["chat", "photo", "viewer", "web", "term"].forEach(function (w) { $(w).classList.add("off"); });
+    front("ed"); $("edTitle").textContent = "Notes – Text Editor";
+    $("arw").classList.remove("draw"); $("q").classList.remove("on"); $("q").textContent = "";
+    $("tArrow").classList.remove("on"); $("strip").style.height = "0px"; $("feed").style.transform = "none";
+    $("webSel").classList.remove("hl"); $("tabs").children[0].className = "on"; $("tabs").children[1].className = "";
+    $("eq").innerHTML = '<span style="color:var(--muted)">Search emoji</span>'; $("elabel").textContent = "";
+    docSet(["Shopping list:", ""]);
+  }
+
+  var FEED = [["Asha", "Can someone share the release notes?"], ["", "On it, posting the summary now"], ["Ravi", "Deploy is green ✅"],
+              ["Asha", "Screenshot this thread for the report please"], ["", "Sure, the whole thing?"], ["Asha", "Yes, all of it 🙏"],
+              ["Ravi", "Numbers are in the sheet"], ["", "Got it, thanks!"], ["Mina", "Standup moved to 10:30"], ["Asha", "Perfect, see you there"],
+              ["Ravi", "Last item: holiday rota"], ["", "Done. That's everything."]];
+  $("feed").innerHTML = FEED.map(function (m) { return '<div class="msg' + (m[0] ? "" : " me") + '">' + (m[0] ? "<b>" + m[0] + "</b>" : "") + esc(m[1]) + "</div>"; }).join("");
+
+  /* ---- the scenes ---- */
+  var SCENES = [
+    { dur: 9500, run: async function () {
+        await cap("Clipboard history", "Super+V shows the last 25 things you copied: text, links and pictures.");
+        await sleep(700); await keys(["Super", "V"], "Win+V on Windows");
+        var l = copyOf(); l[0].sel = 1; clipSet(l); on("clip"); await sleep(1100);
+        await goTo(items()[0], 700); select(0); await sleep(250); await click();
+        on("clip", false); docPaste("milk, eggs, bread, coffee");
+        await sub("Click it or press Enter: it is pasted where you were typing."); await sleep(1500);
+        docLine(); await keys(["Super", "V"]);
+        l = copyOf(); l[0].done = 1; l[0].last = 1; l[1].sel = 1; clipSet(l); on("clip");
+        await sub("Pasting a batch? Each pasted item gets a ✓, and the panel opens on the next one."); await sleep(2300);
+        await keys(["Enter"]); on("clip", false); docPaste("Meeting moved to 4 pm, room 12"); await sleep(1400);
+      } },
+    { dur: 7800, run: async function () {
+        await cap("Pin what you keep", "Pinned items stay after a restart; the rest clears, like on Windows.");
+        docSet(["Shopping list:", "milk, eggs, bread, coffee", "Meeting moved to 4 pm, room 12"]);
+        var l = copyOf(); l[0].done = 1; l[1].done = 1; l[1].last = 1; l[2].sel = 1; clipSet(l); on("clip"); await sleep(800);
+        var dots = items()[3].querySelector(".mo"); await goTo(dots, 750); await click();
+        var m = $("menu"), p = at(dots); m.style.left = (p[0] - 112) + "px"; m.style.top = (p[1] + 12) + "px"; m.style.zIndex = 5; on("menu"); await sleep(500);
+        await goTo(m.children[0], 450); m.children[0].className = "hl"; await sleep(250); await click();
+        on("menu", false); m.children[0].className = "";
+        items()[3].insertAdjacentHTML("beforeend", '<span class="pin">📌</span>'); select(3);
+        await sub("Pinned. The ··· menu also has Delete and Clear all, which keeps your pins."); await sleep(2600);
+        on("clip", false); await sleep(500);
+      } },
+    { dur: 7600, run: async function () {
+        await cap("Type to search", "Open the panel and just start typing. Enter pastes the best match.");
+        docSet(["Shopping list:", "milk, eggs, bread, coffee", ""]);
+        var l = copyOf(); l.splice(2, 0, { s: "Flight PNR 7XK2QL, gate opens 6:10" }, { s: "docker compose up -d --build", mono: 1 }); l[0].sel = 1;
+        await keys(["Super", "V"]); clipSet(l); on("clip"); await sleep(800);
+        var q = $("q"); q.classList.add("on"); var word = "pnr", hit = 2;
+        for (var i = 1; i <= word.length; i++) {
+          q.textContent = word.slice(0, i); ev("type");
+          [].forEach.call(items(), function (e, j) { e.classList.toggle("gone", e.textContent.toLowerCase().indexOf(word.slice(0, i)) < 0 || (i === 3 && j !== hit)); });
+          await sleep(260);
+        }
+        select(hit); await sub("Pictures match “image” or “screenshot”. Esc shows everything again."); await sleep(1700);
+        await keys(["Enter"]); on("clip", false); docPaste("Flight PNR 7XK2QL, gate opens 6:10"); await sleep(1500);
+      } },
+    { dur: 9200, run: async function () {
+        await cap("Emoji panel", "Super+. opens about 2,800 emoji, kaomoji and symbols, built in.");
+        docSet(["Shopping list:", "milk, eggs, bread, coffee", "Party on Friday "]);
+        await keys(["Super", "."], "Win+. on Windows"); grid(EMO); on("emo"); await sleep(900);
+        var eq = $("eq"); eq.textContent = ""; await typeInto(eq, "party", 150);
+        grid(PARTY); $("elabel").textContent = "🎉 Party popper"; $("grid").children[0].classList.add("sel"); await sleep(700);
+        await goTo($("grid").children[0], 650); await click(); docPaste("🎉");
+        await sub("It's typed straight into your app, and the panel stays open for the next one."); await sleep(1300);
+        await goTo($("tabs").children[1], 600); await click();
+        $("tabs").children[0].className = ""; $("tabs").children[1].className = "on"; eq.innerHTML = '<span style="color:var(--muted)">Search kaomoji</span>';
+        grid(KAO, true); $("elabel").textContent = "Kaomoji and symbols too: ¯\\_(ツ)_/¯ → € ° ±"; await sleep(800);
+        await goTo($("grid").children[0], 550); $("grid").children[0].classList.add("sel"); await click(); docPaste(" " + esc(KAO[0]));
+        await sleep(1200); await keys(["Esc"]); on("emo", false); await sleep(700);
+      } },
+    { dur: 9400, run: async function () {
+        await cap("Screenshot and mark up", "Super+Shift+S freezes the screen. Select an area, draw on it, copy.");
+        docSet(["Shopping list:", "milk, eggs, bread, coffee", "Flight PNR 7XK2QL, gate opens 6:10", "Party on Friday 🎉 ¯\\_(ツ)_/¯"]);
+        await sleep(500); await keys(["Super", "Shift", "S"], "Win+Shift+S on Windows");
+        on("dim"); $("hint").textContent = "Drag over the area to capture · Ctrl+A the whole screen · Esc cancels"; on("hint"); await sleep(600);
+        await drag(70, 88, 580, 330, 1100); on("hint", false); toolsAt(150, 342); await sleep(500);
+        await sub("Arrows, boxes, circles, text, highlights, numbers or blur."); await goTo($("tArrow"), 600); await click(); $("tArrow").classList.add("on");
+        await moveTo(520, 300, 600); $("arw").classList.add("draw"); await moveTo(392, 206, 900); await sleep(500);
+        await keys(["Enter"]); ["dim", "selr", "tools"].forEach(function (i) { on(i, false); }); $("arw").classList.remove("draw");
+        toast("Screenshot copied", "Paste it anywhere with Ctrl+V. It's in your clipboard history too."); await sleep(1600);
+        on("toast", false); var l = copyOf(); l.unshift({ shot: 1, sel: 1 }); l.pop(); clipSet(l); on("clip");
+        await sub("Copy it, save it, pin it on top of everything, or copy the text in it."); await sleep(2200); on("clip", false); await sleep(400);
+      } },
+    { dur: 8600, run: async function () {
+        await cap("Scrolling screenshot", "Select a long page or chat and press S: SuperV scrolls it for you.");
+        front("chat"); await sleep(600); await keys(["Super", "Shift", "S"]); on("dim"); await sleep(300);
+        await drag(122, 80, 589, 448, 900); toolsAt(200, 460); await sleep(400);
+        await keys(["S"], "scrolling capture"); on("tools", false); on("strip"); $("strip").style.height = "90px";
+        await sub("It turns the wheel, takes a picture each time, and stops by itself at the end.");
+        var f = $("feed"), h = 90;
+        for (var i = 1; i <= 4; i++) {
+          await sleep(650); f.style.transform = "translateY(-" + (i * 90) + "px)"; h += 95; $("strip").style.height = Math.min(h, 470) + "px";
+          $("strip").querySelector("b").textContent = "Joining… " + (i + 1) + " parts";
+        }
+        await sleep(800); on("dim", false); on("selr", false);
+        $("strip").querySelector("b").textContent = "One picture, 2,140 px tall";
+        toast("Scrolling screenshot copied", "No repeated headers: sticky bars are kept once."); await sleep(2400);
+      } },
+    { dur: 8000, run: async function () {
+        await cap("Colour picker", "Super+Shift+C: click anywhere and the colour is copied as HEX.");
+        front("photo"); await sleep(600); await keys(["Super", "Shift", "C"], "PowerToys: Win+Shift+C");
+        var art = $("photo").querySelectorAll(".art i"), cols = ["#22D3EE", "#F59E0B", "#10B981", "#7C3AED"], idx = [1, 2, 4, 0];
+        on("mag");
+        for (var i = 0; i < idx.length; i++) {
+          $("lens").style.backgroundColor = cols[i]; $("hex").textContent = cols[i];
+          await goTo(art[idx[i]], 700, -10, -8); await sleep(350);
+        }
+        await click(); on("mag", false);
+        toast("#7C3AED copied", "RGB 124, 58, 237 · HSL 262°, 83%, 58% are one click away", "#7c3aed");
+        await sub("On X11 the screen freezes under a magnifier; on Wayland your desktop's own picker is used."); await sleep(2800);
+      } },
+    { dur: 9200, run: async function () {
+        await cap("Copy text from the screen", "Super+Shift+T: select text in a picture, a video or any app; it's copied as text.");
+        front("viewer"); await sleep(600); await keys(["Super", "Shift", "T"], "PowerToys: Win+Shift+T");
+        on("dim"); await sleep(300); await drag(110, 116, 560, 210, 1000);
+        var s = $("scan"); s.style.transition = "none"; s.style.left = "110px"; s.style.width = "450px"; s.style.top = "116px"; on("scan");
+        await sleep(50); s.style.transition = "top .8s linear"; s.style.top = "208px"; await sleep(850);
+        on("scan", false); on("dim", false); on("selr", false);
+        toast("Text copied", "Team sync, Friday 3:00 pm · Room 4B · bring the Q4 numbers"); await sleep(1500); on("toast", false);
+        await goTo($("ed").querySelector(".doc"), 600, 60, 40); await click(); front("ed");
+        docSet(["Shopping list:", "milk, eggs, bread, coffee", ""]); await keys(["Ctrl", "V"]);
+        docPaste("Team sync, Friday 3:00 pm"); docLine(); docPaste("Room 4B · bring the Q4 numbers");
+        await sub("It reads with Tesseract, which SuperV offers to install the first time."); await sleep(2400);
+      } },
+    { dur: 9600, run: async function () {
+        await cap("Paste as plain text", "Ctrl+Super+Alt+V pastes what you copied without its fonts, colours or links.");
+        $("edTitle").textContent = "New message – Mail"; docSet(["Hi all,", ""]); front("web"); await sleep(500);
+        var w = $("webSel"); await goTo(w, 600, -150, -6); await moveTo(cx + 300, cy + 26, 700); w.classList.add("hl");
+        await keys(["Ctrl", "C"]); await sleep(300);
+        await goTo($("ed").querySelector(".doc"), 600, -60, 60); await click(); front("ed"); await sleep(300);
+        await keys(["Ctrl", "V"]); docPaste('<span class="rich">Winter sale:</span> everything <u class="rich"><u>50% off</u></u> until Sunday.');
+        await sub("A normal paste brings the big red font and the link along…"); await sleep(1800);
+        await keys(["Ctrl", "Z"]); docSet(["Hi all,", ""]); await sleep(500);
+        await keys(["Ctrl", "Super", "Alt", "V"], "PowerToys: Ctrl+Win+Alt+V"); docPaste("Winter sale: everything 50% off until Sunday.");
+        await sub("…the plain-text paste gives you just the words, in your message's own style."); await sleep(2600);
+      } },
+    { dur: 6000, run: async function () {
+        await cap("Small and quiet", "One C program of about 280 KB. Nothing runs that you haven't turned on.");
+        await moveTo(900, 560, 500); on("outro"); await sleep(5600);
+      } },
+    /* the long video only: install, settings, light and private */
+    { dur: 12000, run: async function () {
+        front("term"); var tm = $("tm"); tm.innerHTML = "";
+        await cap("Install in a minute", "On Ubuntu or Linux Mint, add the PPA and install. Updates then arrive with your normal system updates.");
+        async function cmd(c) { tm.insertAdjacentHTML("beforeend", '<div><span class="p">$</span> <span></span></div>'); await typeInto(tm.lastElementChild.lastElementChild, c, 38); await sleep(300); }
+        function out(h) { tm.insertAdjacentHTML("beforeend", "<div>" + h + "</div>"); }
+        await cmd("sudo add-apt-repository ppa:saikatnjm/superv"); out('<span class="dimt">Adding repository… done.</span>'); await sleep(500);
+        await cmd("sudo apt install superv"); out('<span class="dimt">Unpacking superv (2.3.0) …</span>'); await sleep(400);
+        out('<span class="ok">Setting up superv (2.3.0) … about 130 KB</span>'); await sleep(900);
+        await sub("No terminal? Download the .deb from the website and double-click it. Fedora, openSUSE and Arch have packages too.");
+        toast("superv_amd64.deb", "Double-click → Install · Fedora: .rpm · Arch: PKGBUILD"); await sleep(2200); on("toast", false);
+        await sub("Open SuperV once from your menu. From then on, Super+V works every time you log in.");
+        front("ed"); await keys(["Super", "V"]); clipSet(copyOf({})); on("clip"); await sleep(2200); on("clip", false); await sleep(300);
+      } },
+    { dur: 11000, run: async function () {
+        var R = [["sec", "Features"], ["Clipboard history", "Super+V", 1], ["Emoji panel", "Super+.", 0], ["Screenshot", "Super+Shift+S", 0],
+                 ["Colour picker", "Super+Shift+C", 0], ["Copy text from screen", "Super+Shift+T", 0], ["Paste as plain text", "Ctrl+Super+Alt+V", 0],
+                 ["sec", "Look and updates"], ["Shortcut", "Super+V"], ["Theme", "System"], ["Text size", "100%"], ["Check for updates", "Check now"]];
+        $("rows").innerHTML = R.map(function (r) {
+          if (r[0] === "sec") return '<div class="sec">' + r[1] + "</div>";
+          return '<div class="row' + (r[2] ? " on" : "") + '"><b>' + r[0] + "</b>" + (r.length > 2 ? '<span class="kb">' + r[1] + '</span><span class="sw2"></span>' : "<em>" + r[1] + "</em>") + "</div>";
+        }).join("");
+        await cap("Turn on what you need", "Only the clipboard history starts switched on. Every other feature waits for its own switch.");
+        clipSet(copyOf({})); on("clip"); await sleep(700);
+        await goTo($("clip").querySelectorAll(".ic")[1], 700); await click(); on("clip", false); on("sett"); await sleep(900);
+        var rows = $("rows").querySelectorAll(".row");
+        await sub("Flip a switch, and its shortcut is set up for you. Turn it off again, and the shortcut goes back to your desktop.");
+        await goTo(rows[1].querySelector(".sw2"), 700); await click(); rows[1].classList.add("on"); await sleep(500);
+        await goTo(rows[2].querySelector(".sw2"), 500); await click(); rows[2].classList.add("on"); await sleep(700);
+        await sub("Here you can also pick your own shortcut, the theme and the text size, and check for updates.");
+        for (var i = 6; i < rows.length; i++) { rows[i].classList.add("hl"); await sleep(550); rows[i].classList.remove("hl"); }
+        await sleep(400); on("sett", false);
+      } },
+    { dur: 11000, run: async function () {
+        var B = [["Parcellite", 13.4], ["SuperV 2.2", 23.7, 1], ["Xfce Clipman", 55.5], ["ClipIt", 55.9], ["Diodon", 57.3], ["CopyQ", 76.7]];
+        $("barlist").innerHTML = B.map(function (b) { return '<div class="bar' + (b[2] ? " us" : "") + '"><span>' + b[0] + '</span><div class="tr"><div class="fl"></div></div><span>' + b[1] + " MB</span></div>"; }).join("");
+        var cards = $("bars").querySelectorAll(".cards div"); [].forEach.call(cards, function (c) { c.classList.remove("on"); });
+        await cap("Light and private", "SuperV is one small program written in C. We measured it against five other clipboard managers on the same system.");
+        on("bars"); await sleep(400);
+        [].forEach.call($("barlist").querySelectorAll(".fl"), function (f, i) { f.style.width = (B[i][1] / 80 * 100) + "%"; });
+        await sleep(1800);
+        await sub("It used about a third of the memory of CopyQ. Parcellite uses less, but it checks the clipboard about ten times a second; SuperV sleeps until you copy something.");
+        cards[0].classList.add("on"); await sleep(1200);
+        await sub("Your history stays on your computer. Unpinned items clear when you restart, and copies from password managers are never saved.");
+        cards[1].classList.add("on"); await sleep(600); cards[2].classList.add("on"); await sleep(1400);
+      } }
+  ];
+  var TITLES = ["Clipboard history", "Pin what you keep", "Type to search", "Emoji panel", "Screenshot and mark up", "Scrolling screenshot",
+                "Colour picker", "Copy text from the screen", "Paste as plain text", "Small and quiet", "Install", "Turn on what you need", "Light and private"];
+  var PAGE_N = 10;   /* the page's own tour plays the first ten */
+
+  var chips = [].slice.call(document.querySelectorAll("#chapters button"));
+  function fill() { var i = chips[cur] && chips[cur].querySelector("i"); if (i) i.style.width = Math.min(100, played / SCENES[cur].dur * 100) + "%"; }
+  function mark(i) {
+    chips.forEach(function (c, j) { c.classList.toggle("on", j === i); c.querySelector("i").style.width = "0"; c.setAttribute("aria-current", j === i ? "step" : "false"); });
+  }
+  async function run(from) {
+    var g = ++gen;
+    for (var i = from; ; i = (i + 1) % PAGE_N) {
+      cur = i; played = 0; mark(i); reset();
+      try { await SCENES[i].run(); } catch (e) { if (e === STOP) return; throw e; }
+      if (g !== gen) return;
+    }
+  }
+  function setPaused(p) {
+    paused = p; $("pp").innerHTML = p ? "▶ Play" : "❚❚ Pause"; $("pp").setAttribute("aria-label", p ? "Play the tour" : "Pause the tour");
+  }
+  var started = false;
+  function start(i) { started = true; on("playbig", false); userPaused = false; setPaused(false); run(i); }
+  chips.forEach(function (c, i) { c.addEventListener("click", function () { start(i); }); });
+  $("pp").addEventListener("click", function () {
+    if (!started) return start(0);
+    userPaused = !paused; setPaused(!paused);
+  });
+  $("again").addEventListener("click", function () { start(0); });
+  $("playbig").addEventListener("click", function () { start(0); });
+
+  /* only run while it can be seen; people who prefer less motion press Play themselves */
+  reset(); place(0);
+  if (REC) {   /* recording: play the chosen scenes once in a fixed frame, and tell the recorder when it starts and ends */
+    var root = document.documentElement;
+    root.classList.add("rec", "rec-" + REC); root.setAttribute("data-theme", "dark");
+    var list = ((location.search.match(/[?&]scenes=([\d,]+)/) || [])[1] || "0,1,2,3,4,5,6,7,8,9").split(",").map(Number);
+    fit(); $("capT").textContent = ""; $("capS").textContent = "";
+    (async function () {
+      var vname = (location.search.match(/[?&]voice=(\w+)/) || [])[1];
+      var narr = vname ? await fetch("/__narr-" + vname + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }) : {};
+      if (vname) VOICE = narr;
+      var ol = $("chapters");   /* the side list shows this video's chapters */
+      ol.innerHTML = list.map(function (i) { return "<li><button><b>" + TITLES[i] + "</b><i></i></button></li>"; }).join("");
+      chips = [].slice.call(ol.querySelectorAll("button"));
+      await document.fonts.ready; await new Promise(function (r) { setTimeout(r, 1200); });
+      fetch("/__start"); t0 = performance.now(); if (narr.intro) ev("voice", "intro");
+      await new Promise(function (r) { setTimeout(r, Math.max(2300, ((narr.intro ? narr.intro[0] : 0) + 0.8) * 1000)); }); on("recintro", false);
+      gen++; started = true;
+      for (var k = 0; k < list.length; k++) {
+        cur = list[k]; played = 0; mark(k); reset(); beat = 0; voiceEnd = 0;
+        ev("scene", cur);
+        await SCENES[cur].run(); await beatWait();
+      }
+      await fetch("/__caps", { method: "POST", body: JSON.stringify({ end: (performance.now() - t0) / 1000, caps: capLog, events: evLog }) });
+      fetch("/__done");
+    })();
+    return;
+  }
+  var inView = true, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { on("playbig"); setPaused(true); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      inView = es[0].isIntersecting; hidden = !inView || document.hidden;
+      if (!hidden && !started && !still) start(0);
+    }, { threshold: 0.3 }).observe(outer);
+  } else if (!still) start(0);
+  document.addEventListener("visibilitychange", function () { hidden = !inView || document.hidden; });
+})();
+</script>
+<script src="signature.js" defer></script>
+</body>
+</html>

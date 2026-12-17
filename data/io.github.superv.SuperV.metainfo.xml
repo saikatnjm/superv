@@ -105,6 +105,7 @@
   <releases>
     <release version="2.3.0" date="2026-12-17">
       <description>
+        <p>Search the clipboard history: open the panel and start typing; Enter pastes the best match.</p>
         <p>Check for updates from SuperV's settings: Check now finds a newer version and Update installs it the way SuperV was installed. Check automatically (off by default) looks once a day.</p>
         <p>On Linux Mint, Super+Shift+S and Super+Shift+C no longer open the sound applet's menu or clear notifications instead of SuperV's screenshot tool and colour picker.</p>
       </description>

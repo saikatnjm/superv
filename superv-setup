@@ -209,6 +209,17 @@ def applet_keys(want):
     return found
 
 
+def reload_applet(uuid):
+    """A running applet ignores a key set to nothing (Cinnamon only binds, never unbinds, on a change),
+    so reload it: it drops its old key and starts without one."""
+    try:
+        Gio.bus_get_sync(Gio.BusType.SESSION, None).call_sync(
+            "org.Cinnamon", "/org/Cinnamon", "org.Cinnamon", "ReloadXlet",
+            GLib.Variant("(ss)", (uuid, "APPLET")), None, Gio.DBusCallFlags.NONE, 5000, None)
+    except GLib.Error:
+        pass   # Cinnamon not running: it reads the file when it starts
+
+
 def take_applet_keys(want, accel, backup):
     out = []
     for path, data, key in applet_keys(want):
@@ -223,6 +234,7 @@ def take_applet_keys(want, accel, backup):
             continue
         backup["applets"].setdefault(path, {})[key] = before
         save_backup(backup)   # at once, so turning the feature off can always give it back
+        reload_applet(os.path.basename(os.path.dirname(path)))
         out.append("freed %s from the %s applet (%s)" % (accel, os.path.basename(os.path.dirname(path)).split("@")[0],
                                                          item.get("description", key)))
     return out
