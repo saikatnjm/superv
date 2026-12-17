@@ -11,9 +11,14 @@ Features:  clipboard (Super+V, the default), emoji (Super+.), plain_paste (Ctrl+
   superv-setup [--feature NAME] --setup-hotkeys "<command>" [--hotkey ACCEL]
   superv-setup [--feature NAME | --all] --remove-hotkeys      put the desktop's shortcuts back
   superv-setup --doctor                                       check that everything is set up
+  superv-setup --check-update VERSION                         is there a newer release than VERSION?
+  superv-setup --update                                       install the latest release, the way SuperV was installed
 
-Exit status: 0 done, 2 bad shortcut, 3 this desktop needs the shortcut added by hand (it says how).
+Exit status: 0 done, 2 bad shortcut, 3 this desktop needs the shortcut added by hand (it says how);
+--check-update: 0 up to date, 10 a newer release (in update.ini), 1 couldn't check;
+--update: 0 updated, 4 installed from source (update it by hand), 5 cancelled, 1 failed.
 """
+import glob
 import json
 import os
 import re
@@ -21,6 +26,8 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
+import urllib.request
 
 from gi.repository import Gio, GLib
 
@@ -48,6 +55,9 @@ CONFLICT_SCHEMAS = [
     "org.cinnamon.desktop.keybindings",
     "org.freedesktop.ibus.panel.emoji",   # IBus's own emoji typing shortcut
 ]
+# Cinnamon applets keep their own shortcuts in these files (the sound applet opens its menu on Super+Shift+S,
+# the notifications applet clears them on Super+Shift+C): taken like the desktop's, given back on removal
+CIN_SPICES = os.path.join(GLib.get_user_config_dir(), "cinnamon", "spices", "*", "*.json")
 MOD_ALIASES = {"control": "ctrl", "primary": "ctrl", "ctl": "ctrl", "mod4": "super",
                "mod1": "alt", "meta": "alt", "win": "super"}
 # GTK key names -> how KDE, Sway/i3 and Hyprland write them
@@ -112,6 +122,7 @@ def load_backup(path=None):
     data.setdefault("took", {})   # bindings we removed from the desktop's own shortcuts: {schema: {key: [bindings]}}
     data.setdefault("was", {})    # ...and the whole list as it was, to put them back in the same place
     data.setdefault("gave", {})   # bindings we added to them
+    data.setdefault("applets", {})  # Cinnamon applet shortcuts we cleared: {file: {setting: its value before}}
     return data
 
 
@@ -149,6 +160,72 @@ def give_back(backup):
                 elif add:
                     s.set_strv(key, cur + add)
     backup["took"], backup["was"] = {}, {}
+    for path, keys in backup["applets"].items():
+        data = read_json(path)
+        if data is None:
+            continue
+        mine = [normalize(read_hotkey_from_config())]
+        for key, before in keys.items():
+            item = data.get(key)
+            if not isinstance(item, dict) or not isinstance(item.get("value"), str):
+                continue
+            now = [b for b in item["value"].split("::") if b]
+            if now == [b for b in before.split("::") if b and normalize(b) not in mine]:
+                item["value"] = before   # untouched since: exactly as it was
+            else:   # only what we cleared, after anything you set since
+                item["value"] = "::".join(now + [b for b in before.split("::")
+                                                 if b and normalize(b) not in [normalize(n) for n in now]])
+        write_json(path, data)
+    backup["applets"] = {}
+
+
+def read_json(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def write_json(path, data):
+    """Cinnamon watches the file and applies the change at once."""
+    tmp = path + ".superv"
+    with open(tmp, "w") as f:
+        json.dump(data, f, indent=4)
+    os.replace(tmp, path)
+
+
+def applet_keys(want):
+    """Cinnamon applet settings that use this shortcut: [(file, its settings, setting name)]."""
+    found = []
+    for path in sorted(glob.glob(CIN_SPICES)):
+        data = read_json(path)
+        if not isinstance(data, dict):
+            continue
+        for key, item in data.items():
+            if isinstance(item, dict) and item.get("type") == "keybinding" and isinstance(item.get("value"), str) \
+                    and want in [normalize(b) for b in item["value"].split("::") if b]:
+                found.append((path, data, key))
+    return found
+
+
+def take_applet_keys(want, accel, backup):
+    out = []
+    for path, data, key in applet_keys(want):
+        item = data[key]
+        before = item["value"]
+        item["value"] = "::".join(b for b in before.split("::") if b and normalize(b) != want)
+        try:
+            write_json(path, data)
+        except OSError as e:   # can't change it: leave this applet as it was
+            item["value"] = before
+            out.append("couldn't free %s from %s: %s" % (accel, path, e.strerror))
+            continue
+        backup["applets"].setdefault(path, {})[key] = before
+        save_backup(backup)   # at once, so turning the feature off can always give it back
+        out.append("freed %s from the %s applet (%s)" % (accel, os.path.basename(os.path.dirname(path)).split("@")[0],
+                                                         item.get("description", key)))
+    return out
 
 
 def take_away(backup):
@@ -186,6 +263,8 @@ def save_hotkey_to_config(accel):
     kf = keyfile()
     kf.set_string(GROUP, "hotkey", accel)
     kf.set_boolean(GROUP, "shortcut_configured", True)
+    if "CINNAMON" in os.environ.get("XDG_CURRENT_DESKTOP", "").upper():
+        kf.set_boolean(GROUP, "cinnamon_applets", True)   # applets' shortcuts checked (SuperV 2.2.1 and later)
     save_config(kf)
 
 
@@ -420,6 +499,8 @@ def setup(command, accel):
                 backup["was"].setdefault(schema_id, {})[key] = cur
                 s.set_strv(key, [b for b in cur if normalize(b) != want])
                 out.append("freed %s from %s → %s" % (accel, schema_id.split(".")[-1], key))
+    if "CINNAMON" in os.environ.get("XDG_CURRENT_DESKTOP", "").upper():
+        out += take_applet_keys(want, accel, backup)
 
     # GNOME / Ubuntu / Budgie / Pantheon
     mk = settings("org.gnome.settings-daemon.plugins.media-keys")
@@ -499,7 +580,7 @@ def setup(command, accel):
     if FEATURE == "clipboard":
         out += share_screenshot_key()
     for line in out:
-        print("  ✓", line)
+        print("  !" if line.startswith("couldn't") else "  ✓", line)
     if not done:
         manual_instructions(command, accel)
     return done
@@ -564,6 +645,9 @@ def mark(state):
 def doctor_shortcut():
     accel = read_hotkey_from_config()
     print("   shortcut (config):", accel)
+    for path, data, key in applet_keys(normalize(accel)):
+        print(mark(False), "the %s applet also uses %s (%s): turn the feature off and on again to free it"
+              % (os.path.basename(os.path.dirname(path)).split("@")[0], accel, data[key].get("description", key)))
     kb = settings("org.gnome.settings-daemon.plugins.media-keys.custom-keybinding", GNOME_PATH)
     mk = settings("org.gnome.settings-daemon.plugins.media-keys")
     if kb and has_key(mk, "custom-keybindings") and GNOME_PATH in mk.get_strv("custom-keybindings"):
@@ -645,7 +729,116 @@ def doctor():
         doctor_shortcut()
 
 
+# ---------------------------------------------------------------- updates
+REPO = "saikatnjm/superv"
+LATEST = "https://api.github.com/repos/%s/releases/latest" % REPO
+DOWNLOAD = "https://github.com/%s/releases/latest/download/" % REPO
+UPDATE_FILE = os.path.join(CONFIG_DIR, "update.ini")
+
+
+def version_tuple(v):
+    return tuple(int(n) for n in re.findall(r"\d+", v)[:3])
+
+
+def run_ok(cmd):
+    try:
+        return subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    except OSError:
+        return False
+
+
+def install_method():
+    """How this copy of SuperV was installed: ppa, deb, copr, rpm, arch or source."""
+    exe = os.path.realpath(shutil.which("superv") or "/usr/bin/superv")
+    if shutil.which("dpkg") and run_ok(["dpkg", "-S", exe]):
+        try:
+            policy = subprocess.run(["apt-cache", "policy", "superv"], capture_output=True, text=True).stdout
+        except OSError:
+            policy = ""
+        return "ppa" if REPO in policy or "saikatnjm-ubuntu-superv" in policy else "deb"
+    if shutil.which("rpm") and run_ok(["rpm", "-qf", exe]):
+        return "copr" if glob.glob("/etc/yum.repos.d/*superv*") else "rpm"
+    if shutil.which("pacman") and run_ok(["pacman", "-Qo", exe]):
+        return "arch"
+    return "source"
+
+
+def check_update(current):
+    """Asks GitHub for the latest release's version number; nothing else is sent."""
+    try:
+        req = urllib.request.Request(LATEST, headers={"User-Agent": "SuperV update check",
+                                                      "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            latest = json.load(r)["tag_name"].lstrip("v")
+    except Exception as e:
+        print("Couldn't check for updates: %s" % e, file=sys.stderr)
+        return 1
+    if not version_tuple(latest):
+        print("Couldn't check for updates: GitHub named the latest release %r" % latest, file=sys.stderr)
+        return 1
+    kf = GLib.KeyFile()
+    kf.set_string("update", "latest", latest)
+    kf.set_string("update", "method", install_method())
+    try:
+        os.makedirs(CONFIG_DIR, mode=0o700, exist_ok=True)
+        kf.save_to_file(UPDATE_FILE)
+    except (OSError, GLib.Error) as e:   # the answer is still right; the panel just can't remember it
+        print("Couldn't save %s: %s" % (UPDATE_FILE, e), file=sys.stderr)
+    newer = version_tuple(latest) > version_tuple(current)
+    print("SuperV %s is out (you have %s)" % (latest, current) if newer else "SuperV %s is the latest" % current)
+    return 10 if newer else 0
+
+
+def download(name, folder):
+    path = os.path.join(folder, name)
+    req = urllib.request.Request(DOWNLOAD + name, headers={"User-Agent": "SuperV update"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
+        shutil.copyfileobj(r, f)
+    os.chmod(folder, 0o755)   # root (pkexec) reads it from here
+    return path
+
+
+def update():
+    """Installs the latest release the same way SuperV was installed: your password once, through the desktop's
+    dialog. SuperV restarts into the new version by itself once its program file is replaced."""
+    method = install_method()
+    if method == "source":
+        print("Installed from source: git pull && ./install.sh")
+        return 4
+    if os.uname().machine != "x86_64" and method in ("deb", "rpm", "arch"):
+        print("Ready-built packages are for x86_64 only; build from source", file=sys.stderr)
+        return 1
+    with tempfile.TemporaryDirectory(prefix="superv-update-") as tmp:
+        try:
+            if method == "ppa":
+                cmd = ["pkexec", "sh", "-c", "apt-get update -qq; apt-get install -y --only-upgrade superv"]
+            elif method == "deb":
+                cmd = ["pkexec", "apt-get", "install", "-y", download("superv_amd64.deb", tmp)]
+            elif method == "copr":
+                cmd = ["pkexec", "dnf", "upgrade", "-y", "--refresh", "superv"]
+            elif method == "rpm":
+                rpm = download("superv.x86_64.rpm", tmp)
+                cmd = ["pkexec", "dnf", "install", "-y", rpm] if shutil.which("dnf") else \
+                      ["pkexec", "zypper", "--non-interactive", "install", "--allow-unsigned-rpm", rpm]
+            else:
+                cmd = ["pkexec", "pacman", "-U", "--noconfirm", download("superv-x86_64.pkg.tar.zst", tmp)]
+        except Exception as e:
+            print("Couldn't download the update: %s" % e, file=sys.stderr)
+            return 1
+        try:
+            code = subprocess.run(cmd).returncode
+        except OSError as e:   # no pkexec
+            print("Couldn't run %s: %s" % (cmd[0], e.strerror), file=sys.stderr)
+            return 1
+    return 0 if code == 0 else 5 if code in (126, 127) else 1   # pkexec: 126 dismissed, 127 not authorised
+
+
 def main(argv):
+    if "--check-update" in argv:
+        i = argv.index("--check-update") + 1
+        return check_update(argv[i] if i < len(argv) else "0")
+    if "--update" in argv:
+        return update()
     if "--doctor" in argv:
         doctor()
         return 0

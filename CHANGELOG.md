@@ -5,6 +5,21 @@ Every release can be downloaded from [GitHub Releases](https://github.com/saikat
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-17
+
+Update SuperV from its own settings, and the screenshot and colour picker keys work on Linux Mint.
+
+### Added
+- **Check for updates** in the settings (Super+V, then the gear, **Updates**): **Check now** asks GitHub for the latest version number, and when there is a newer one, **Update** installs it the way SuperV was installed (PPA, .deb, .rpm, COPR or Arch), asking for your password once; SuperV then restarts into it by itself. Installed from source, it opens the update guide instead. **Check automatically** (off until you turn it on) checks once a day and shows a toast when there's a new version; installing always waits for you. Nothing but the version number request is sent, and the SuperV program itself still has no network code: the small setup helper does the asking.
+
+### Fixed
+- **Linux Mint (Cinnamon): Super+Shift+S opened the sound menu instead of the screenshot tool.** Cinnamon's sound applet uses that key to open its menu, and the notifications applet uses Super+Shift+C (the colour picker's) to clear notifications. Turning a feature on now frees its key from any panel applet too, and gives it back when you turn the feature off. If you are already set up, this happens by itself the next time SuperV starts.
+- **Scrolling screenshots in text editors and other apps that scroll smoothly** (for example Linux Mint's Text Editor): the parts were sometimes joined at the wrong place, so lines went missing. SuperV now waits until the scrolling has really stopped, and lines up the parts by what matches best, so a file whose lines look alike (only the line numbers differ) is joined correctly. Selecting a whole wide window with little text in it no longer stops at once with "Couldn't join the parts".
+- **Update** button: a cancelled or failed update now says so in the settings, and after a successful update the button no longer offers the same update again before SuperV restarts.
+
+### Changed
+- **Smaller program:** the emoji, kaomoji and symbol list is stored compressed and unpacked when the emoji panel first opens, so SuperV is about 28% smaller (277 KB instead of 383 KB). Installing from source now also strips the program, as the packages already do.
+
 ## [2.2.0] - 2026-12-13
 
 Scrolling screenshots: capture a whole long page, chat or document as one tall picture.
@@ -132,6 +147,7 @@ First public release.
 
 The emoji panel as a separate app, merged into SuperV 2.0.0. Its history is in the [SuperDot repository](https://github.com/saikatnjm/superdot).
 
+[2.3.0]: https://github.com/saikatnjm/superv/releases/tag/v2.3.0
 [2.2.0]: https://github.com/saikatnjm/superv/releases/tag/v2.2.0
 [2.1.0]: https://github.com/saikatnjm/superv/releases/tag/v2.1.0
 [2.0.0]: https://github.com/saikatnjm/superv/releases/tag/v2.0.0

@@ -53,6 +53,9 @@ static struct {
     gboolean setup_done, emoji_panel;
     gboolean feat[4];                  /* plain paste, colour picker, text from screen, screenshot: off until turned on */
     gboolean tip_seen, emoji_asked;    /* the "more features" tip was answered; "turn on emoji?" was declined */
+    gboolean check_updates;            /* once a day, ask GitHub for the latest version number: off until turned on */
+    gint64 update_checked;             /* when that last happened (seconds) */
+    char *update_told;                 /* the newer version a toast already told you about */
     char *paste_keys, *hotkey, *theme, *palette;
 } cfg;
 
@@ -171,6 +174,9 @@ static void config_save(void) {
     for (int f = 0; f < N_FEAT; f++) g_key_file_set_boolean(k, "superv", FEAT[f].id, cfg.feat[f]);
     g_key_file_set_boolean(k, "superv", "features_tip_seen", cfg.tip_seen);
     g_key_file_set_boolean(k, "superv", "emoji_asked", cfg.emoji_asked);
+    g_key_file_set_boolean(k, "superv", "check_updates", cfg.check_updates);
+    g_key_file_set_int64(k, "superv", "update_checked", cfg.update_checked);
+    if (cfg.update_told) g_key_file_set_string(k, "superv", "update_told", cfg.update_told);
     g_key_file_set_comment(k, "superv", NULL,
         " SuperV settings. After editing run: superv --quit && superv --daemon &\n"
         " Features are off until you turn them on (the switches in the gear menu do the same):\n"
@@ -261,6 +267,11 @@ static void config_load(void) {
         for (int f = 0; f < N_FEAT; f++) KB(FEAT[f].id, cfg.feat[f]);
         KB("features_tip_seen", cfg.tip_seen);
         KB("emoji_asked", cfg.emoji_asked);
+        KB("check_updates", cfg.check_updates);
+        gint64 t = g_key_file_get_int64(k, "superv", "update_checked", &e);
+        if (!e) cfg.update_checked = t;
+        g_clear_error(&e);
+        KS("update_told", cfg.update_told);
     }
     g_key_file_unref(k);
     config_save();
@@ -1729,7 +1740,8 @@ static void helper_next(void) {
         GError *e = NULL;
         if (g_spawn_async(NULL, j->argv, NULL, G_SPAWN_SEARCH_PATH | G_SPAWN_DO_NOT_REAP_CHILD, NULL, NULL, &j->pid, &e)) {
             helper_job = j;
-            j->kill_src = g_timeout_add_seconds(30, helper_kill, j);
+            /* an update waits for your password and downloads: half an hour; anything else: half a minute */
+            j->kill_src = g_timeout_add_seconds(!j->argv[2] ? 30 : !strcmp(j->argv[2], "--update") ? 1800 : !strcmp(j->argv[2], "--check-update") ? 60 : 30, helper_kill, j);
             g_child_watch_add(j->pid, on_helper_exit, j);
             return;
         }
@@ -2257,6 +2269,15 @@ static gboolean ini_configured(const char *file, const char *group) {
     return done;
 }
 
+/* Set up before SuperV also freed Cinnamon applets' shortcuts (the sound applet sits on Super+Shift+S)? */
+static gboolean cinnamon_applets_unchecked(int f) {
+    if (desktop_kind() != DE_CINNAMON) return FALSE;
+    GKeyFile *k = ini("shortcuts.ini");
+    gboolean done = g_key_file_get_boolean(k, FEAT[f].id, "cinnamon_applets", NULL);
+    g_key_file_unref(k);
+    return !done;
+}
+
 static char *feat_hotkey(int f) {
     GKeyFile *k = ini("shortcuts.ini");
     char *v = g_key_file_get_string(k, FEAT[f].id, "hotkey", NULL);
@@ -2339,6 +2360,184 @@ static void feature_row(GtkWidget *box, int f) {
     gtk_box_pack_start(GTK_BOX(box), row, FALSE, FALSE, 0);
 }
 
+/* ---- updates: "Check now" asks GitHub (through superv-setup) for the latest version number, nothing else;
+ * "Update" installs it the way SuperV was installed (PPA, .deb, .rpm, Arch), your password once, and SuperV
+ * restarts into it by itself. "Check automatically" (off until turned on) checks once a day and a toast says
+ * when there's a new version; installing always waits for you. */
+#define UPDATE_GUIDE "https://saikatnjm.github.io/superv/update.html"
+static GtkWidget *upd_lbl, *upd_btn, *upd_sw;
+static char *upd_latest, *upd_msg;   /* a newer version than ours, when one is known; the last outcome */
+static gboolean upd_busy, upd_installed;   /* installed: waiting to restart into it */
+static guint upd_src;
+
+static gboolean version_newer(const char *v) {   /* "2.3.0" newer than ours? */
+    int a[3] = {0}, b[3] = {0};
+    if (!v || sscanf(v, "%d.%d.%d", &a[0], &a[1], &a[2]) < 1) return FALSE;
+    sscanf(VERSION, "%d.%d.%d", &b[0], &b[1], &b[2]);
+    for (int i = 0; i < 3; i++) if (a[i] != b[i]) return a[i] > b[i];
+    return FALSE;
+}
+
+static void open_url(const char *url) {
+    GError *e = NULL;
+    if (!gtk_show_uri_on_window(NULL, url, GDK_CURRENT_TIME, &e)) {
+        logmsg("could not open the browser: %s", e->message);
+        g_error_free(e);
+    }
+}
+
+static void update_controls(void) {
+    if (!upd_lbl) return;
+    if (!upd_latest && !upd_busy && !upd_installed) {   /* a check from before (or the toast's) may have found one */
+        GKeyFile *k = ini("update.ini");
+        char *v = g_key_file_get_string(k, "update", "latest", NULL);
+        g_key_file_unref(k);
+        if (version_newer(v)) upd_latest = v; else g_free(v);
+    }
+    char *text = upd_busy ? NULL
+               : upd_installed ? g_strdup("Updated. SuperV restarts in a moment.")
+               : upd_msg ? g_strdup(upd_msg)   /* what the last try did: cancelled, couldn't, offline */
+               : upd_latest ? g_strdup_printf("SuperV %s is out · you have %s", upd_latest, VERSION)
+               : g_strdup_printf("You have %s%s", VERSION, cfg.check_updates ? " · checks daily" : "");
+    if (text) gtk_label_set_text(GTK_LABEL(upd_lbl), text);
+    gtk_button_set_label(GTK_BUTTON(upd_btn), upd_latest ? "Update" : "Check now");
+    GtkStyleContext *sc = gtk_widget_get_style_context(upd_btn);   /* a new version: the button stands out */
+    if (upd_latest) gtk_style_context_add_class(sc, "cbh-primary"); else gtk_style_context_remove_class(sc, "cbh-primary");
+    gtk_widget_set_sensitive(upd_btn, !upd_busy && !upd_installed);
+    syncing = TRUE;
+    gtk_switch_set_active(GTK_SWITCH(upd_sw), cfg.check_updates);
+    syncing = FALSE;
+    g_free(text);
+}
+
+static void update_busy(const char *what) {
+    upd_busy = TRUE;
+    if (upd_lbl) gtk_label_set_text(GTK_LABEL(upd_lbl), what);
+    update_controls();
+}
+
+static void update_outcome(const char *msg) {
+    char *m = g_strdup(msg);   /* msg may be upd_msg itself */
+    g_free(upd_msg);
+    upd_msg = m;
+    upd_busy = FALSE;
+    update_controls();
+}
+
+static void on_update_checked(int status, gpointer quiet) {
+    reload_hotkey();
+    if (status == 0 || status == 10) cfg.update_checked = g_get_real_time() / G_USEC_PER_SEC;   /* offline: next hour */
+    g_clear_pointer(&upd_latest, g_free);
+    if (status == 10) {
+        GKeyFile *k = ini("update.ini");
+        upd_latest = g_key_file_get_string(k, "update", "latest", NULL);
+        g_key_file_unref(k);
+        if (quiet && upd_latest && g_strcmp0(cfg.update_told, upd_latest)) {   /* each new version once */
+            char *title = g_strdup_printf("SuperV %s is available", upd_latest);
+            extras_toast(title, "Open the clipboard panel (Super+V), then the gear, and click Update.");
+            g_free(title);
+            g_free(cfg.update_told);
+            cfg.update_told = g_strdup(upd_latest);
+        }
+    }
+    config_save();
+    if (sv_debug) logmsg("update check: %d (latest %s)", status, upd_latest ? upd_latest : "ours");
+    update_outcome(status == 0 || status == 10 ? NULL
+                   : quiet ? upd_msg : "Couldn't reach GitHub. Check your internet connection.");
+}
+
+static void check_for_update(gboolean quiet) {
+    if (upd_busy) return;
+    char *args[] = { "--check-update", VERSION, NULL };
+    update_busy("Checking for a newer version…");
+    sv_run_helper(args, on_update_checked, GINT_TO_POINTER(quiet));
+}
+
+static void on_updated(int status, gpointer d) {
+    if (status == 0) {   /* the package replaced our program file: SuperV restarts into it on its own */
+        char *t = g_strdup_printf("SuperV %s is installed", upd_latest ? upd_latest : "");
+        extras_toast(t, "SuperV restarts into the new version in a moment.");
+        g_free(t);
+        g_clear_pointer(&upd_latest, g_free);
+        upd_installed = TRUE;   /* update.ini still names it: don't offer it again before the restart */
+        update_outcome(NULL);
+    } else if (status == 4) {
+        open_url(UPDATE_GUIDE "#source");
+        update_outcome("Installed from source: update with git pull && ./install.sh");
+    } else if (status == 5) {
+        update_outcome("Update cancelled.");
+    } else {
+        extras_toast("Couldn't update SuperV", "The update guide on SuperV's website shows how to do it by hand.");
+        update_outcome("Couldn't update. See the update guide on SuperV's website.");
+    }
+}
+
+static void on_upd_btn(GtkButton *b, gpointer d) {
+    if (!upd_latest) { check_for_update(FALSE); return; }
+    char *args[] = { "--update", NULL };
+    update_busy("Updating… enter your password if asked");
+    sv_run_helper(args, on_updated, NULL);
+}
+
+static gboolean auto_update_check(gpointer d) {   /* hourly while the switch is on; GitHub is asked once a day */
+    gint64 now = g_get_real_time() / G_USEC_PER_SEC;   /* or the clock went back */
+    if (cfg.check_updates && (now - cfg.update_checked >= 24 * 3600 || now < cfg.update_checked))
+        check_for_update(TRUE);
+    return G_SOURCE_CONTINUE;
+}
+
+static gboolean auto_update_check_once(gpointer d) {   /* a little after login */
+    auto_update_check(d);
+    return G_SOURCE_REMOVE;
+}
+
+static void auto_update_start(gboolean on) {
+    if (on && !upd_src) {
+        upd_src = g_timeout_add_seconds(3600, auto_update_check, NULL);
+        g_timeout_add_seconds(90, auto_update_check_once, NULL);
+    } else if (!on && upd_src) {
+        g_source_remove(upd_src);
+        upd_src = 0;
+    }
+}
+
+static gboolean on_upd_switch(GtkSwitch *s, gboolean state, gpointer d) {
+    if (syncing || cfg.check_updates == state) return FALSE;
+    reload_hotkey();
+    cfg.check_updates = state;
+    config_save();
+    auto_update_start(state);
+    if (state) check_for_update(FALSE);   /* and right now, so you see it work */
+    update_controls();
+    return FALSE;
+}
+
+static void update_rows(GtkWidget *box) {
+    GtkWidget *sec = gtk_label_new("Updates");
+    gtk_label_set_xalign(GTK_LABEL(sec), 0);
+    add_class(sec, "cbh-section");
+    gtk_box_pack_start(GTK_BOX(box), sec, FALSE, FALSE, 0);
+    GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 16);
+    upd_lbl = gtk_label_new("");
+    gtk_label_set_xalign(GTK_LABEL(upd_lbl), 0);
+    gtk_label_set_line_wrap(GTK_LABEL(upd_lbl), TRUE);
+    gtk_label_set_max_width_chars(GTK_LABEL(upd_lbl), 26);
+    upd_btn = gtk_button_new_with_label("Check now");
+    gtk_widget_set_valign(upd_btn, GTK_ALIGN_CENTER);
+    gtk_widget_set_tooltip_text(upd_btn, "Asks GitHub for the number of the latest SuperV version (nothing else "
+                                         "is sent). When there's a newer one, Update installs it.");
+    g_signal_connect(upd_btn, "clicked", G_CALLBACK(on_upd_btn), NULL);
+    gtk_box_pack_start(GTK_BOX(row), upd_lbl, TRUE, TRUE, 0);
+    gtk_box_pack_start(GTK_BOX(row), upd_btn, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), row, FALSE, FALSE, 0);
+    upd_sw = gtk_switch_new();
+    g_signal_connect(upd_sw, "state-set", G_CALLBACK(on_upd_switch), NULL);
+    gtk_widget_set_tooltip_text(settings_row(box, "Check automatically", upd_sw),
+                                "Once a day, SuperV asks GitHub for the latest version number and tells you when "
+                                "there's a new one. Installing always waits for you.");
+    update_controls();
+}
+
 /* ---- the emoji panel (emoji.c): started only while it is turned on */
 static void update_emoji_controls(void) {
     if (!emoji_sw) return;
@@ -2409,6 +2608,8 @@ static void on_settings_show(GtkWidget *pop, gpointer scroll) {
     reload_hotkey();
     sync_hotkey_from_desktop();
     sync_settings();
+    if (!upd_busy) g_clear_pointer(&upd_msg, g_free);   /* last time's "cancelled" is old news */
+    update_controls();
     int h = gtk_widget_get_allocated_height(win) - 90;   /* room below the header */
     gtk_scrolled_window_set_max_content_height(GTK_SCROLLED_WINDOW(scroll), MAX(h, 160));
 }
@@ -2481,6 +2682,7 @@ static GtkWidget *settings_button(void) {
     gtk_widget_set_tooltip_text(settings_row(box, "Colour", palette_control()),
                                 "The colour of every SuperV window: clipboard, emoji, colour picker, screenshots.");
     settings_row(box, "Text size", size_control());
+    update_rows(box);
 
     GtkWidget *actions = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_box_set_homogeneous(GTK_BOX(actions), TRUE);
@@ -2748,9 +2950,11 @@ static gboolean start_features(gpointer d) {
         char *args[] = { "--feature", "emoji", "--remove-hotkeys", NULL };
         sv_run_helper(args, NULL, NULL);
     }
+    auto_update_start(cfg.check_updates);
     for (int f = 0; f < N_FEAT; f++) {
         gboolean reg = ini_configured("shortcuts.ini", FEAT[f].id);
-        if (cfg.feat[f] && (!reg || !sv_shortcut_bound(FEAT[f].slug, FEAT[f].name))) feat_shortcut(f, TRUE);
+        if (cfg.feat[f] && (!reg || cinnamon_applets_unchecked(f) || !sv_shortcut_bound(FEAT[f].slug, FEAT[f].name)))
+            feat_shortcut(f, TRUE);
         else if (!cfg.feat[f] && reg) feat_shortcut(f, FALSE);
     }
     return G_SOURCE_REMOVE;

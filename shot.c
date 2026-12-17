@@ -1156,6 +1156,7 @@ struct Scroll {
     gboolean waiting, stopping;    /* a picture is being taken; Stop was pressed meanwhile */
     gboolean have_ref;             /* a fresh picture taken before the first turn, with the pointer already there */
     gboolean retried;              /* this part didn't line up once already: looked again */
+    int still;                     /* X11: pictures in a row with nothing moving */
     int dumps, protect;            /* protect: rows of the first part with your drawing on them */
     GtkWidget *bar, *label;
     char *test_out;
@@ -1210,14 +1211,23 @@ static void row_blocks(const guchar *a, const guchar *b, const int *cols, int n,
     }
 }
 
-static gboolean row_stayed(const guchar *a, const guchar *b, const int *cols, int n, int need) {   /* need of 8 alike */
-    int nb = MIN(8, n), ok = 0;
+/* need of 8 alike. Blocks blank in both (the empty right side of a text file) don't count: else a line of text
+ * that moved would look as if it stayed put, because most of its row is blank. */
+static gboolean row_stayed(const guchar *a, const guchar *b, const int *cols, int n, int need) {
+    int nb = MIN(8, n), ok = 0, seen = 0;
     for (int k = 0; k < nb; k++) {
-        int i0 = k * n / nb, i1 = (k + 1) * n / nb, d = 0;
-        for (int i = i0; i < i1; i++) d += abs(a[cols[i]] - b[cols[i]]);
-        ok += d <= (i1 - i0) * 6;
+        int i0 = k * n / nb, i1 = (k + 1) * n / nb, d = 0, alo = 255, ahi = 0, blo = 255, bhi = 0;
+        for (int i = i0; i < i1; i++) {
+            int x = a[cols[i]], y = b[cols[i]];
+            d += abs(x - y);
+            alo = MIN(alo, x); ahi = MAX(ahi, x); blo = MIN(blo, y); bhi = MAX(bhi, y);
+        }
+        gboolean alike = d <= (i1 - i0) * 6;
+        if (alike && ahi - alo < 16 && bhi - blo < 16) continue;
+        seen++;
+        ok += alike;
     }
-    return ok * 8 >= nb * need;
+    return !seen || ok * 8 >= seen * need;
 }
 
 static gboolean row_busy(const guchar *a, const int *cols, int n) {   /* not one flat colour: worth lining up */
@@ -1232,13 +1242,26 @@ static gboolean row_busy(const guchar *a, const int *cols, int n) {   /* not one
  * change (a sidebar that doesn't scroll) are left out. Of the shifts that line up, the one closest to what the
  * wheel should have done wins, so a list of look-alike rows doesn't fool it. */
 static int find_shift(const guchar *P, const guchar *C, int W, int H, int expect, int *top, int *bot) {
-    int x0 = W / 50 + 2, x1 = W - W / 33 - 16;
+    int x0 = 2, x1 = W - W / 33 - 16;
     if (x1 - x0 < 16) { x0 = 0; x1 = W; }
-    int S = MIN(160, x1 - x0);
+    /* The columns to compare: up to 160 of those where the two pictures differ, which is where the page's content
+     * is (in a text file the line numbers at the very left may be all that tells its lines apart), not blank
+     * paper. Too few: spread over the width. */
+    guchar *moved = g_malloc0(x1 - x0);
+    int *xs = g_new(int, x1 - x0), nx = 0;
+    for (int y = 0; y < H; y += 2)
+        for (int x = x0; x < x1; x++) {
+            const guchar *a = P + ((gsize)y * W + x) * 3, *c = C + ((gsize)y * W + x) * 3;
+            if (!moved[x - x0] && abs(a[0] - c[0]) + abs(a[1] - c[1]) + abs(a[2] - c[2]) > 24) moved[x - x0] = 1;
+        }
+    for (int x = x0; x < x1; x++) if (moved[x - x0]) xs[nx++] = x;
+    if (nx < 16) { nx = 0; for (int x = x0; x < x1; x++) xs[nx++] = x; }
+    g_free(moved);
+    int S = MIN(160, nx);
     guchar *gp = g_malloc((gsize)S * H), *gc = g_malloc((gsize)S * H);
     for (int y = 0; y < H; y++)
         for (int k = 0; k < S; k++) {
-            int x = x0 + (int)((gint64)k * (x1 - x0) / S);
+            int x = xs[(gint64)k * nx / S];
             const guchar *a = P + ((gsize)y * W + x) * 3, *b = C + ((gsize)y * W + x) * 3;
             gp[y * S + k] = (a[0] * 77 + a[1] * 150 + a[2] * 29) >> 8;
             gc[y * S + k] = (b[0] * 77 + b[1] * 150 + b[2] * 29) >> 8;
@@ -1271,7 +1294,7 @@ static int find_shift(const guchar *P, const guchar *C, int W, int H, int expect
     for (int y = lo; y < hi; y++) nbusy += bc[y];
     for (int y = lo, i = 0; y < hi && ns < 64; y++)
         if (bc[y] && i++ % MAX(1, nbusy / 64) == 0) samp[ns++] = y;
-    double *score = g_new(double, hc), top_score = 0;
+    double *score = g_new(double, hc), *q = g_new(double, hc), top_score = 0;
     for (int d = 1; d < hc; d++) {
         score[d] = -1;
         if (hc - d < minov) continue;
@@ -1283,17 +1306,22 @@ static int find_shift(const guchar *P, const guchar *C, int W, int H, int expect
             if (bc[y] || bp[y + d]) row_blocks(gc + y * S, gp + (y + d) * S, cols, na, &ok, &bad);
         if (ok < 24 || ok * 10 < (ok + bad) * 3) continue;   /* at least 30% alike */
         score[d] = (double)ok * ok / (ok + bad);              /* how much lines up, and how well */
+        q[d] = (double)ok / (ok + bad);                        /* how well */
         top_score = MAX(top_score, score[d]);
     }
+    /* Of the shifts with enough overlap to be sure of, the one that lines up best. Lines that look alike (a list,
+     * a text file) line up almost as well at the wrong shift, and a smaller shift overlaps more, so overlap alone
+     * would pick wrong. Shifts that line up as well as each other: the one closest to what the wheel should do. */
     for (int d = 1; d < hc && top_score > 0; d++) {
-        if (score[d] < top_score * 0.9) continue;
-        if (best < 0) best = d;
+        if (score[d] < top_score * 0.5) continue;
+        if (best < 0 || q[d] > q[best] + 0.02) best = d;
+        else if (q[d] < q[best] - 0.02) continue;
         else if (expect > 0 && abs(d - expect) < abs(best - expect)) best = d;
         else if (expect <= 0 && score[d] > score[best]) best = d;
     }
-    g_free(score); g_free(bp); g_free(bc);
+    g_free(score); g_free(q); g_free(bp); g_free(bc);
 out:
-    g_free(cols); g_free(gp); g_free(gc);
+    g_free(cols); g_free(gp); g_free(gc); g_free(xs);
     return best;
 }
 
@@ -1378,7 +1406,8 @@ static void scroll_frame(guchar *f) {   /* a new picture of the area: line it up
         return;
     }
     int top, bot, expect = s->per_notch > 0 ? (int)lround(s->per_notch * s->notches) : 0;
-    int d = find_shift(s->prev, f, s->W, s->H, expect, &top, &bot);
+    /* nothing but a blinking cursor changed: it didn't move (the end, or it doesn't scroll) */
+    int d = frames_close(s->prev, f, s->W, s->H) ? (top = bot = 0) : find_shift(s->prev, f, s->W, s->H, expect, &top, &bot);
     logmsg("scroll: %d notch%s, moved %d rows (expected %d), top %d, bottom %d",
                          s->notches, s->notches == 1 ? "" : "es", d, expect, top, bot);
     if (d < 0 && !s->retried) {   /* maybe caught mid-change (a slideshow, an image fading in): look once more */
@@ -1415,7 +1444,8 @@ static void scroll_frame(guchar *f) {   /* a new picture of the area: line it up
     s->rows = at + add;
     s->per_notch = (double)d / s->notches;
     /* half the area a step; on Wayland, where each step is a GNOME screenshot, 70%: fewer, bigger steps */
-    s->notches = CLAMP((int)((s->H - top - bot) * (sv_wayland ? 0.7 : 0.5) / s->per_notch), 1, 25);
+    /* at most about twice the last step: one move measured too small mustn't send the page far past the area */
+    s->notches = CLAMP((int)((s->H - top - bot) * (sv_wayland ? 0.7 : 0.5) / s->per_notch), 1, MIN(25, s->notches * 2 + 1));
     s->parts++;
     g_free(s->prev);
     s->prev = f;
@@ -1436,11 +1466,12 @@ static void scroll_got(GdkPixbuf *pb, gpointer d) {
     if (!f) { scroll_end("Couldn't read the screen", sc->parts ? "Here's what was captured." : NULL); return; }
     /* Not moved yet? A browser may take a moment to start scrolling: look again before calling it the end. */
     gboolean unmoved = sc->have_ref && frames_close(sc->prev, f, sc->W, sc->H);
-    if (!sv_wayland) {   /* wait for the page to stop moving (smooth scrolling): two pictures alike in a row */
-        gboolean still = sc->settle && frames_close(sc->settle, f, sc->W, sc->H);
+    if (!sv_wayland) {   /* wait for the page to stop moving (smooth scrolling): still for about 200 ms, since
+                          * on a slow computer an app's scroll animation can pause 80 ms between its frames */
+        sc->still = sc->settle && frames_close(sc->settle, f, sc->W, sc->H) ? sc->still + 1 : 0;
         g_free(sc->settle);
         sc->settle = NULL;
-        if ((!still || unmoved) && ++sc->tries < 12) {
+        if (++sc->tries < 30 && (sc->still < 3 || (unmoved && sc->tries < 14))) {
             sc->settle = f;
             sc->src = g_timeout_add(60, scroll_capture, NULL);
             return;
@@ -1471,7 +1502,7 @@ static gboolean scroll_step(gpointer d) {
     }
     if (!sc->parts) sv_pointer_move(sc->cx, sc->cy);   /* again: the first may have come before the pointer was ready */
     if (sc->have_ref) sv_scroll(sc->notches);
-    sc->tries = 0;
+    sc->tries = sc->still = 0;
     sc->src = g_timeout_add(sv_wayland ? (sc->have_ref ? 450 : 250) : 90, scroll_capture, NULL);
     return G_SOURCE_REMOVE;
 }

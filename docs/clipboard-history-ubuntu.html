@@ -52,7 +52,7 @@
         {"@type": "Question", "name": "How do I get Win+V on Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "Install a clipboard manager that listens for Super+V. SuperV does this out of the box: add the PPA, install it, open it once, and Super+V shows your last 25 copies. On Ubuntu that key normally opens the notification list, and SuperV moves it out of the way and gives it back if you uninstall."}},
         {"@type": "Question", "name": "Is there a clipboard history extension for Ubuntu GNOME?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Clipboard Indicator and Pano are GNOME Shell extensions. Extensions are tied to a GNOME version, so open the extension page and check that it lists the GNOME version your Ubuntu uses (42 on 22.04, 46 on 24.04, 50 on 26.04)."}},
         {"@type": "Question", "name": "Which clipboard manager works on Wayland in Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "SuperV is built for it: Ubuntu's default GNOME Wayland session is fully supported, including copying from and pasting into native Wayland apps. GNOME Shell extensions also run inside the Wayland session. For other apps, check their Wayland notes before you commit to one."}},
-        {"@type": "Question", "name": "Does SuperV send my clipboard anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. SuperV never uses the network: no telemetry, no analytics, no update checks. History is stored in a folder only your user can read, and unpinned items are wiped on reboot."}}
+        {"@type": "Question", "name": "Does SuperV send my clipboard anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. SuperV never sends your clipboard anywhere: no telemetry, no analytics. It only goes online when you ask it to check for updates. History is stored in a folder only your user can read, and unpinned items are wiped on reboot."}}
       ]
     }
   ]
@@ -181,7 +181,7 @@
       <img src="screenshot-menu.png" alt="SuperV clipboard panel with the three-dot menu open showing Delete, Pin and Clear all" width="382" height="622" loading="lazy">
       <figcaption>The ⋯ menu on each item: Delete, Pin, Clear all.</figcaption>
     </figure>
-    <p>It is also small. SuperV is a single C program, about 360 KB, and it uses about 5.5 MB of memory with only the clipboard on. It never touches the network. The full list is on the <a href="./#features">features section</a> of the home page.</p>
+    <p>It is also small. SuperV is a single C program, about 280 KB, and it uses about 5.5 MB of memory with only the clipboard on. It never sends your clipboard anywhere. The full list is on the <a href="./#features">features section</a> of the home page.</p>
     <p>Only the clipboard is on after you install. The emoji panel, screenshots and other shortcuts are off until you turn them on in the settings. If you later want emoji too, see the <a href="emoji-keyboard-linux.html">emoji keyboard guide</a>. Coming from Mint? The <a href="clipboard-history-linux-mint.html">Linux Mint clipboard guide</a> covers that desktop.</p>
 
     <h2 id="wayland">Clipboard manager on Wayland</h2>
@@ -210,7 +210,7 @@
     <details><summary>How do I get Win+V on Ubuntu?</summary><div class="faq-a"><p>Install a clipboard manager that listens for <kbd>Super</kbd>+<kbd>V</kbd>. SuperV does this out of the box: add the PPA, install it, open it once, and <kbd>Super</kbd>+<kbd>V</kbd> shows your last 25 copies. On Ubuntu that key normally opens the notification list, and SuperV moves it out of the way and gives it back if you uninstall.</p></div></details>
     <details><summary>Is there a clipboard history extension for Ubuntu GNOME?</summary><div class="faq-a"><p>Yes. Clipboard Indicator and Pano are GNOME Shell extensions. Extensions are tied to a GNOME version, so open the extension page and check that it lists the GNOME version your Ubuntu uses (42 on 22.04, 46 on 24.04, 50 on 26.04).</p></div></details>
     <details><summary>Which clipboard manager works on Wayland in Ubuntu?</summary><div class="faq-a"><p>SuperV is built for it: Ubuntu's default GNOME Wayland session is fully supported, including copying from and pasting into native Wayland apps. GNOME Shell extensions also run inside the Wayland session. For other apps, check their Wayland notes before you commit to one.</p></div></details>
-    <details><summary>Does SuperV send my clipboard anywhere?</summary><div class="faq-a"><p>No. SuperV never uses the network: no telemetry, no analytics, no update checks. History is stored in a folder only your user can read, and unpinned items are wiped on reboot.</p></div></details>
+    <details><summary>Does SuperV send my clipboard anywhere?</summary><div class="faq-a"><p>No. SuperV never sends your clipboard anywhere: no telemetry, no analytics. It only goes online when you ask it to check for updates. History is stored in a folder only your user can read, and unpinned items are wiped on reboot.</p></div></details>
 
     <h2 id="more">More guides</h2>
     <ul class="related">

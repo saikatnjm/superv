@@ -46,7 +46,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Does SuperV check for updates by itself?", "acceptedAnswer": { "@type": "Answer", "text": "No. SuperV never connects to the internet: no update checks, no telemetry. On Ubuntu and Linux Mint, the PPA brings updates through your normal system updates. On other systems, watch the GitHub repository's releases to hear about new versions." } },
+        { "@type": "Question", "name": "Does SuperV check for updates by itself?", "acceptedAnswer": { "@type": "Answer", "text": "Only if you turn it on. From version 2.3, SuperV's settings have Check now and, off until you turn it on, Check automatically: once a day it asks GitHub for the latest version number and shows a note when there's a new one. Nothing else is sent, and installing always waits for you. On Ubuntu and Linux Mint, the PPA also brings updates through your normal system updates." } },
         { "@type": "Question", "name": "Will updating delete my clipboard history?", "acceptedAnswer": { "@type": "Answer", "text": "No. History, pinned items, settings and the features you turned on all stay. SuperV even keeps what is on your clipboard while it restarts into the new version." } },
         { "@type": "Question", "name": "Do I need to log out or restart after updating?", "acceptedAnswer": { "@type": "Answer", "text": "No. SuperV sees that its program file was replaced and restarts itself into the new version as soon as its panel is closed. Only updates from version 1.1.2 or older need superv --quit and opening SuperV once." } },
         { "@type": "Question", "name": "I installed the .deb. Can I switch to the PPA?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Run sudo add-apt-repository ppa:saikatnjm/superv and sudo apt install superv. The PPA package replaces the one you installed, keeps your history, and from then on updates arrive with your system updates." } },
@@ -88,6 +88,7 @@
 
     <nav class="toc" aria-label="On this page"><b>On this page</b>
       <ol>
+        <li><a href="#in-app">From inside SuperV</a></li>
         <li><a href="#which">Which way did you install it?</a></li>
         <li><a href="#version">Check your version</a></li>
         <li><a href="#ppa">Ubuntu and Linux Mint (PPA)</a></li>
@@ -101,6 +102,11 @@
         <li><a href="#faq">Questions</a></li>
       </ol>
     </nav>
+
+    <h2 id="in-app">The easy way: from inside SuperV (2.3 and later)</h2>
+    <p>Press <kbd>Super</kbd>+<kbd>V</kbd>, click the gear, and scroll to <b>Updates</b>. <b>Check now</b> looks for a newer version. When there is one, <b>Update</b> installs it the same way you installed SuperV (PPA, .deb, .rpm or Arch) and asks for your password once; SuperV then restarts into the new version by itself. Installed from source? It opens <a href="#source">the source steps</a> instead.</p>
+    <p>Turn on <b>Check automatically</b> to hear about new versions once a day. It's off until you turn it on, and it only asks GitHub for the latest version number.</p>
+    <p>On an older version, or prefer the terminal? Follow the steps for the way you installed it, below.</p>
 
     <h2 id="which">Which way did you install it?</h2>
     <p>Not sure? Run this in a terminal. It tells you where your copy of SuperV came from:</p>
@@ -122,7 +128,7 @@
     </div>
 
     <h2 id="version">Check your version</h2>
-    <p>Press <kbd>Super</kbd>+<kbd>V</kbd>. The version is at the bottom of the panel, next to <b>GitHub ↗</b> (for example <code class="inl">v2.2.0</code>). Or in a terminal:</p>
+    <p>Press <kbd>Super</kbd>+<kbd>V</kbd>. The version is at the bottom of the panel, next to <b>GitHub ↗</b> (for example <code class="inl">v2.3.0</code>). Or in a terminal:</p>
     <div class="term">
       <div class="term-bar"><i></i><i></i><i></i><button class="copy" data-copy="superv --version">copy</button></div>
       <pre><span class="p">$ </span>superv --version</pre>
@@ -247,7 +253,7 @@
     </section>
 
     <h2 id="faq">Questions</h2>
-    <details><summary>Does SuperV check for updates by itself?</summary><div class="faq-a"><p>No. SuperV never connects to the internet: no update checks, no telemetry. On Ubuntu and Linux Mint, the PPA brings updates through your normal system updates. On other systems, click <b>Watch → Custom → Releases</b> on the <a href="https://github.com/saikatnjm/superv">GitHub repository</a> to hear about new versions.</p></div></details>
+    <details><summary>Does SuperV check for updates by itself?</summary><div class="faq-a"><p>Only if you turn it on. From version 2.3, SuperV's settings have <b>Check now</b> and <b>Check automatically</b> (off until you turn it on): once a day it asks GitHub for the latest version number and shows a note when there's a new one. Nothing else is sent, and installing always waits for you. On Ubuntu and Linux Mint, the PPA also brings updates through your normal system updates. You can also click <b>Watch → Custom → Releases</b> on the <a href="https://github.com/saikatnjm/superv">GitHub repository</a>.</p></div></details>
     <details><summary>Will updating delete my clipboard history?</summary><div class="faq-a"><p>No. History, pinned items, settings and the features you turned on all stay. SuperV even keeps what is on your clipboard while it restarts into the new version.</p></div></details>
     <details><summary>Do I need to log out or restart after updating?</summary><div class="faq-a"><p>No. SuperV sees that its program file was replaced and restarts itself into the new version as soon as its panel is closed. Only updates from version 1.1.2 or older need <code class="inl">superv --quit</code> and opening SuperV once.</p></div></details>
     <details><summary>I installed the .deb. Can I switch to the PPA?</summary><div class="faq-a"><p>Yes. Run <code class="inl">sudo add-apt-repository ppa:saikatnjm/superv</code> and <code class="inl">sudo apt install superv</code>. The PPA package replaces the one you installed, keeps your history, and from then on updates arrive with your system updates.</p></div></details>

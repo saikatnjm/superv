@@ -31,8 +31,8 @@
       <li>Works on GNOME, KDE Plasma, Cinnamon, MATE and Xfce, on Wayland and X11</li>
     </ul>
     <p>
-      Private by default: SuperV never connects to the internet, keeps your history only on your
-      computer, and skips copies marked as passwords. It is one small C program (about 360 KB, emoji included).
+      Private by default: SuperV only goes online when you ask it to check for updates, keeps your history only on your
+      computer, and skips copies marked as passwords. It is one small C program (about 280 KB, emoji included).
       SuperV replaces SuperDot, the emoji panel that is now part of it.
     </p>
   </description>
@@ -103,6 +103,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.0" date="2026-12-17">
+      <description>
+        <p>Check for updates from SuperV's settings: Check now finds a newer version and Update installs it the way SuperV was installed. Check automatically (off by default) looks once a day.</p>
+        <p>On Linux Mint, Super+Shift+S and Super+Shift+C no longer open the sound applet's menu or clear notifications instead of SuperV's screenshot tool and colour picker.</p>
+      </description>
+    </release>
     <release version="2.2.0" date="2026-12-13">
       <description>
         <p>Scrolling screenshots: in the screenshot tool (Super+Shift+S), select the part of a window that scrolls and press S. SuperV scrolls it for you and joins the parts into one tall picture to copy, save or copy the text from. Works on X11 and on GNOME.</p>

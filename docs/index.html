@@ -42,7 +42,7 @@
       "description": "Windows-style Win+V clipboard history and Win+. emoji panel for Linux: Ubuntu, Linux Mint, Debian, Fedora, Arch, openSUSE and more. Press Super+V to paste any of your last 25 copies, Super+. for emoji, kaomoji and symbols.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Linux: Ubuntu 22.04+, Linux Mint 21+, Debian 12+, Fedora, Arch, Manjaro, openSUSE (GNOME, Cinnamon, MATE, Xfce, KDE Plasma; Wayland and X11)",
-      "softwareVersion": "2.2.0",
+      "softwareVersion": "2.3.0",
       "fileSize": "130 KB",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://saikatnjm.github.io/superv/",
@@ -82,11 +82,11 @@
         { "@type": "Question", "name": "Can I use a different shortcut than Super+V?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open the panel, click the gear icon, choose Shortcut and press a combination with Super or Ctrl+Alt, such as Ctrl+Alt+V. A green tick confirms it is saved; combinations apps need, like Ctrl+V, are refused with the reason shown." } },
         { "@type": "Question", "name": "How much memory does SuperV use?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SuperV is one small C program (about 360 KB with every emoji built in). As installed it uses about 5.5 MB of private memory, because only the clipboard is on; about 7 MB with the emoji panel turned on (11 MB once you have opened it). It uses no CPU while idle." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "SuperV is one small C program (about 280 KB with every emoji built in). As installed it uses about 5.5 MB of private memory, because only the clipboard is on; about 7 MB with the emoji panel turned on (11 MB once you have opened it). It uses no CPU while idle." } },
         { "@type": "Question", "name": "Is there a Win+. emoji panel for Linux?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. SuperV 2 includes it: press Super+. in any app, type to search emoji, kaomoji and symbols, and the one you pick is typed where you were writing. It is off at first: turn it on in SuperV's settings, or click the smiley in the clipboard panel." } },
         { "@type": "Question", "name": "Where is my clipboard history stored?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Only on your computer, in ~/.local/share/superv, readable by you alone. SuperV never connects to the internet. Unpinned items are removed on reboot, and passwords copied from password managers are never saved." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Only on your computer, in ~/.local/share/superv, readable by you alone. SuperV never sends it anywhere: it only goes online when you ask it to check for updates. Unpinned items are removed on reboot, and passwords copied from password managers are never saved." } },
         { "@type": "Question", "name": "Does SuperV work on Fedora, Arch or KDE Plasma?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. There are packages for Fedora and openSUSE (.rpm) and Arch, Manjaro and EndeavourOS (PKGBUILD), and an install script for any other distro. GNOME, Cinnamon, MATE and Xfce are fully supported; KDE Plasma support is experimental; on Sway, Hyprland, i3 and COSMIC you add the shortcut line SuperV prints." } },
         { "@type": "Question", "name": "How do I update SuperV?",
@@ -313,7 +313,7 @@
         <a class="btn primary" href="https://github.com/saikatnjm/superv/releases/latest/download/superv_amd64.deb">Download for Ubuntu / Mint (.deb)</a>
         <a class="btn ghost" href="#install">Fedora, Arch &amp; others</a>
       </div>
-      <p class="meta-line"><a href="versions.html">Version 2.2.0</a> · Ubuntu · Mint · Debian · Fedora · Arch · openSUSE · Wayland &amp; X11 · MIT license</p>
+      <p class="meta-line"><a href="versions.html">Version 2.3.0</a> · Ubuntu · Mint · Debian · Fedora · Arch · openSUSE · Wayland &amp; X11 · MIT license</p>
     </div>
     <div class="shots">
       <img class="shot-dark" src="screenshot-dark.png" width="382" height="622" fetchpriority="high"
@@ -632,7 +632,7 @@
     <details><summary>Where is my clipboard history stored?</summary>
       <div class="answer">
         <p>Only on your computer, in <code class="inl">~/.local/share/superv/</code>, readable by you alone.</p>
-        <p>SuperV never connects to the internet: no telemetry, no analytics, no update checks. Unpinned items are removed on reboot, and passwords copied from password managers are never saved.</p>
+        <p>SuperV never sends it anywhere: no telemetry, no analytics. It only goes online when you ask it to check for updates (off until you turn it on). Unpinned items are removed on reboot, and passwords copied from password managers are never saved.</p>
       </div></details>
     <details><summary>How do I update SuperV?</summary>
       <div class="answer">
