@@ -53,7 +53,9 @@ static void logmsg(const char *fmt, ...) {
 
 /* ------------------------------------------------------------------ data */
 
-/* The data is used in place (no copy): items keep 4-byte offsets into EMOJI_DATA. */
+/* The data ships zlib-compressed (about 44 KB instead of 148 KB in the binary) and is inflated once, when the
+ * panel is first opened. Items keep 4-byte offsets into it. */
+static char *EMOJI_DATA;
 typedef struct {
     guint32 text, tone, name, kw;   /* tone: text with \x01 where the skin tone goes; 0 = no skin tones */
     guint8 tab, group, ok;          /* ok: 0 = not checked yet, 1 = the font draws it, 2 = it can't */
@@ -71,6 +73,11 @@ static int n_groups[N_TABS];
 static int tab_of(char c) { return c == 'e' ? TAB_EMOJI : c == 'k' ? TAB_KAOMOJI : c == 's' ? TAB_SYMBOLS : -1; }
 
 static void load_data(void) {
+    EMOJI_DATA = g_malloc0(EMOJI_DATA_LEN + 1);
+    GConverter *z = G_CONVERTER(g_zlib_decompressor_new(G_ZLIB_COMPRESSOR_FORMAT_ZLIB));
+    gsize used, got;
+    g_converter_convert(z, EMOJI_ZDATA, EMOJI_ZDATA_LEN, EMOJI_DATA, EMOJI_DATA_LEN, G_CONVERTER_INPUT_AT_END, &used, &got, NULL);
+    g_object_unref(z);
     int cap = 0;
     for (int i = 0; i < EMOJI_DATA_LEN; i++) cap += EMOJI_DATA[i] == 0;
     items = g_new0(Item, cap / 5 + 1);

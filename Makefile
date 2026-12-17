@@ -14,7 +14,7 @@ CC         ?= gcc
 # small on disk: no unwind tables (plain C, nothing unwinds), direct calls instead of PLT stubs, unused code dropped
 CFLAGS     ?= -Os -fno-asynchronous-unwind-tables -fno-plt -ffunction-sections -fdata-sections \
               -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers
-LDFLAGS    ?= -Wl,--gc-sections
+LDFLAGS    ?= -Wl,--gc-sections -s
 PKGS        = gtk+-3.0 x11
 PREFIX     ?= /usr/local
 BINDIR     ?= $(PREFIX)/bin

@@ -159,13 +159,13 @@
     <p>Here is how the usual options differ. I have only listed what I could check.</p>
     <div class="table-wrap">
     <table>
-      <thead><tr><th>Tool</th><th>Shortcut</th><th>Markup</th><th>On GNOME Wayland</th></tr></thead>
+      <thead><tr><th>Tool</th><th>Shortcut</th><th>Markup</th><th>Scrolling (whole page)</th><th>On GNOME Wayland</th></tr></thead>
       <tbody>
-        <tr><td>GNOME screenshot UI (Ubuntu)</td><td><kbd>Print</kbd></td><td>Capture only; use another app to mark up</td><td>Built in</td></tr>
-        <tr><td>KDE Spectacle</td><td>KDE's own key</td><td>Built-in annotation</td><td>For KDE</td></tr>
-        <tr><td>Flameshot</td><td>You set one</td><td>Yes</td><td>Often needs portal permission or a custom shortcut</td></tr>
-        <tr><td>Ksnip</td><td>You set one</td><td>Yes</td><td>Global hotkeys do not work on Wayland, per its project page</td></tr>
-        <tr><td>SuperV</td><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Pen, line, arrow, box, circle, marker, text, pixelate, numbers</td><td>Uses GNOME's instant screenshot, no dialog</td></tr>
+        <tr><td>GNOME screenshot UI (Ubuntu)</td><td><kbd>Print</kbd></td><td>Capture only; use another app to mark up</td><td>No</td><td>Built in</td></tr>
+        <tr><td>KDE Spectacle</td><td>KDE's own key</td><td>Built-in annotation</td><td>No (requested)</td><td>For KDE</td></tr>
+        <tr><td>Flameshot</td><td>You set one</td><td>Yes</td><td>Not in its feature list</td><td>Often needs portal permission or a custom shortcut</td></tr>
+        <tr><td>Ksnip</td><td>You set one</td><td>Yes</td><td>No</td><td>Global hotkeys do not work on Wayland, per its project page</td></tr>
+        <tr><td>SuperV</td><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Pen, line, arrow, box, circle, marker, text, pixelate, numbers</td><td>Yes: press <kbd>S</kbd></td><td>Uses GNOME's instant screenshot, no dialog</td></tr>
       </tbody>
     </table>
     </div>
@@ -181,6 +181,8 @@
       <li>Copy it, save it, pin it on top of everything, or copy its text.</li>
     </ol>
     <p>The keys are one letter each. <kbd>A</kbd> is arrow, <kbd>R</kbd> is rectangle, <kbd>T</kbd> is text, <kbd>B</kbd> is pixelate and <kbd>N</kbd> is numbers. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes, <kbd>Enter</kbd> copies, <kbd>Ctrl</kbd>+<kbd>S</kbd> saves, <kbd>Ctrl</kbd>+<kbd>P</kbd> pins, <kbd>Ctrl</kbd>+<kbd>A</kbd> takes the whole screen and <kbd>Esc</kbd> closes. A pinned shot stays on top of other windows, so you can keep a reference in view while you work.</p>
+    <h3 id="scrolling">Scrolling screenshots: a whole long page in one picture</h3>
+    <p>Like the full-page screenshot on a phone: select part of a web page, chat or document and press <kbd>S</kbd>. SuperV scrolls it for you, a step at a time, and joins the parts into one tall picture, with a sticky header shown only once. Press <kbd>Esc</kbd> or click <b>Stop</b> to finish early; on X11, moving the mouse stops it too. It works on X11 desktops (Linux Mint, Xfce, MATE) and on GNOME, from SuperV 2.2.</p>
     <p>The picture also lands in your clipboard history, so you can paste it again later. The panel is the one in our <a href="clipboard-history-ubuntu.html">Ubuntu clipboard history guide</a>.</p>
     <figure>
       <img src="screenshot-dark.png" alt="SuperV clipboard history panel with a chart image in the list" width="382" height="622" loading="lazy">

@@ -11,7 +11,7 @@ Ubuntu, Linux Mint, Debian, Fedora, Arch, openSUSE and more.
 ![Fedora · openSUSE](https://img.shields.io/badge/Fedora%20·%20openSUSE-.rpm-7c3aed?style=flat-square)
 ![Arch · Manjaro](https://img.shields.io/badge/Arch%20·%20Manjaro-PKGBUILD-7c3aed?style=flat-square)
 ![Wayland + X11](https://img.shields.io/badge/Wayland%20%2B%20X11-supported-a78bfa?style=flat-square)
-![Size](https://img.shields.io/badge/size-about%20360%20KB-a78bfa?style=flat-square)
+![Size](https://img.shields.io/badge/size-about%20280%20KB-a78bfa?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-a78bfa?style=flat-square)
 
 [![SuperV | AlternativeTo](https://alternativeto.net/static/badges/badge-compact-color.svg)](https://alternativeto.net/software/superv/about/?utm_source=badge&utm_medium=referral)
@@ -46,6 +46,7 @@ Linux has no clipboard history out of the box, some desktops lose the clipboard 
 | Click or <kbd>Enter</kbd> pastes into the app you were using | ✓ | ✓ |
 | Keeps the last 25 items, newest first | ✓ | ✓ |
 | Copying something again moves it to the top | ✓ | ✓ |
+| **Start typing to search** the history (<kbd>Enter</kbd> pastes the best match, <kbd>Esc</kbd> shows everything again) | ✗ | ✓ |
 | Pin items; pinned items survive restarts | ✓ | ✓ |
 | History clears on restart (except pinned) | ✓ | ✓ |
 | ⋯ menu: Delete, Pin/Unpin, Clear all | ✓ | ✓ |
@@ -158,6 +159,8 @@ cd superv
 
 Step by step for every system (PPA, .deb, .rpm, Arch, source), with fixes if something looks wrong: **[How to update SuperV](https://saikatnjm.github.io/superv/update.html)**.
 
+**From inside SuperV:** Super+V, then the gear: under **Updates**, **Check now** looks for a newer version and **Update** installs it the same way you installed SuperV (your password once). Turn on **Check automatically** to hear about new versions once a day.
+
 Installed from the PPA? Updates arrive with your normal system updates (`sudo apt update && sudo apt upgrade`). Otherwise, install the new package the same way. **SuperV notices it was updated and restarts itself into the new version** as soon as the panel is closed, keeping what's on your clipboard. (Coming from 1.1.2 or older? Run `superv --quit` and open SuperV once; from 1.2.0 on, this is automatic.)
 
 **Updating to 2.1** keeps what you already use: if the emoji panel or another feature was on, it stays on. New installs start with the clipboard only. **Had SuperDot?** The SuperV 2 package replaces it, brings its settings and recently used emoji along, and turns the emoji panel on for you.
@@ -207,7 +210,7 @@ SuperV is a single C program built on GTK 3, which Ubuntu and Mint already have 
 
 | | |
 |---|---|
-| Size | about 360 KB with every emoji, kaomoji and symbol built in (packages about 130 KB) |
+| Size | about 280 KB with every emoji, kaomoji and symbol built in (packages about 130 KB) |
 | Memory, clipboard only (how it starts) | about 5.5 MB private |
 | Memory, emoji panel on | about 7 MB private, about 11 MB once you have opened it (most of the rest is GTK and the emoji font, shared with your desktop) |
 | Colour picker, text reader, screenshot tool | nothing until you press the shortcut; freed again when you are done |
@@ -246,7 +249,7 @@ The full story, with the problems along the way, is in the blog post [I missed W
 
 SuperV only touches your clipboard and never leaves your machine.
 
-- **No network, ever.** No telemetry, analytics, crash reports or update checks. The binary doesn't even import network functions, which you can check yourself with `nm -D --undefined-only $(command -v superv) | grep -wE "socket|connect|getaddrinfo|send|recv"` (no output).
+- **No network unless you ask.** No telemetry, analytics or crash reports. The one exception is **Check for updates** in the settings: when you click it, or once a day if you turn on *Check automatically* (off by default), SuperV's setup helper asks GitHub for the latest version number, and **Update** downloads the new package. Nothing about you or your clipboard is sent. The SuperV program itself doesn't even import network functions, which you can check yourself with `nm -D --undefined-only $(command -v superv) | grep -wE "socket|connect|getaddrinfo|send|recv"` (no output).
 - **Local, owner-only storage.** Folders are `0700` and files `0600`, enforced every time SuperV starts. Only your user can read your history.
 - **Short-lived by default.** Unpinned items are wiped on reboot. **Clear all** and turning history off delete them immediately.
 - **Secrets are skipped.** Copies marked by password managers (`x-kde-passwordManagerHint`, used by KeePassXC and others) are never recorded, and neither are file copies from your file manager.
