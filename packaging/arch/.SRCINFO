@@ -1,6 +1,6 @@
 pkgbase = superv
 	pkgdesc = Clipboard, emoji and more Windows shortcuts for Linux: Super+V clipboard history, Super+. emoji panel, plain-text paste, colour picker, text from screen
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/saikatnjm/superv
 	install = superv.install
@@ -19,7 +19,7 @@ pkgbase = superv
 	provides = superdot
 	conflicts = superdot
 	replaces = superdot
-	source = superv-2.2.0.tar.gz::https://github.com/saikatnjm/superv/archive/refs/tags/v2.2.0.tar.gz
-	sha256sums = aa58b8d62f3f931563cb437c63d24ef836088373cd0637a2e81f1057cfaa1cbd
+	source = superv-2.3.0.tar.gz::https://github.com/saikatnjm/superv/archive/refs/tags/v2.3.0.tar.gz
+	sha256sums = dadceeeb191cd16279819d4321f3e0ba370c929d97cfb4189bb038416bbda431
 
 pkgname = superv

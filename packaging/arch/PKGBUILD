@@ -2,7 +2,7 @@
 # Arch Linux / Manjaro / EndeavourOS package, published on the AUR as "superv".
 # Build and install from this folder:  makepkg -si
 pkgname=superv
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Clipboard, emoji and more Windows shortcuts for Linux: Super+V clipboard history, Super+. emoji panel, plain-text paste, colour picker, text from screen"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ conflicts=('superdot')
 replaces=('superdot')
 install=superv.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('aa58b8d62f3f931563cb437c63d24ef836088373cd0637a2e81f1057cfaa1cbd')
+sha256sums=('dadceeeb191cd16279819d4321f3e0ba370c929d97cfb4189bb038416bbda431')
 
 build() {
     cd "$pkgname-$pkgver"
